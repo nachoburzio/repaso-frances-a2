@@ -173,13 +173,18 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding
 .vcard div{padding:4px 0;border-bottom:1px solid var(--line);font-size:16px}.vcard div:last-child{border:0}
 .pr{color:var(--mute)}.en{color:var(--red);font-weight:700}.st{color:var(--blue);font-weight:700}.ax{color:#15803d;font-weight:700}
 .vkey{color:var(--mute);font-size:14px;margin-top:10px}#vrules .ficha{scroll-margin-top:70px}#vconj,#vtab{scroll-margin-top:70px;margin-bottom:18px}
-.vh{font-size:20px;margin:0}#vtab .chips{padding:6px 0;flex-wrap:wrap!important;overflow:visible}#vtab .chips button{min-height:36px;padding:5px 11px;font-size:14.5px}
+.vh{font-size:20px;margin:0}#vtab .chips,#cjmode{padding:6px 0;flex-wrap:wrap!important;overflow:visible}#vtab .chips button{min-height:36px;padding:5px 11px;font-size:14.5px}
 .vscroll{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px}
 table.vt{margin:0;width:auto;min-width:100%;font-size:15.5px}table.vt th,table.vt td{padding:7px 12px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:left}
 table.vt thead th{background:var(--band);color:#fff;font-weight:700}table.vt tbody th{color:var(--mute);font-weight:600}
 table.vt th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;box-shadow:1px 0 0 var(--line)}table.vt thead th:first-child{background:var(--band)}
 table.vt tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--card) 70%,transparent)}
 @media(max-width:600px){.vgrid{grid-template-columns:1fr 1fr;gap:8px}.vcard{padding:8px 10px}.vcard div{font-size:14px}.vcard h4{font-size:14.5px}}
+.cjset{margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:6px}.cjset summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center}.cjset .tenses{margin:8px 0}
+.ctab{display:grid;gap:8px;margin-bottom:6px}.ctab label{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:4px 10px;align-items:center}.ctab label span{color:var(--mute);font-weight:600}
+.ctab input{font:inherit;font-size:17px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0}.ctab em{grid-column:2;font-style:normal;font-weight:700;color:var(--red);font-size:15px}.ctab em:empty{display:none}
+.ctab input.cok{border-color:#15803d;background:color-mix(in srgb,#15803d 10%,var(--bg))}.ctab input.cko{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}.ctab .btn{justify-self:start;margin-top:4px}
+.cform{font-size:26px;font-weight:700;margin:6px 0 14px}
 @media(max-width:600px){table{font-size:14px}.qbox{padding:16px;border-radius:14px}.ficha{padding:15px;border-radius:14px}
 header{padding:calc(16px + env(safe-area-inset-top)) 0 16px}header h1{font-size:28px}header p{font-size:15px;margin-top:6px}.book{margin-bottom:8px;font-size:13px}.top{gap:14px}
 .mast{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;padding:11px 13px}.mast h3{grid-column:1/-1;font-size:14px}.mname{display:none}.mrow{grid-template-columns:2.4em minmax(0,1fr) 2.6em;font-size:13.5px}
@@ -239,9 +244,10 @@ figure{padding:8px;margin:10px 0}.scroll+figcaption::before{content:"Deslizá de
   <div class="qbox" id="qbox"></div>
  </section>
  <section id="conj" hidden>
-  <p class="lead">Escribí la forma completa, con el pronombre (por ejemplo <i>j'avais lu</i>) o sin él (<i>avais lu</i>). Para el gérondif escribí <i>en faisant</i>. Elegí qué tiempos practicar.</p>
+  <p class="lead">Practicá todos los tiempos con cuatro tipos de ejercicio. Podés escribir con o sin pronombre; los botones de abajo del campo ponen los acentos.</p>
+  <div class="chips" id="cjmode"></div>
   <div class="qbox">
-   <div class="tenses" id="tenses"></div>
+   <details class="cjset" id="cjset" open><summary>Tiempos y verbos que entran</summary><div class="tenses" id="tenses"></div><div class="tenses" id="cjverbs"></div></details>
    <div id="cbox"></div>
   </div>
  </section>
@@ -1453,59 +1459,6 @@ const COND={"vouloir":"voudr","aimer":"aimer","devoir":"devr","pouvoir":"pourr",
 const PRES={"savoir":["sais","sais","sait","savons","savez","savent"],"connaître":["connais","connais","connaît","connaissons","connaissez","connaissent"],"peindre":["peins","peins","peint","peignons","peignez","peignent"],"craindre":["crains","crains","craint","craignons","craignez","craignent"],"rejoindre":["rejoins","rejoins","rejoint","rejoignons","rejoignez","rejoignent"],"éteindre":["éteins","éteins","éteint","éteignons","éteignez","éteignent"]};
 const PRE=["suis","es","est","sommes","êtes","sont"];
 const GER={"faire":"faisant","voyager":"voyageant","prendre":"prenant","marcher":"marchant","lire":"lisant","être":"étant","avoir":"ayant","savoir":"sachant","partir":"partant","choisir":"choisissant","boire":"buvant","écrire":"écrivant","dire":"disant","commencer":"commençant","découvrir":"découvrant","vivre":"vivant"};
-const TENSES=[["pres","Présent (savoir, connaître, -eindre)"],["pc","Passé composé"],["imp","Imparfait"],["pqp","Plus-que-parfait"],["fut","Futur simple"],["cond","Conditionnel"],["ger","Gérondif"],["uire","Présent -uire"],["pcuire","Passé composé -uire"]];
-const CNOTE={pqp:"Plus-que-parfait = auxiliar en imparfait + participio.",uire:"Verbos en -uire: base corta (s, s, t) y base larga con -s- (ons, ez, ent).",fut:"Futur: base (infinitivo o irregular) + ai, as, a, ons, ez, ont.",imp:"Imparfait: base de nous + ais, ais, ait, ions, iez, aient.",pcuire:"Passé composé: avoir + participio en -uit.",cond:"Conditionnel: base del futuro + ais, ais, ait, ions, iez, aient.",pc:"Passé composé: avoir / être en presente + participio (con être, concordancia).",pres:"savoir y connaître son irregulares; -eindre / -aindre / -oindre: s, s, t y base con -gn- en plural.",ger:"Gérondif: en + base de nous + -ant (irregulares: étant, ayant, sachant)."};
-let on=new Set(["pres","pc","cond","pqp","fut"]),cq=null,streak=0,cdone=false;
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
-function gen(){
- const t=rnd([...on]),[s,n]=rnd(P);let inf,forms=[];
- if(t==="pqp"){const v=rnd(PQP);inf=v[0];
-  if(v[2]==="a")forms=[el(s,IMPA[n]+" "+v[1])];
-  else if(v[2]==="e")forms=agree(v[1],s).map(pp=>el(s,IMPE[n]+" "+pp));
-  else forms=agree(v[1],s).map(pp=>s+" "+elR(RFX[n],IMPE[n]+" "+pp));
- }else if(t==="uire"){inf=rnd(UIRE);const b=inf.slice(0,-2);forms=[s+" "+b+["s","s","t","sons","sez","sent"][n]];}
- else if(t==="pcuire"){inf=rnd(UIRE);forms=[el(s,PRA[n]+" "+inf.slice(0,-2)+"t")];}
- else if(t==="fut"){inf=rnd(Object.keys(FUT));forms=[el(s,FUT[inf]+FE[n])];}
- else if(t==="cond"){inf=rnd(Object.keys(COND));forms=[el(s,COND[inf]+IE[n])];}
- else if(t==="pres"){inf=rnd(Object.keys(PRES));forms=[el(s,PRES[inf][n])];}
- else if(t==="ger"){inf=rnd(Object.keys(GER));return {t,s:"—",inf,forms:["en "+GER[inf]],all:["en "+GER[inf],GER[inf]]};}
- else if(t==="pc"){const v=rnd(PQP);inf=v[0];
-  if(v[2]==="a")forms=[el(s,PRA[n]+" "+v[1])];
-  else if(v[2]==="e")forms=agree(v[1],s).map(pp=>el(s,PRE[n]+" "+pp));
-  else forms=agree(v[1],s).map(pp=>s+" "+elR(RFX[n],PRE[n]+" "+pp));
- }
- else{inf=rnd(Object.keys(IMP));let st=IMP[inf];let f=st+IE[n];if(/ge$/.test(st)&&/^a/.test(IE[n]))f=st+"e"+IE[n];forms=[el(s,f)];}
- const strip=forms.map(f=>f.replace(/^(je |j'|tu |il |elle |nous |vous |ils |elles )/,""));
- return {t,s,inf,forms,all:[...forms,...strip]};
-}
-function tenses(){$("#tenses").innerHTML=TENSES.map(([v,l])=>`<label><input type="checkbox" value="${v}" ${on.has(v)?"checked":""}>${l}</label>`).join("")}
-function conj(){
- if(!on.size){$("#cbox").innerHTML='<p>Elegí al menos un tiempo.</p>';return}
- cq=gen();cdone=false;
- $("#cbox").innerHTML=`<div class="prompt"><span class="inf">${esc(cq.inf)}</span><span class="pill">${cq.s}</span><span class="pill t">${TENSES.find(x=>x[0]===cq.t)[1]}</span></div>
- <form class="ans" id="cform"><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ej.: ${cq.t==="ger"?"en …":cq.s==="je"?"j'avais lu":cq.s+" …"}"><button class="btn">Comprobar</button></form>
- <div class="keys">${KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>
- <div class="fb" id="cfb"></div><div class="row"><span class="streak">Racha: ${streak}</span><button class="btn ghost" type="button" data-skip>Ver respuesta</button></div>`;
- $("#cin").focus({preventScroll:true});
-}
-function cjudge(good,note){
- cdone=true;$("#cin").disabled=true;
- streak=good?streak+1:0;
- const fb=$("#cfb");fb.className="fb show "+(good?"ok":"ko");
- fb.innerHTML=`<strong>${good?(note||"¡Correcto!"):"Respuesta: "+esc(cq.forms.join(" / "))}</strong>${CNOTE[cq.t]}`;
- document.querySelector("#cbox .row").innerHTML=`<span class="streak">Racha: ${streak}</span><button class="btn" type="button" data-cnext>Siguiente →</button>`;
- document.querySelector("[data-cnext]").focus({preventScroll:true});
-}
-$("#cbox").addEventListener("submit",e=>{e.preventDefault();if(cdone)return;const v=$("#cin").value;if(!v.trim())return;
- if(cq.all.some(a=>norm(a)===norm(v)))cjudge(true);
- else if(cq.all.some(a=>flat(a)===flat(v)))cjudge(true,"¡Correcto! Ojo con los acentos: "+cq.forms[0]);
- else cjudge(false);});
-$("#cbox").addEventListener("click",e=>{
- const k=e.target.closest("[data-k]");if(k&&!cdone){const inp=$("#cin"),s=inp.selectionStart??inp.value.length,t=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+k.dataset.k+inp.value.slice(t);inp.focus();inp.setSelectionRange(s+1,s+1);return}
- if(e.target.closest("[data-skip]")&&!cdone){cjudge(false);return}
- if(e.target.closest("[data-cnext]"))conj();
-});
-$("#tenses").addEventListener("change",e=>{const c=e.target;c.checked?on.add(c.value):on.delete(c.value);conj()});
 
 /* ---------- solapa TIEMPOS: conjugador + reglas ---------- */
 const VB={
@@ -1621,6 +1574,149 @@ function tiempos(){
 $("#vsel").addEventListener("change",e=>{vcur=e.target.value;vexplore()});
 $("#vtnav").addEventListener("click",e=>{const b=e.target.closest("[data-vgo]");if(!b)return;const id=b.dataset.vgo;document.getElementById(id==="conjugador"?"vconj":id==="tablas"?"vtab":"vr-"+id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 
+/* ---------- CONJUGAR: 4 tipos de ejercicio con todos los tiempos ---------- */
+const CTN=["Présent","Passé composé","Imparfait","Plus-que-parfait","Futur simple","Conditionnel","Futur proche","Passé récent","Gérondif"];
+const CN2={"Présent":"Présent: -er → e, es, e, ons, ez, ent · -ir → is, is, it, issons, issez, issent · -re → s, s, —, ons, ez, ent. Los irregulares hay que memorizarlos.","Passé composé":"Passé composé: avoir / être en presente + participio. Con être concuerda con el sujeto.","Imparfait":"Imparfait: base de nous (sin -ons) + ais, ais, ait, ions, iez, aient. Excepción: j'étais.","Plus-que-parfait":"Plus-que-parfait: avoir / être en imparfait + participio.","Futur simple":"Futur: infinitivo (o base irregular) + ai, as, a, ons, ez, ont.","Conditionnel":"Conditionnel: base del futuro + ais, ais, ait, ions, iez, aient.","Futur proche":"Futur proche: aller en presente + infinitivo.","Passé récent":"Passé récent: venir de en presente + infinitivo.","Gérondif":"Gérondif: en + base de nous + -ant (étant, ayant, sachant)."};
+const CMODES=[["una","Una forma"],["tabla","Tabla completa"],["cual","¿Qué tiempo es?"],["ctx","En contexto"]];
+const SUBJS=[["je"],["tu"],["il","elle","on"],["nous"],["vous"],["ils","elles"]];
+let cmode="una",cT=new Set(CTN),cG=new Set(["reg","irr1","irr2","esp"]),cq=null,cdone=false,streak=0,cok=0,cn=0,lastInp=null;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const txt=h=>h.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+/* respuestas aceptadas para la persona n: sin pronombre y con cada pronombre posible */
+function variants(h,n,tense){
+ const bare=txt(h.replace(/<span class="pr sj">[^<]*<\/span>/,""));
+ if(tense==="Gérondif")return [bare,bare.replace(/^en /,"")];
+ return [bare,...SUBJS[n].map(s=>s==="je"&&/^[aeéèêiouhy]/i.test(bare)?"j'"+bare:s+" "+bare)];
+}
+const esc2=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const rxOf=(e,f)=>new RegExp("^"+esc2(f(e)).replace(/\\\(e\\\)/g,"e?").replace(/\\\(s\\\)/g,"s?")+"$");
+/* 2 = correcto, 1 = correcto salvo acentos, 0 = incorrecto */
+function chk(v,list){
+ if(list.some(a=>rxOf(a,norm).test(norm(v))))return 2;
+ if(list.some(a=>rxOf(a,flat).test(flat(v))))return 1;
+ return 0;
+}
+const cVerbs=()=>[...new Set(VGRP.filter(g=>cG.has(g[0])).flatMap(g=>g[2]))];
+const CX=[
+["Hier, nous ___ au cinéma.","aller","Passé composé",["sommes allés","sommes allées","sommes allé(e)s"],"«Hier» + hecho terminado → passé composé; aller va con être."],
+["Quand j'étais petit, je ___ au foot tous les samedis.","jouer","Imparfait",["jouais"],"Costumbre del pasado (tous les samedis) → imparfait."],
+["Demain, il ___ beau sur toute la France.","faire","Futur simple",["fera"],"«Demain» → futur: faire → fer-."],
+["Quand je suis arrivé au cinéma, le film ___ .","commencer","Plus-que-parfait",["avait commencé","avait déjà commencé"],"Anterior a «je suis arrivé» → plus-que-parfait."],
+["Je ___ un café, s'il vous plaît.","vouloir","Conditionnel",["voudrais"],"Pedido educado → conditionnel: je voudrais."],
+["Tu es fatigué : tu ___ te coucher plus tôt.","devoir","Conditionnel",["devrais"],"Consejo → conditionnel: tu devrais."],
+["Regarde les nuages ! Il ___ pleuvoir.","aller","Futur proche",["va"],"Futuro inmediato → aller + infinitivo: il va pleuvoir."],
+["Elle n'est pas là, elle ___ partir il y a cinq minutes.","venir","Passé récent",["vient de"],"Acaba de pasar → venir de + infinitivo: elle vient de partir."],
+["On apprend une langue en ___ avec des natifs.","parler","Gérondif",["parlant"],"Manera → gérondif: en parlant."],
+["Si tu travailles, tu ___ ton examen.","réussir","Futur simple",["réussiras"],"Si + présent → futur."],
+["Quand j'___ mon diplôme, je partirai au Canada.","avoir","Futur simple",["aurai"],"Quand + futur (en francés no va subjuntivo): quand j'aurai."],
+["Il ___ froid et j'avais peur.","faire","Imparfait",["faisait"],"Descripción / clima en un relato → imparfait."],
+["Soudain, j'___ sur un rocher.","glisser","Passé composé",["ai glissé"],"«Soudain» + hecho puntual → passé composé."],
+["Je ___ ici depuis trois ans.","travailler","Présent",["travaille"],"depuis + acción que sigue → présent."],
+["Nous ___ à Lyon pendant deux ans, puis nous sommes partis.","vivre","Passé composé",["avons vécu"],"pendant + duración terminada → passé composé."],
+["Avant, on ___ le linge à la main.","laver","Imparfait",["lavait"],"Costumbre del pasado (avant) → imparfait."],
+["La police a arrêté l'homme qui ___ la voiture.","voler","Plus-que-parfait",["avait volé"],"Robó antes del arresto → plus-que-parfait."],
+["J'espère que vous ___ bientôt nous voir.","venir","Futur simple",["viendrez"],"espérer que + futur: vous viendrez."],
+["Si on ___ à la montagne ce week-end ?","partir","Imparfait",["partait"],"Sugerencia: si + imparfait."],
+["Mission : vous ___ les enfants à l'école.","accompagner","Futur simple",["accompagnerez"],"Descripción de una misión → futur."],
+["Nous ___ visiter le Louvre, mais il était fermé.","vouloir","Imparfait",["voulions"],"Intención / estado en el pasado → imparfait."],
+["Ils ___ dans le restaurant à 20 h et ils ont commandé.","entrer","Passé composé",["sont entrés","sont entré(e)s"],"Hecho + être (entrer): ils sont entrés."],
+["Elle s'est cassé la jambe en ___ du vélo.","faire","Gérondif",["faisant"],"Simultaneidad → en faisant."],
+["Vous ___ m'aider, s'il vous plaît ?","pouvoir","Conditionnel",["pourriez"],"Pedido educado → vous pourriez."],
+["L'année prochaine, je ___ en Espagne.","aller","Futur simple",["irai"],"Futuro: aller → ir-: j'irai."],
+["D'habitude, nous ___ le petit-déjeuner à 7 h. (hoy en día)","prendre","Présent",["prenons"],"Costumbre actual → présent: nous prenons."],
+["Les élèves ___ leurs devoirs quand le professeur est entré.","finir","Imparfait",["finissaient"],"Acción en curso interrumpida → imparfait."],
+["Il ne trouvait plus son passeport : il l'___ à l'hôtel.","oublier","Plus-que-parfait",["avait oublié"],"Causa anterior en el pasado → plus-que-parfait."],
+["Je ___ de recevoir ton message, merci !","venir","Passé récent",["viens"],"venir de + infinitivo: je viens de recevoir."],
+["Ce soir, nous ___ regarder un film.","aller","Futur proche",["allons"],"Plan cercano → nous allons regarder."],
+["À ta place, j'___ ce poste.","accepter","Conditionnel",["accepterais"],"Consejo con «à ta place» → conditionnel."],
+["Tu ___ la nouvelle ? Léa se marie !","connaître","Présent",["connais"],"Presente: tu connais."],
+["En 2015, ils ___ une maison à la campagne.","construire","Passé composé",["ont construit"],"Fecha + hecho → passé composé; construire → construit."],
+["Quand nous habitions à Paris, nous ___ souvent au musée.","aller","Imparfait",["allions"],"Costumbre (souvent) del pasado → imparfait."],
+["Dans dix ans, les voitures ___ toutes électriques.","être","Futur simple",["seront"],"Predicción → futur: être → ser-."],
+["Il ___ nager quand il avait cinq ans.","savoir","Imparfait",["savait"],"Capacidad/estado en el pasado → imparfait."]
+];
+function cmodes(){$("#cjmode").innerHTML=CMODES.map(([v,l])=>`<button data-cm="${v}" class="${v===cmode?"on":""}">${l}</button>`).join("");$("#cjset").hidden=cmode==="ctx"}
+function csettings(){
+ $("#tenses").innerHTML=CTN.map(t=>`<label><input type="checkbox" data-ct="${t}" ${cT.has(t)?"checked":""}>${t}</label>`).join("");
+ $("#cjverbs").innerHTML=VGRP.filter(g=>g[0]!=="all").map(([id,l,vs])=>`<label><input type="checkbox" data-cg="${id}" ${cG.has(id)?"checked":""}>${l} <small style="color:var(--mute)">(${vs.length})</small></label>`).join("");
+}
+const keysH=()=>`<div class="keys">${KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`;
+const scoreH=()=>`<span class="streak">Racha: ${streak}</span><span style="color:var(--mute)">Aciertos: ${cok} / ${cn}</span>`;
+function conj(){
+ cdone=false;lastInp=null;
+ const ts=[...cT],vs=cVerbs();
+ if(cmode!=="ctx"&&(!ts.length||!vs.length)){$("#cbox").innerHTML='<p>Elegí al menos un tiempo y un grupo de verbos.</p>';return}
+ if(cmode==="ctx"){
+  const c=rnd(CX);cq={c};
+  $("#cbox").innerHTML=`<div class="prompt"><span class="pill">verbo: <b>${esc(c[1])}</b></span><span class="pill t">¿qué tiempo va?</span></div><p class="qtext">${esc(c[0]).replace("___","<b>_____</b>")}</p>
+  <form class="ans" id="cform"><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="solo el verbo"><button class="btn">Comprobar</button></form>${keysH()}
+  <div class="fb" id="cfb"></div><div class="row">${scoreH()}<button class="btn ghost" type="button" data-skip>Ver respuesta</button></div>`;
+ }else{
+  const inf=rnd(vs),t=rnd(ts),T=vforms(inf)[t];
+  if(cmode==="una"){
+   const n=t==="Gérondif"?0:Math.floor(Math.random()*6),s=t==="Gérondif"?"—":rnd(SUBJS[n]);
+   cq={inf,t,n,s,ans:variants(T[n],n,t),show:txt(T[n]).replace(/^ils \/ elles|^il \/ elle/,s)};
+   $("#cbox").innerHTML=`<div class="prompt"><span class="inf">${esc(inf)}</span><span class="pill">${s}</span><span class="pill t">${t}</span></div>
+   <form class="ans" id="cform"><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t==="Gérondif"?"en …":"con o sin pronombre"}"><button class="btn">Comprobar</button></form>${keysH()}
+   <div class="fb" id="cfb"></div><div class="row">${scoreH()}<button class="btn ghost" type="button" data-skip>Ver respuesta</button></div>`;
+  }else if(cmode==="tabla"){
+   const rows=t==="Gérondif"?[0]:[0,1,2,3,4,5];
+   cq={inf,t,rows:rows.map(n=>({n,ans:variants(T[n],n,t),show:txt(T[n].replace(/<span class="pr sj">[^<]*<\/span>/,""))}))};
+   $("#cbox").innerHTML=`<div class="prompt"><span class="inf">${esc(inf)}</span><span class="pill t">${t}</span></div>
+   <form id="cform" class="ctab">${cq.rows.map(({n},i)=>`<label><span>${t==="Gérondif"?"en":SUJ[n]}</span><input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><em></em></label>`).join("")}<button class="btn">Comprobar la tabla</button></form>${keysH()}
+   <div class="fb" id="cfb"></div><div class="row">${scoreH()}<button class="btn ghost" type="button" data-skip>Ver respuestas</button></div>`;
+  }else{
+   let n=t==="Gérondif"?0:Math.floor(Math.random()*6);
+   const opts=[t,...shuffle(CTN.filter(x=>x!==t)).slice(0,3)];
+   cq={inf,t,opts};
+   const form=txt(T[n]).replace(/^il \/ elle/,rnd(["il","elle"])).replace(/^ils \/ elles/,rnd(["ils","elles"]));
+   $("#cbox").innerHTML=`<div class="prompt"><span class="pill">verbo: <b>${esc(inf)}</b></span></div><p class="cform">${esc(form)}</p>
+   <div class="opts">${shuffle(opts).map(o=>`<button data-co="${o}">${o}</button>`).join("")}</div>
+   <div class="fb" id="cfb"></div><div class="row">${scoreH()}</div>`;
+   return;
+  }
+ }
+ const i=$("#cbox input");if(i)i.focus({preventScroll:true});
+}
+function cfinish(good,html){
+ cdone=true;cn++;if(good){cok++;streak++}else streak=0;
+ const fb=$("#cfb");fb.className="fb show "+(good?"ok":"ko");fb.innerHTML=html;
+ $("#cbox .row").innerHTML=`${scoreH()}<button class="btn" type="button" data-cnext>Siguiente →</button>`;
+ $("#cbox [data-cnext]").focus({preventScroll:true});
+}
+function csubmit(reveal){
+ if(cdone)return;
+ if(cmode==="tabla"){
+  let bad=0,acc=0;
+  cq.rows.forEach((r,i)=>{const inp=$(`#cbox input[data-i="${i}"]`),em=inp.nextElementSibling,c=reveal?0:chk(inp.value,r.ans);inp.disabled=true;
+   inp.classList.add(c?"cok":"cko");if(c===1)acc++;if(!c){bad++;em.textContent="→ "+r.show}else if(c===1)em.textContent="acentos: "+r.show});
+  cfinish(!bad,`<strong>${bad?`${cq.rows.length-bad} de ${cq.rows.length} bien`:acc?"¡Tabla correcta! Revisá los acentos marcados.":"¡Tabla perfecta!"}</strong>${esc(CN2[cq.t])}`);
+  return;
+ }
+ const inp=$("#cin"),v=inp.value;if(!reveal&&!v.trim())return;inp.disabled=true;
+ if(cmode==="ctx"){
+  const c=cq.c,r=reveal?0:chk(v,c[3]);
+  cfinish(!!r,`<strong>${r===2?"¡Correcto!":r===1?"¡Correcto! Ojo con los acentos: "+esc(c[3][0]):"Respuesta: "+esc(c[3][0])}</strong>${esc(c[2])} — ${esc(c[4])}`);
+ }else{
+  const r=reveal?0:chk(v,cq.ans);
+  cfinish(!!r,`<strong>${r===2?"¡Correcto!":r===1?"¡Correcto! Ojo con los acentos: "+esc(cq.show):"Respuesta: "+esc(cq.show)}</strong>${esc(CN2[cq.t])}`);
+ }
+}
+$("#cbox").addEventListener("submit",e=>{e.preventDefault();csubmit(false)});
+$("#cbox").addEventListener("focusin",e=>{if(e.target.matches("input"))lastInp=e.target});
+$("#cbox").addEventListener("click",e=>{
+ const k=e.target.closest("[data-k]");
+ if(k&&!cdone){const inp=lastInp||$("#cbox input");if(!inp||inp.disabled)return;const s=inp.selectionStart??inp.value.length,t=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+k.dataset.k+inp.value.slice(t);inp.focus();inp.setSelectionRange(s+1,s+1);return}
+ const o=e.target.closest("[data-co]");
+ if(o&&!cdone){const good=o.dataset.co===cq.t;$("#cbox").querySelectorAll("[data-co]").forEach(b=>{b.disabled=true;if(b.dataset.co===cq.t)b.classList.add("good")});if(!good)o.classList.add("bad");
+  cfinish(good,`<strong>${good?"¡Correcto!":"Es "+cq.t}</strong>${esc(CN2[cq.t])}`);return}
+ if(e.target.closest("[data-skip]")){csubmit(true);return}
+ if(e.target.closest("[data-cnext]"))conj();
+});
+$("#cjmode").addEventListener("click",e=>{const b=e.target.closest("[data-cm]");if(!b)return;cmode=b.dataset.cm;cmodes();conj()});
+$("#cjset").addEventListener("change",e=>{const c=e.target;if(c.dataset.ct)c.checked?cT.add(c.dataset.ct):cT.delete(c.dataset.ct);if(c.dataset.cg)c.checked?cG.add(c.dataset.cg):cG.delete(c.dataset.cg);conj()});
+function conjInit(){if(innerWidth<=600)$("#cjset").open=false;cmodes();csettings();conj()}
+
 /* ---------- tarjetas ---------- */
 let deck=[],ci=0,flip=false,dir="fr";
 function deckStart(){deck=shuffle(V.filter(v=>inF(v[0])));ci=0;flip=false;cards()}
@@ -1655,7 +1751,7 @@ $("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if
 document.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&!(e.target instanceof HTMLInputElement)){const n=document.querySelector("main section:not([hidden]) [data-next],main section:not([hidden]) [data-cnext],main section:not([hidden]) [data-gnext]");if(n&&document.activeElement!==n){e.preventDefault();n.click()}}
 });
-teoria();tiempos();gpick();gnew();mast();chips();fichas();practice.start();exam.start();tenses();conj();deckStart();vtable();
+teoria();tiempos();gpick();gnew();mast();chips();fichas();practice.start();exam.start();conjInit();deckStart();vtable();
 try{const t=localStorage.getItem("mae2-d78-tab");if(t&&document.getElementById(t))go(t)}catch(e){}
 if("serviceWorker" in navigator&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
