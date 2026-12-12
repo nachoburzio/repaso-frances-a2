@@ -172,7 +172,13 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding
 .vcard{background:var(--card);border-radius:12px;padding:10px 14px}.vcard h4{font-size:16px;color:var(--blue);margin:0 0 4px}
 .vcard div{padding:4px 0;border-bottom:1px solid var(--line);font-size:16px}.vcard div:last-child{border:0}
 .pr{color:var(--mute)}.en{color:var(--red);font-weight:700}.st{color:var(--blue);font-weight:700}.ax{color:#15803d;font-weight:700}
-.vkey{color:var(--mute);font-size:14px;margin-top:10px}#vrules .ficha{scroll-margin-top:70px}#vconj{scroll-margin-top:70px;margin-bottom:18px}
+.vkey{color:var(--mute);font-size:14px;margin-top:10px}#vrules .ficha{scroll-margin-top:70px}#vconj,#vtab{scroll-margin-top:70px;margin-bottom:18px}
+.vh{font-size:20px;margin:0}#vtab .chips{padding:6px 0;flex-wrap:wrap!important;overflow:visible}#vtab .chips button{min-height:36px;padding:5px 11px;font-size:14.5px}
+.vscroll{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px}
+table.vt{margin:0;width:auto;min-width:100%;font-size:15.5px}table.vt th,table.vt td{padding:7px 12px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:left}
+table.vt thead th{background:var(--band);color:#fff;font-weight:700}table.vt tbody th{color:var(--mute);font-weight:600}
+table.vt th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;box-shadow:1px 0 0 var(--line)}table.vt thead th:first-child{background:var(--band)}
+table.vt tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--card) 70%,transparent)}
 @media(max-width:600px){.vgrid{grid-template-columns:1fr 1fr;gap:8px}.vcard{padding:8px 10px}.vcard div{font-size:14px}.vcard h4{font-size:14.5px}}
 @media(max-width:600px){table{font-size:14px}.qbox{padding:16px;border-radius:14px}.ficha{padding:15px;border-radius:14px}
 header{padding:calc(16px + env(safe-area-inset-top)) 0 16px}header h1{font-size:28px}header p{font-size:15px;margin-top:6px}.book{margin-bottom:8px;font-size:13px}.top{gap:14px}
@@ -221,6 +227,7 @@ figure{padding:8px;margin:10px 0}.scroll+figcaption::before{content:"Deslizá de
   <p class="lead">Cómo se conjuga cada tiempo. Arriba elegís un verbo y ves todos sus tiempos; abajo están las reglas de formación de cada uno.</p>
   <div class="tnav" id="vtnav"></div>
   <div class="qbox" id="vconj"><label class="vpick">Verbo: <select id="vsel"></select></label><div id="vout"></div></div>
+  <div class="qbox" id="vtab"><h3 class="vh">Tablas por tiempo</h3><p class="vkey" style="margin:2px 0 8px">Elegí el tiempo y qué verbos ver. En el celular, deslizá la tabla hacia el costado.</p><div class="chips" id="vtt"></div><div class="chips" id="vtg"></div><div class="vscroll" id="vtout"></div></div>
   <div class="fgrid" id="vrules"></div>
  </section>
  <section id="fichas" hidden>
@@ -1546,8 +1553,8 @@ const VOW=/^[aeéèêiouhy]/i;
 const W=(t,c)=>c?`<span class="${c}">${t}</span>`:t;
 /* sujeto (+ reflexivo) con elisión según la palabra que sigue */
 function subj(n,next,refl){
- if(refl){const r=RFX[n];const rr=/^(me|te|se)$/.test(r)&&VOW.test(next)?r[0]+"'":r+" ";return `<span class="pr">${SUJ[n]} ${rr}</span>`}
- return `<span class="pr">${n===0&&VOW.test(next)?"j'":SUJ[n]+" "}</span>`;
+ if(refl){const r=RFX[n];const rr=/^(me|te|se)$/.test(r)&&VOW.test(next)?r[0]+"'":r+" ";return `<span class="pr sj">${SUJ[n]} </span><span class="pr">${rr}</span>`}
+ return `<span class="pr sj">${n===0&&VOW.test(next)?"j'":SUJ[n]+" "}</span>`;
 }
 function vforms(inf){
  const v=VB[inf],base=v.b||inf,refl=v.a==="p";
@@ -1593,14 +1600,26 @@ const TR=[
 ["rec","Passé récent","Passé récent y futur proche","Repaso",fm([["venir de","b"],["infinitivo","r"]])+`<p class="ex">Je viens de finir = acabo de terminar.</p>`+fm([["aller","b"],["infinitivo","r"]])+`<p class="ex">Je vais partir = voy a salir.</p>`+`<p>Con pronominales el pronombre va con el infinitivo: <i>je viens de <b>me</b> lever, je vais <b>m'</b>installer</i>.</p>`],
 ["ger","Gérondif","Le gérondif","Dossier 6 · Leçon 2",fm([["en","y"],["base de «nous»","b"],["-ant","r"]])+tb([["nous march<b>ons</b>","en march<b class='en'>ant</b>"],["nous fais<b>ons</b>","en fais<b class='en'>ant</b>"],["nous voyage<b>ons</b>","en voyage<b class='en'>ant</b>"]])+lb("Irregulares","k")+chipsH(["être → en étant","avoir → en ayant","savoir → en sachant"])+lb("Para qué")+`<p>Dos acciones al mismo tiempo (<i>il chante en marchant</i>) o la manera (<i>on apprend en voyageant</i>). El sujeto es el mismo para los dos verbos.</p>`]
 ];
+const VGRP=[["reg","Regulares",["parler","finir","vendre","aimer","choisir","attendre"]],["irr1","Irregulares 1",["être","avoir","aller","faire","prendre","venir","pouvoir","vouloir","devoir","savoir","connaître"]],["irr2","Irregulares 2",["voir","lire","écrire","dire","mettre","partir","sortir","vivre","boire","peindre","construire"]],["esp","-ger, -cer, être, pronominales",["manger","commencer","arriver","se lever","s'installer"]],["all","Todos",Object.keys(VB)]];
+let vtT="Présent",vtG="reg";
+function vtable2(){
+ const TT=Object.keys(vforms("parler"));
+ $("#vtt").innerHTML=TT.map(t=>`<button data-vt="${t}" class="${t===vtT?"on":""}">${t}</button>`).join("");
+ $("#vtg").innerHTML=VGRP.map(([id,l])=>`<button data-vg="${id}" class="${id===vtG?"on":""}">${l}</button>`).join("");
+ const verbs=VGRP.find(g=>g[0]===vtG)[2],F=verbs.map(v=>vforms(v)[vtT].map(h=>h.replace(/<span class="pr sj">[^<]*<\/span>/,"")).map(h=>vtT==="Passé récent"?fixDe(h):h));
+ const rows=vtT==="Gérondif"?["—"]:["je / j'","tu","il / elle","nous","vous","ils / elles"];
+ $("#vtout").innerHTML=`<table class="vt"><thead><tr><th></th>${verbs.map(v=>`<th>${esc(v)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,n)=>`<tr><th>${r}</th>${F.map(f=>`<td>${f[n]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+$("#vtab").addEventListener("click",e=>{const t=e.target.closest("[data-vt]"),g=e.target.closest("[data-vg]");if(t)vtT=t.dataset.vt;else if(g)vtG=g.dataset.vg;else return;vtable2()});
 function tiempos(){
- $("#vtnav").innerHTML=`<button data-vgo="conjugador">Conjugador</button>`+TR.map(([id,t])=>`<button data-vgo="${id}">${t}</button>`).join("");
+ vtable2();
+ $("#vtnav").innerHTML=`<button data-vgo="conjugador">Conjugador</button><button data-vgo="tablas">Tablas</button>`+TR.map(([id,t])=>`<button data-vgo="${id}">${t}</button>`).join("");
  $("#vsel").innerHTML=Object.keys(VB).map(k=>`<option ${k===vcur?"selected":""}>${esc(k)}</option>`).join("");
  $("#vrules").innerHTML=TR.map(([id,t,h,tag,body],i)=>card(h,tag,body,i%2).replace("<article ",`<article id="vr-${id}" `)).join("");
  vexplore();
 }
 $("#vsel").addEventListener("change",e=>{vcur=e.target.value;vexplore()});
-$("#vtnav").addEventListener("click",e=>{const b=e.target.closest("[data-vgo]");if(!b)return;const id=b.dataset.vgo;document.getElementById(id==="conjugador"?"vconj":"vr-"+id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+$("#vtnav").addEventListener("click",e=>{const b=e.target.closest("[data-vgo]");if(!b)return;const id=b.dataset.vgo;document.getElementById(id==="conjugador"?"vconj":id==="tablas"?"vtab":"vr-"+id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 
 /* ---------- tarjetas ---------- */
 let deck=[],ci=0,flip=false,dir="fr";
