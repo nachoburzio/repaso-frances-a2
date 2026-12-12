@@ -178,6 +178,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding
 table.vt{margin:0;width:auto;min-width:100%;font-size:15.5px}table.vt th,table.vt td{padding:7px 12px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:left}
 table.vt thead th{background:var(--band);color:#fff;font-weight:700}table.vt tbody th{color:var(--mute);font-weight:600}
 table.vt th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;box-shadow:1px 0 0 var(--line)}table.vt thead th:first-child{background:var(--band)}
+table.vone td,table.vone thead th:not(:first-child){border-left:1px solid var(--line)}table.vone td.vger{vertical-align:middle;background:var(--bg)!important}
 table.vt tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--card) 70%,transparent)}
 @media(max-width:600px){.vgrid{grid-template-columns:1fr 1fr;gap:8px}.vcard{padding:8px 10px}.vcard div{font-size:14px}.vcard h4{font-size:14.5px}}
 .cjset{margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:6px}.cjset summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center}.cjset .tenses{margin:8px 0}
@@ -1539,7 +1540,8 @@ function vexplore(){
  const v=VB[vcur],T=vforms(vcur);
  const aux=v.a==="a"?"avoir":"être";
  $("#vout").innerHTML=`<div class="vinfo"><b>${esc(vcur)}</b> · participio <b>${esc(v.pp)}</b> · auxiliar <b>${aux}</b>${v.a==="p"?" (pronominal)":v.a==="e"?" (concuerda con el sujeto)":""}${Array.isArray(v.p)?"":` · ${v.p==="er"?"1.er grupo (-er)":v.p==="ir"?"2.º grupo (-ir)":"verbo en -re"}`}</div>${v.n?`<p class="tip">${v.n}</p>`:""}
- <div class="vgrid">${Object.entries(T).map(([t,rows])=>`<div class="vcard"><h4>${t}</h4>${rows.map(r=>`<div>${t==="Passé récent"?fixDe(r):r}</div>`).join("")}</div>`).join("")}</div>
+ <p class="vkey" style="margin:2px 0 0">Cada columna es un tiempo. En el celular, deslizá la tabla hacia el costado.</p>
+ <div class="vscroll"><table class="vt vone"><thead><tr><th></th>${Object.keys(T).map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody>${["je / j'","tu","il / elle","nous","vous","ils / elles"].map((r,n)=>`<tr><th>${r}</th>${Object.entries(T).map(([t,rows])=>t==="Gérondif"?(n?"":`<td rowspan="6" class="vger">${rows[0]}</td>`):`<td>${(t==="Passé récent"?fixDe(rows[n]):rows[n]).replace(/<span class="pr sj">[^<]*<\/span>/,"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
  <p class="vkey"><span class="en">rojo</span> = terminación o participio · <span class="st">azul</span> = base del futuro · <span class="ax">verde</span> = auxiliar</p>`;
 }
 const TR=[
