@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f40c8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Francés D7-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Repaso Dossiers 7 y 8</title>
+<meta name="claude:search" content="Página interactiva para repasar francés nivel A2: los dossiers 7 (S'informer, se cultiver) y 8 (Se souvenir, transmettre) de un manual de FLE. Tiene fichas de gramática y vocabulario, preguntas de opción múltiple y para completar, ejercicios de conjugación, tarjetas de vocabulario y un examen de 20 preguntas con nota. Funciona como un cuaderno de ejercicios o una app de práctica tipo flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#141a2e,#e9ecf6);--mute:light-dark(#5b6378,#9aa3bb);--blue:light-dark(#1f40c8,#8aa2ff);--band:light-dark(#1f40c8,#16246a);--red:light-dark(#d92f3a,#ff7077);--line:light-dark(#dfe3ee,#2a3150);--card:light-dark(#f3f5fb,#161b2e);--ok:light-dark(#11743f,#55d68f);--hl:light-dark(#fff0b0,#4a3f10);--yel:#ffcc33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.tabs,.chips,.tnav{scrollbar-width:none}.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar,.tnav::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--band);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 0 26px}
+.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+header p{margin:10px 0 0;opacity:.9;max-width:34em}
+.book{display:inline-block;background:var(--yel);color:#141a2e;font-weight:700;border-radius:6px;padding:2px 10px;font-size:15px;margin-bottom:12px}
+.mast{display:grid;gap:9px;background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px}
+.mast h3{font-size:16px;font-weight:600;opacity:.9}
+.mrow{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.mrow b{font-family:Rubik;font-weight:700}
+.mbar{height:12px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--yel);border-radius:6px;transition:width .4s}
+.mrow small{opacity:.85;text-align:end}
+.mname{padding-left:calc(3.2em + 10px);font-size:13.5px;opacity:.8;margin-top:-6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+.tabs button{flex:none;border:0;background:none;padding:10px 16px;border-radius:999px;font-weight:600;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+:root[data-theme=dark] .tabs button[aria-selected=true]{color:#0e1220}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0 4px}
+@media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto}.chips button{flex:none}}
+.chips button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 13px;min-height:40px;font-size:15px;font-weight:600}
+.chips button.on{border-color:var(--red);background:var(--red);color:#fff}
+main{padding:14px 0 60px}
+section[hidden]{display:none}
+.lead{color:var(--mute);margin:6px 0 18px}
+/* fichas */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px}
+.ficha{background:var(--card);border-radius:16px;padding:20px 22px;border-top:6px solid var(--blue)}
+.ficha.d8{border-top-color:var(--red)}
+.ficha h2{font-size:24px;margin:2px 0 4px}
+.ficha .tag{font-weight:700;color:var(--blue);font-size:14px}
+.ficha.d8 .tag{color:var(--red)}
+.ficha h3{font-size:17px;margin:18px 0 6px;color:var(--blue)}
+.ficha.d8 h3{color:var(--red)}
+.ficha p,.ficha ul{margin:6px 0}
+.ficha ul{padding-left:20px}
+.ficha li{margin:3px 0}
+.ex{font-style:italic}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:700}
+.tip{background:var(--bg);border-left:4px solid var(--yel);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:15.5px}
+/* quiz */
+.qbox{max-width:760px;margin:0 auto;background:var(--card);border-radius:18px;padding:24px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:15px;font-weight:600}
+.qbar{height:8px;background:var(--line);border-radius:4px;margin:10px 0 18px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qtext{font-size:clamp(20px,3.4vw,25px);font-family:Rubik;font-weight:500;line-height:1.3;margin:0 0 18px}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--blue);margin:0 3px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 16px;min-height:52px;font-size:18px}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.opts button:disabled{cursor:default}
+.ans{display:flex;gap:10px;flex-wrap:wrap}
+.ans input{flex:1 1 220px;font-size:19px;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);min-height:52px}
+.ans input:focus{border-color:var(--blue);outline:none}
+.btn{border:0;background:var(--blue);color:#fff;font-weight:700;border-radius:12px;padding:11px 20px;min-height:48px}
+:root[data-theme=dark] .btn{color:#0e1220}
+.btn.ghost{background:none;color:var(--blue);border:2px solid var(--blue)}
+.btn.red{background:var(--red);color:#fff}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.keys button{width:44px;height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font-size:18px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:color-mix(in srgb,var(--ok) 13%,var(--bg));border-left:5px solid var(--ok)}
+.fb.ko{background:color-mix(in srgb,var(--red) 12%,var(--bg));border-left:5px solid var(--red)}
+.fb strong{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.score{font-family:Rubik;font-size:64px;font-weight:800;color:var(--blue);line-height:1}
+.miss{margin:12px 0 0;padding-left:20px}
+.miss li{margin:6px 0}
+/* conj */
+.tenses{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tenses label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:600;font-size:15.5px;cursor:pointer}
+.tenses input{width:18px;height:18px;accent-color:var(--blue)}
+.prompt{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:14px}
+.prompt .inf{font-family:Rubik;font-size:32px;font-weight:700}
+.pill{background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600}
+.pill.t{border-color:var(--blue);color:var(--blue)}
+.streak{font-weight:700;color:var(--red)}
+/* cards */
+.flash{max-width:620px;margin:0 auto}
+.card{width:100%;min-height:230px;border:0;border-radius:20px;background:var(--band);color:#fff;display:grid;place-items:center;padding:28px;text-align:center}
+.card.back{background:var(--red)}
+.card .w{font-family:Rubik;font-size:clamp(26px,5vw,36px);font-weight:700;line-height:1.2}
+.card .h{display:block;margin-top:12px;font-size:15px;opacity:.85}
+.cnt{text-align:center;color:var(--mute);margin:12px 0;font-weight:600}
+.vlist{margin-top:30px}
+.vlist table td:first-child{font-weight:600}
+details summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display:flex;align-items:center}
+/* figuras */
+figure{margin:14px 0;background:var(--bg);border-radius:12px;padding:12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+svg text{fill:currentColor;font:600 13px "Source Sans 3",sans-serif}
+svg .tB{font:700 15px Rubik,sans-serif}svg .tS{font-size:12.5px}svg .tN{font-size:11.5px}
+svg .tI{font-style:italic;font-weight:400;font-size:14px}
+svg .m{fill:var(--mute)}svg .cR{fill:var(--red)}svg .cB{fill:var(--blue)}svg .cW{fill:#fff}svg .dk{fill:#141a2e}
+.fB{fill:var(--blue)}.fR{fill:var(--red)}.fY{fill:var(--yel)}.fL{fill:var(--line)}.fC{fill:var(--card)}.fG{fill:var(--bg)}.fI{fill:currentColor}
+.st{stroke:currentColor;stroke-width:2}.sI{fill:none;stroke:currentColor;stroke-width:2}
+.sB{fill:none;stroke:var(--blue);stroke-width:3}.sR{fill:none;stroke:var(--red);stroke-width:3}.dash{stroke-dasharray:6 5}
+.node{fill:var(--card);stroke:var(--line);stroke-width:1.5}.node.me{fill:var(--yel);stroke:var(--yel)}
+.pick{cursor:pointer}.pick:hover .node{stroke:var(--blue)}
+.pick.good .node{fill:color-mix(in srgb,var(--ok) 35%,var(--bg));stroke:var(--ok)}.pick.bad .node{fill:color-mix(in srgb,var(--red) 30%,var(--bg));stroke:var(--red)}
+.hit{fill:transparent;cursor:pointer}.hit:hover{fill:color-mix(in srgb,var(--blue) 14%,transparent)}
+.hit.good{fill:color-mix(in srgb,var(--ok) 35%,transparent);stroke:var(--ok);stroke-width:3}.hit.bad{fill:color-mix(in srgb,var(--red) 30%,transparent);stroke:var(--red);stroke-width:3}
+.pinfo{font-weight:700;color:var(--blue);min-height:1.5em;margin:6px 0 0}
+.flow{display:grid;gap:8px}.flow>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);gap:8px;align-items:center}
+.flow .c,.flow .r{border:1.5px solid var(--line);border-radius:10px;padding:7px 11px;font-size:15.5px}
+.flow .r{border-color:var(--blue)}.flow .r b{color:var(--blue)}.flow .ar{font-weight:800;color:var(--blue)}.flow .r small{display:block;color:var(--mute);font-style:italic;font-size:14px}
+@media(max-width:520px){.flow>div{grid-template-columns:minmax(0,1fr)}.flow .ar{display:none}}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}.tile{display:grid;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;text-align:center;flex:1 1 90px}
+.tile b{font-family:Rubik;font-size:19px}.tile small{font-size:12.5px;color:var(--mute)}.tile.hl{border-color:var(--red)}.tile.hl b{color:var(--red)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}.grid4>div{border:1.5px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:15px}
+.grid4 svg{width:72px;margin:0 auto}.grid4 b{display:block;font-family:Rubik;font-size:20px}.grid4 .f b{color:var(--red)}.grid4 .m b{color:var(--blue)}
+.bars{display:flex;gap:26px;flex-wrap:wrap}.bars>div{display:flex;align-items:flex-end;gap:8px;height:160px}
+.bars span{display:flex;flex-direction:column;justify-content:flex-end;width:86px;text-align:center;font-size:14.5px;font-weight:600;height:100%}
+.bars i{display:block;background:var(--blue);border-radius:6px 6px 0 0;margin-top:4px}.bars span:last-child i{background:var(--red)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chipset span{border-radius:999px;padding:3px 11px;font-size:15px;font-weight:600}
+.chipset .f{background:color-mix(in srgb,var(--red) 16%,var(--bg))}.chipset .m{background:color-mix(in srgb,var(--blue) 16%,var(--bg))}.chipset .x{border:1.5px dashed var(--mute)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.pairs>div{border:1.5px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:15px}
+td.sb{background:color-mix(in srgb,var(--blue) 14%,transparent)}td.lb{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.gimg{margin:0 auto 16px;max-width:260px}.gimg svg{display:block;width:100%;height:auto}
+.gprompt{font-family:Rubik;font-size:clamp(22px,4vw,30px);font-weight:700;margin:0 0 14px}
+.tnav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.tnav button{flex:none;border:0;background:var(--card);border-radius:10px;padding:10px 14px;font-weight:700;min-height:44px}
+.tsec{margin:22px 0 10px;scroll-margin-top:70px}.tsec>h2{font-size:clamp(26px,4vw,36px);padding:16px 20px;border-radius:14px;background:var(--band);color:#fff}
+.tsec.alt>h2{background:var(--red)}.tsec>p{color:var(--mute);margin:8px 0 14px}
+.lbl{display:inline-block;font-size:13px;font-weight:700;background:var(--blue);color:#fff;border-radius:6px;padding:1px 9px;margin:14px 0 4px}.lbl.r{background:var(--red)}.lbl.k{background:var(--ink);color:var(--bg)}
+.fm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.fm span{border-radius:8px;padding:6px 11px;font-weight:700;font-size:15.5px}
+.fm .b{background:color-mix(in srgb,var(--blue) 18%,var(--bg))}.fm .r{background:color-mix(in srgb,var(--red) 18%,var(--bg))}.fm .y{background:color-mix(in srgb,var(--yel) 45%,var(--bg))}.fm .g{border:1.5px solid var(--line)}
+.fm i{font-style:normal;font-weight:800;color:var(--mute)}
+.ficha h4{margin:12px 0 4px;font-size:16px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding:18px 0 calc(30px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.qbox{padding:16px;border-radius:14px}.ficha{padding:15px;border-radius:14px}
+header{padding:calc(16px + env(safe-area-inset-top)) 0 16px}header h1{font-size:28px}header p{font-size:15px;margin-top:6px}.book{margin-bottom:8px;font-size:13px}.top{gap:14px}
+.mast{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;padding:11px 13px}.mast h3{grid-column:1/-1;font-size:14px}.mname{display:none}.mrow{grid-template-columns:2.4em minmax(0,1fr) 2.6em;font-size:13.5px}
+.tabs{padding:6px 0}.tabs button{padding:8px 13px;font-size:15px;min-height:42px}
+main{padding:8px 0 40px}.lead{font-size:15.5px;margin:4px 0 12px}
+.qtext{font-size:20px;margin-bottom:14px}.opts button{font-size:17px;padding:11px 14px}.ans input{font-size:18px}
+.keys button{width:42px;height:42px}.ficha h2{font-size:21px}.tsec>h2{font-size:24px;padding:12px 16px}
+figure{padding:8px;margin:10px 0}.scroll+figcaption::before{content:"Deslizá de costado para ver todo. ";font-weight:700}
+.gprompt{font-size:22px}.card{min-height:200px}.score{font-size:48px}.bars>div{height:130px}.bars span{width:72px;font-size:13px}
+.flow .c,.flow .r{font-size:15px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs></svg>
+<header>
+ <div class="wrap top">
+  <div>
+   <span class="book">Mon alter ego 2 · A2</span>
+   <h1>Repaso de los dossiers 7 y 8</h1>
+   <p>Dossier 7 <b>S'informer, se cultiver</b> · Dossier 8 <b>Se souvenir, transmettre</b>. Gramática, tiempos verbales, vocabulario y frases útiles de las 6 lecciones.</p>
+  </div>
+  <div class="mast" id="mast"><h3>Tu dominio por lección (preguntas acertadas)</h3></div>
+ </div>
+</header>
+<nav><div class="wrap">
+ <div class="tabs" role="tablist">
+  <button role="tab" data-t="teoria" aria-selected="true">Explicaciones</button>
+  <button role="tab" data-t="fichas" aria-selected="false">Por lección</button>
+  <button role="tab" data-t="quiz" aria-selected="false">Práctica</button>
+  <button role="tab" data-t="conj" aria-selected="false">Conjugar</button>
+  <button role="tab" data-t="vocab" aria-selected="false">Vocabulario</button>
+  <button role="tab" data-t="juegos" aria-selected="false">Juegos con imágenes</button>
+  <button role="tab" data-t="exam" aria-selected="false">Examen</button>
+ </div>
+</div></nav>
+<main class="wrap">
+ <div class="chips" id="chips" hidden></div>
+ <section id="teoria">
+  <p class="lead">Toda la teoría de los dossiers 7 y 8, ordenada por tema: cuándo se usa cada cosa, cómo se forma, ejemplos y errores típicos.</p>
+  <div class="tnav" id="tnav"></div>
+  <div id="tbody"></div>
+ </section>
+ <section id="fichas" hidden>
+  <p class="lead">Resumen de cada lección: lo que tenés que saber de gramática, vocabulario, pronunciación y frases. Elegí una lección arriba para ver solo esa.</p>
+  <div class="fgrid" id="fgrid"></div>
+ </section>
+ <section id="quiz" hidden>
+  <p class="lead">Preguntas de opción múltiple y para completar. Primero aparecen las que todavía no acertaste. Para escribir acentos usá los botones de abajo del campo.</p>
+  <div class="qbox" id="qbox"></div>
+ </section>
+ <section id="conj" hidden>
+  <p class="lead">Escribí la forma completa, con el pronombre (por ejemplo <i>j'avais lu</i>) o sin él (<i>avais lu</i>). Elegí qué tiempos practicar.</p>
+  <div class="qbox">
+   <div class="tenses" id="tenses"></div>
+   <div id="cbox"></div>
+  </div>
+ </section>
+ <section id="vocab" hidden>
+  <p class="lead">Tarjetas: tocá la tarjeta para darla vuelta. «La sabía» la saca del mazo; «Repasar» la manda al final.</p>
+  <div class="flash" id="flash"></div>
+  <div class="vlist"><details><summary>Ver la lista completa de vocabulario</summary><div id="vtable"></div></details></div>
+ </section>
+ <section id="juegos" hidden>
+  <p class="lead">Aprendé mirando: tocá en el dibujo la parte que se pide, o elegí la palabra que corresponde a la imagen.</p>
+  <div class="chips" id="gpick"></div>
+  <div class="qbox" id="gbox"></div>
+ </section>
+ <section id="exam" hidden>
+  <p class="lead">20 preguntas al azar de las lecciones elegidas arriba. Al final ves tu nota y qué repasar.</p>
+  <div class="qbox" id="ebox"></div>
+ </section>
+</main>
+<footer><div class="wrap">Basado en el tableau des contenus y las páginas «À retenir» del libro del alumno. Los ejercicios son propios para practicar. Tu progreso se guarda solo en este navegador.</div></footer>
+
+<script>
+{
+const LES={"7.1":"Suivre l'actualité","7.2":"Suivre l'actualité sportive","7.3":"Choisir un livre","8.1":"Partager l'histoire familiale","8.2":"Témoigner d'une époque","8.3":"Transmettre des expériences et des valeurs"};
+const IDS=Object.keys(LES);
+
+/* ---------- FICHAS ---------- */
+const F={
+"7.1":`<h3>Le plus-que-parfait</h3>
+<p><b>Formación:</b> <mark>avoir / être en imparfait + participe passé</mark>. Mismas reglas de auxiliar y concordancia que el passé composé.</p>
+<table><tr><th>avoir</th><th>être</th></tr>
+<tr><td>j'avais lu</td><td>j'étais parti(e)</td></tr><tr><td>tu avais lu</td><td>tu étais parti(e)</td></tr><tr><td>il/elle avait lu</td><td>il était parti / elle était partie</td></tr><tr><td>nous avions lu</td><td>nous étions parti(e)s</td></tr><tr><td>vous aviez lu</td><td>vous étiez parti(e)(s)</td></tr><tr><td>ils/elles avaient lu</td><td>ils étaient partis / elles étaient parties</td></tr></table>
+<p><b>Uso:</b> una acción <b>anterior</b> a otra acción pasada (en un relato, un fait-divers).</p>
+<p class="ex">La police a retrouvé l'enfant qui avait disparu la veille. — Quand je suis arrivé, le film avait déjà commencé.</p>
+@@timeline@@
+<h3>Les adverbes en -ment</h3>@@adv@@
+<ul><li>Adjetivo en <b>femenino + -ment</b>: sérieuse → <mark>sérieusement</mark>, active → activement, concrète → concrètement.</li>
+<li>Adjetivo masc. terminado en vocal: <b>masculino + -ment</b>: vrai → vraiment, poli → poliment, absolu → absolument.</li>
+<li><b>-ant → -amment</b>: constant → constamment, suffisant → suffisamment. <b>-ent → -emment</b>: prudent → prudemment, évident → évidemment.</li>
+<li>Irregulares: gentil → gentiment, bref → brièvement, précis → précisément.</li></ul>
+<div class="tip">Pronunciación: <b>-emment</b> y <b>-amment</b> se dicen igual, [amɑ̃]: <i>prudemment</i> = «pru-da-man».</div>
+<h3>Vocabulaire: les médias, les faits-divers, la désinformation</h3>@@news@@
+<ul><li>la une, un article, une rubrique, le titre, le chapeau, le journal télévisé, l'information en continu, un quotidien, un hebdomadaire</li>
+<li>Faits-divers: provoquer un accident, entrer en collision avec, percuter un piéton, porter plainte, ouvrir une enquête, interpeller un suspect, un témoin, une victime, blessé(e)</li>
+<li>Désinformation: une infox / une fake news, une rumeur, fiable, crédible, truqué(e), vérifier la source, la fiabilité, l'authenticité, décrypter, le fact-checking</li></ul>
+<h3>Frases útiles</h3>
+<ul><li>D'après / Selon le journal, … — On a appris que …</li><li>Pour bien s'informer, il faut vérifier les sources / croiser les informations.</li></ul>
+<h3>Cultura</h3><p>Los medios de servicio público en Francia (France Télévisions, Radio France, France Info).</p>`,
+"7.2":`<h3>La question inversée à l'écrit</h3>@@inv@@
+<ul><li>Verbo-pronombre con guion: <span class="ex">Pratiquez-vous un sport ?</span></li>
+<li>Si el sujeto es un <b>nombre</b>, se repite con un pronombre después del verbo: <span class="ex"><mark>Les amateurs</mark> suivront-<mark>ils</mark> le même parcours ?</span></li>
+<li>Si el verbo termina en <b>vocal</b> y sigue il/elle/on, se agrega <b>-t-</b>: <span class="ex">Pourquoi a-t-on choisi … ? — Cet événement va-t-il inciter … ? — Aime-t-elle le foot ?</span></li></ul>
+<h3>Le discours rapporté au présent</h3>@@disc@@
+<table hidden><tr><th>Palabras</th><th>Discurso referido</th></tr>
+<tr><td>Afirmación: «Le sport est bon pour la santé.»</td><td>Il dit / estime / déclare / répète / indique <mark>que</mark> le sport est bon…</td></tr>
+<tr><td>Pregunta cerrada (oui/non): «Tu viens ?»</td><td>Il me demande <mark>si</mark> je viens.</td></tr>
+<tr><td>Pregunta con que / qu'est-ce que: «Qu'est-ce que tu fais ?»</td><td>Il demande <mark>ce que</mark> je fais.</td></tr>
+<tr><td>Pregunta con palabra interrogativa: «Comment vous sentez-vous ?»</td><td>On lui demande <mark>comment</mark> il se sent (où, quand, combien, pourquoi…).</td></tr></table>
+<div class="tip">Atención: cambian los pronombres y posesivos según quién habla: «Je suis fatigué» → Paul dit qu'<b>il</b> est fatigué.</div>
+<h3>Vocabulaire: le sport et les compétitions</h3>@@sport@@
+<ul><li>Sportifs: un(e) athlète, un(e) champion(ne), un(e) supporter, un arbitre, un(e) entraîneur(-euse), une équipe</li>
+<li>Sports: l'athlétisme, le cyclisme, la natation, le football, le marathon…</li>
+<li>Événements: un tournoi, un championnat, une épreuve, une compétition, une course, les Jeux olympiques</li>
+<li>Actions / resultados: s'entraîner, participer, gagner, perdre, battre un record, une victoire, une défaite, un match nul</li>
+<li>Objetos: une médaille, une coupe, un trophée, un maillot, le podium</li></ul>
+<h3>Exprimer la proportion, le pourcentage</h3>@@pies@@
+<table hidden><tr><td>la majorité / la plupart des</td><td>más de la mitad</td></tr><tr><td>la moitié</td><td>50 %</td></tr><tr><td>un tiers / les deux tiers</td><td>33 % / 66 %</td></tr><tr><td>un quart / les trois quarts</td><td>25 % / 75 %</td></tr><tr><td>un Français sur deux / sur cinq</td><td>50 % / 20 %</td></tr><tr><td>la minorité</td><td>menos de la mitad</td></tr></table>
+<h3>Phonétique: la lettre x</h3>
+<p>[ks] taxi, excellent · [gz] exemple, examen · [s] six, dix · [z] deuxième · muda: prix, deux.</p>
+<h3>Cultura</h3><p>La práctica deportiva en Francia; expresiones que vienen del deporte (p. ej. <i>jeter l'éponge</i> = abandonar).</p>`,
+"7.3":`<h3>Les pronoms démonstratifs</h3>@@demo@@
+<table hidden><tr><th></th><th>Masculino</th><th>Femenino</th></tr><tr><td>Singular</td><td>celui</td><td>celle</td></tr><tr><td>Plural</td><td>ceux</td><td>celles</td></tr></table>
+<p>Nunca van solos:</p><ul><li>+ <b>-ci / -là</b> para señalar: <span class="ex">Tu préfères celui-ci ou celui-là ?</span></li>
+<li>+ <b>qui / que</b> + frase: <span class="ex">Les livres qui m'ont marqué ? Ceux que j'ai lus à 15 ans.</span></li>
+<li>+ <b>de</b> + nombre: <span class="ex">La saga préférée de Julie, c'est celle de Pennac.</span></li></ul>
+<h3>Le superlatif (caractère exceptionnel)</h3>
+<ul><li><b>le / la / les plus / moins + adjetivo</b> (antes o después del nombre): <span class="ex">la plus belle histoire, le coup de théâtre le moins attendu</span></li>
+<li><b>verbo + le plus / le moins</b>: <span class="ex">celui que je relirai le plus</span></li>
+<li><b>le plus / le moins + adverbio</b>: <span class="ex">le roman qui décrit le plus finement…</span></li>
+<li><b>le plus / le moins + de + nombre</b>: <span class="ex">celui qui m'a donné le plus d'émotion</span></li></ul>
+@@sup@@<div class="tip">Irregulares: bon → <b>le meilleur / la meilleure / les meilleur(e)s</b> · bien → <b>le mieux</b> (invariable).</div>
+<h3>Exprimer l'accord / le désaccord</h3>
+<ul><li>Acuerdo: Je suis d'accord (avec toi) ! — C'est vrai. — Tu as raison ! — Absolument ! — Tout à fait !</li>
+<li>Desacuerdo: Je ne suis pas d'accord. — Je ne partage pas (tout à fait) ton avis. — Pas du tout ! — Tu as tort.</li></ul>
+<h3>Vocabulaire: les livres</h3>@@arc@@
+<ul><li>Géneros: un roman (policier = un polar, de science-fiction, historique), une BD, une biographie, un essai, un recueil de poèmes, un conte, une saga (en plusieurs tomes)</li>
+<li>Caractéristiques: un personnage (méchant, attachant), l'intrigue, le début, un rebondissement, le dénouement, l'univers (burlesque, intime), le ton (malicieux, humoristique), des dialogues percutants, un style poétique / fluide</li>
+<li>Commenter: un coup de cœur, Ça se lit d'une traite, On plonge dans…, Ça commence fort, Génial / passionnant</li></ul>
+<h3>Cultura y estrategias</h3><p>Los franceses y la lectura. Estrategia «Mémoriser»: repasar seguido (curva del olvido) y usar técnicas mnemotécnicas.</p>`,
+"8.1":`<h3>Les pronoms possessifs</h3>
+<table><tr><th></th><th>moi / toi / lui-elle</th><th>nous / vous / eux-elles</th></tr>
+<tr><td>Masc. sing.</td><td>le mien, le tien, le sien</td><td>le nôtre, le vôtre, le leur</td></tr>
+<tr><td>Fem. sing.</td><td>la mienne, la tienne, la sienne</td><td>la nôtre, la vôtre, la leur</td></tr>
+<tr><td>Masc. plur.</td><td>les miens, les tiens, les siens</td><td rowspan="2">les nôtres, les vôtres, les leurs</td></tr>
+<tr><td>Fem. plur.</td><td>les miennes, les tiennes, les siennes</td></tr></table>
+<div class="tip">Concuerdan con la <b>cosa poseída</b>, no con el dueño: <i>sa valise (à lui) → la sienne</i>. Ojo con el acento: notre famille → <b>la nôtre</b>.</div>
+<h3>Le genre des noms</h3>@@genre@@
+<table hidden><tr><th>Femeninos</th><th>Masculinos</th></tr>
+<tr><td>-sion, -tion: transmission, décision<br>-ée: arrivée, idée<br>-ure: couture, voiture<br>-esse: jeunesse<br>-ence/-ance: enfance, adolescence<br>-té: fierté, santé, identité<br>-ille: famille, fille</td><td>-ment: déménagement, moment, appartement, événement<br>-age: mariage, héritage, voyage, nuage</td></tr></table>
+<p><b>Excepciones:</b> un lycée, un musée, le silence, un été, un côté, une page, une plage, une image.</p>
+<h3>Vocabulaire: la famille, la transmission, la vie</h3>@@tree@@
+<ul><li>Generaciones anteriores = <b>les ascendants</b>: les parents, les grands-parents, les arrière-grands-parents, l'oncle, la tante, le grand-oncle, un aïeul</li>
+<li>Generaciones siguientes = <b>les descendants</b>: les enfants, les petits-enfants, les arrière-petits-enfants, le neveu, la nièce</li>
+<li>Familia del cónyuge = <b>la belle-famille</b>: le beau-père, la belle-mère, le beau-frère, la belle-sœur (y: le gendre, la belle-fille)</li>
+<li>Transmission: laisser une trace, garder ses souvenirs, connaître ses origines, transmettre la mémoire familiale, se souvenir de sa vie, raconter l'histoire familiale, écrire sa biographie, un témoignage</li>
+<li>Étapes de la vie: naître, grandir, faire ses études, se marier, avoir des enfants, déménager, prendre sa retraite, mourir</li>
+<li>Chronologie: en 1975, dans les années 60, à l'âge de 20 ans, quelques années plus tard, à partir de, depuis, pendant, il y a</li></ul>
+<h3>Phonétique</h3><p><b>Enchaînement vocalique</b>: dos vocales seguidas se encadenan sin pausa: <i>il a eu un enfant</i>. <b>Tréma</b> (¨): la vocal se pronuncia aparte: Noël, maïs, naïf, aïeul.</p>`,
+"8.2":`<h3>Les adjectifs indéfinis</h3>@@quant@@
+<ul><li><b>plusieurs</b> + nombre = más de dos (cantidad importante): <span class="ex">plusieurs stylos</span></li>
+<li><b>quelques</b> + nombre = pequeña cantidad: <span class="ex">quelques ustensiles</span></li>
+<li><b>certains / certaines</b> + nombre = una parte de un conjunto: <span class="ex">certaines choses, certains outils</span></li></ul>
+<div class="tip">Plusieurs y quelques son invariables (igual en masc. y fem.). Se pueden reemplazar por <i>des</i>.</div>
+<h3>Exprimer la cause et la conséquence</h3>@@cause@@
+<table hidden><tr><th>Causa</th><th>Consecuencia</th></tr>
+<tr><td><b>parce que / car</b> + frase<br><b>à cause de</b> + nombre (causa negativa)<br><b>grâce à</b> + nombre (causa positiva)</td><td><b>alors, donc, c'est pour ça que</b> + frase</td></tr></table>
+<p class="ex">On jouait dehors car on n'avait pas de jeux vidéo. — On conservait les aliments grâce à la glace. — Il n'y avait pas de mixeur, c'est pour ça qu'on faisait tout à la main.</p>
+<h3>Les pronoms COI en et y</h3>@@eny@@
+<ul hidden><li><b>en</b> reemplaza un complemento con <b>de</b>: avoir besoin de, se servir de, se passer de, parler de → <span class="ex">On s'en servait pour s'éclairer.</span></li>
+<li><b>y</b> reemplaza un complemento con <b>à</b>: jouer à, être habitué(e) à, penser à → <span class="ex">Elles y étaient habituées.</span></li></ul>
+<div class="tip">En e y <b>no reemplazan personas</b>: Je pense à ma grand-mère → je pense <b>à elle</b> (no «j'y pense»).</div>
+<h3>Imparfait para hábitos del pasado</h3><p>Base de <i>nous</i> en presente + -ais, -ais, -ait, -ions, -iez, -aient: nous jouons → <i>je jouais</i>. Excepción: être → <i>j'étais</i>.</p>
+<h3>Vocabulaire</h3>@@avant@@
+<ul><li>Objetos de antes / de ahora: une lessiveuse, un lavoir, un fer à repasser, une machine à laver, un aspirateur, un mixeur; les billes, la corde à sauter, la console; une blouse, un encrier, une plume, une ardoise, un cartable, une tablette</li>
+<li>L'évolution: changer / un changement, évoluer / une évolution, (se) transformer / une transformation, révolutionner / une révolution, améliorer / une amélioration, (se) dégrader / une dégradation, apparaître / une apparition, disparaître / une disparition, innover / une innovation</li></ul>
+<h3>Frases útiles</h3><ul><li>Avant / À cette époque, on… — Aujourd'hui, on… — De mon temps… — Ça a beaucoup changé.</li></ul>`,
+"8.3":`<h3>La forme impersonnelle (nécessité)</h3>
+<p><mark>il est + adjectif + de + infinitif</mark>: <span class="ex">Il est important / urgent / nécessaire / fondamental de défendre les grands principes.</span> También: <i>il faut</i> + infinitif.</p>
+<h3>Les verbes en -uire au présent</h3>
+<p>Dos bases (como <i>lire</i>): <b>détrui-</b> / <b>détruis-</b></p>
+<table><tr><td class="sb">je <b>détrui</b>s</td><td class="lb">nous <b>détruis</b>ons</td></tr><tr><td class="sb">tu <b>détrui</b>s</td><td class="lb">vous <b>détruis</b>ez</td></tr><tr><td class="sb">il/elle/on <b>détrui</b>t</td><td class="lb">ils/elles <b>détruis</b>ent</td></tr></table><p style="font-size:15px;color:var(--mute)">Azul: base corta (singular). Rojo: base larga con -s- (plural).</p>
+<p>Igual: conduire, produire, réduire, construire, traduire. Participio: détruit, conduit, produit, réduit, construit, traduit.</p>
+<h3>Exprimer un espoir pour l'avenir</h3>@@espoir@@
+<ul hidden><li><b>j'espère</b> + nombre o infinitivo: <span class="ex">J'espère vivre dans un monde de tolérance.</span></li>
+<li><b>j'espère que / j'ai l'espoir que</b> + <mark>futur simple</mark>: <span class="ex">J'espère que les nouvelles générations réussiront…</span></li>
+<li><b>je rêve de / d'</b> + nombre o infinitivo: <span class="ex">Je rêve d'une société plus égalitaire.</span></li></ul>
+<div class="tip">Para el presente: <i>j'espère que</i> + presente (J'espère que tu vas bien). ¡Nunca subjuntivo después de <i>espérer</i>!</div>
+<h3>Futur simple (repaso)</h3><p>Infinitivo (sin -e final) + -ai, -as, -a, -ons, -ez, -ont: je réussirai, nous construirons. Irregulares: être → ser-, avoir → aur-, faire → fer-, aller → ir-, pouvoir → pourr-, devenir → deviendr-.</p>
+<h3>Vocabulaire: valeurs et problèmes</h3>@@values@@
+<table hidden><tr><th>Valor (adjetivo → nombre)</th><th>Problema al que responde</th></tr>
+<tr><td>égalitaire → l'égalité · solidaire → la solidarité</td><td>la pauvreté, les inégalités sociales</td></tr>
+<tr><td>inclusif → l'inclusion</td><td>l'exclusion</td></tr>
+<tr><td>respectueux → le respect (des différences)</td><td>les discriminations, les préjugés</td></tr>
+<tr><td>attentif à l'environnement → l'attention à l'environnement</td><td>le réchauffement climatique, la destruction de la biodiversité</td></tr>
+<tr><td>libre → la liberté</td><td></td></tr></table>
+<p>Verbo → nombre: détruire → la destruction, réduire → la réduction, produire → la production, construire → la construction.</p>
+<h3>Phonétique</h3><p>[w] como en <i>oui, moi, loin</i> · [ɥ] como en <i>huit, lui, nuit, juin</i>.</p>
+<h3>Cultura</h3><p>Referencias históricas del siglo XX en Francia; Francia en la Unión Europea. Estrategia: hacer un balance de tu aprendizaje.</p>`
+};
+
+/* ---------- PREGUNTAS: [lección, tipo m/i, pregunta, opciones (1ª correcta) o respuestas, explicación] ---------- */
+const Q=[
+["7.1","m","Quand je suis arrivé à la gare, le train ___ .",["était déjà parti","est déjà parti","partait déjà","partira"],"El tren se fue ANTES de que yo llegara: acción anterior a otra pasada → plus-que-parfait."],
+["7.1","m","Le plus-que-parfait se forme avec…",["avoir / être à l'imparfait + participe passé","avoir / être au présent + participe passé","avoir / être au futur + infinitif","le radical de nous + -ais"],"Imparfait del auxiliar + participio: j'avais fini, j'étais parti."],
+["7.1","i","Elle a retrouvé le livre qu'elle ___ (perdre) la semaine d'avant.",["avait perdu"],"Perdió el libro antes de encontrarlo → avait perdu."],
+["7.1","i","La police a arrêté l'homme qui ___ (voler) la voiture.",["avait volé"],"Robó antes de ser arrestado → avait volé."],
+["7.1","i","Ils sont arrivés en retard parce qu'ils ___ (se perdre).",["s'étaient perdus"],"Verbo pronominal → être: ils s'étaient perdus (concordancia en plural)."],
+["7.1","i","Léa est rentrée chez elle : elle ___ (dormir) chez une amie.",["avait dormi"],"Durmió en lo de una amiga antes de volver → avait dormi."],
+["7.1","i","Hier, la jeune fille qui ___ (disparaître) est rentrée.",["avait disparu"],"Desapareció antes de volver → avait disparu (disparaître usa avoir)."],
+["7.1","m","Nous étions contents : nous ___ le match.",["avions gagné","étions gagné","avons gagné","gagnions"],"gagner usa avoir → nous avions gagné."],
+["7.1","i","sérieux → ___ (adverbe)",["sérieusement"],"Femenino sérieuse + -ment."],
+["7.1","i","prudent → ___ (adverbe)",["prudemment"],"-ent → -emment."],
+["7.1","i","évident → ___ (adverbe)",["évidemment"],"-ent → -emment."],
+["7.1","i","constant → ___ (adverbe)",["constamment"],"-ant → -amment."],
+["7.1","i","suffisant → ___ (adverbe)",["suffisamment"],"-ant → -amment."],
+["7.1","i","vrai → ___ (adverbe)",["vraiment"],"Termina en vocal: masculino + -ment."],
+["7.1","i","gentil → ___ (adverbe)",["gentiment"],"Irregular: gentiment."],
+["7.1","i","actif → ___ (adverbe)",["activement"],"Femenino active + -ment."],
+["7.1","i","attentif → ___ (adverbe)",["attentivement"],"Femenino attentive + -ment."],
+["7.1","i","concret → ___ (adverbe)",["concrètement"],"Femenino concrète + -ment."],
+["7.1","m","Il faut vérifier les sources de manière systématique = il faut vérifier les sources ___ .",["systématiquement","systématiquemment","systématiqueument","systématiment"],"systématique (ya termina en -e) + -ment."],
+["7.1","m","¿Cómo se pronuncia el final de «prudemment»?",["[amɑ̃], como «a-man»","[emɑ̃], como «e-man»","[ɑ̃mɑ̃], como «an-man»"],"-emment y -amment se pronuncian igual: [amɑ̃]."],
+["7.1","m","La première page d'un journal s'appelle…",["la une","la rubrique","le chapeau","le titre"],"La une = la portada."],
+["7.1","m","Le court texte sous le titre qui résume l'article, c'est…",["le chapeau","la une","la légende","le fait-divers"],"Le chapeau = la bajada/copete. La légende es el epígrafe de una foto."],
+["7.1","m","Un accident ou un vol raconté dans la presse, c'est…",["un fait-divers","un éditorial","une rubrique","une infox"],"Fait-divers = noticia de sucesos/policiales."],
+["7.1","m","Mot français pour «fake news» :",["une infox","une info","un scoop","une rubrique"],"Infox = info + intox."],
+["7.1","m","Une photo modifiée pour tromper est…",["truquée","fiable","crédible","authentique"],"Truqué(e) = trucado/manipulado."],
+["7.1","m","Après l'accident, la victime a ___ contre le conducteur.",["porté plainte","ouvert une enquête","interpellé","percuté"],"Porter plainte = hacer la denuncia."],
+["7.1","m","La police a ___ un suspect.",["interpellé","porté plainte","provoqué","percuté"],"Interpeller = detener/interpelar."],
+["7.1","m","La voiture est ___ en collision avec un camion.",["entrée","rentrée","allée","venue"],"Entrer en collision avec = chocar con."],
+["7.1","m","Un quotidien paraît…",["tous les jours","toutes les semaines","tous les mois"],"Un quotidien = diario; un hebdomadaire = semanal; un mensuel = mensual."],
+["7.1","m","Une information sûre, qu'on peut croire, est…",["fiable","truquée","fausse","une rumeur"],"Fiable = confiable."],
+
+["7.2","m","Pourquoi ___ fait ce choix ?",["a-t-on","a-on","on a-t-il","a-il on"],"Verbo terminado en vocal + on → -t-: a-t-on."],
+["7.2","i","Le champion va gagner ? → Le champion ___ gagner ?",["va-t-il"],"Sujeto nombre → se repite con pronombre; va termina en vocal → va-t-il."],
+["7.2","i","Les athlètes participeront ? → Les athlètes ___ ?",["participeront-ils"],"Sujeto nombre plural → participeront-ils (sin -t-, termina en consonante)."],
+["7.2","i","Marie aime le tennis ? → Marie ___ le tennis ?",["aime-t-elle"],"aime termina en vocal → aime-t-elle."],
+["7.2","i","Elle a gagné ? → ___ gagné ?",["a-t-elle"],"a + elle → a-t-elle."],
+["7.2","i","Vous pratiquez un sport ? → ___ un sport ?",["pratiquez-vous"],"Inversión simple: pratiquez-vous."],
+["7.2","m","¿Cuándo se agrega -t- en la pregunta invertida?",["Cuando el verbo termina en vocal y sigue il/elle/on","Siempre con ils/elles","Cuando el sujeto es un nombre","Solo en passé composé"],"Para facilitar la pronunciación: va-t-il, aime-t-on, a-t-elle."],
+["7.2","m","Cet événement ___ inciter les gens à faire du sport ?",["va-t-il","va-il","il va-t-il","va-t-elle"],"événement es masculino → va-t-il."],
+["7.2","i","«Le match commence à 20 h.» → Il dit ___ le match commence à 20 h.",["que"],"Afirmación → dire que."],
+["7.2","i","«Tu viens au stade ?» → Elle me demande ___ je viens au stade.",["si"],"Pregunta oui/non → demander si."],
+["7.2","i","«Qu'est-ce que tu regardes ?» → Il me demande ___ je regarde.",["ce que"],"Qu'est-ce que → ce que."],
+["7.2","i","«Où est l'arbitre ?» → Il demande ___ est l'arbitre.",["où"],"La palabra interrogativa se mantiene: où."],
+["7.2","i","«Comment vous sentez-vous ?» → On lui demande ___ il se sent.",["comment"],"Se mantiene comment, y desaparece la inversión."],
+["7.2","i","«Que faut-il faire pour participer ?» → Ils demandent ___ il faut faire pour participer.",["ce qu'","ce qu"],"Que → ce que (ce qu' delante de vocal)."],
+["7.2","m","«Je suis fatigué», dit Paul. → Paul dit…",["qu'il est fatigué","que je suis fatigué","s'il est fatigué","ce qu'il est fatigué"],"Afirmación → que, y je → il."],
+["7.2","m","«Avez-vous un billet ?» → Le contrôleur nous demande…",["si nous avons un billet","que nous avons un billet","ce que nous avons un billet","avons-nous un billet"],"Pregunta oui/non → si, sin inversión."],
+["7.2","m","«Pourquoi tu t'entraînes autant ?» → Il me demande…",["pourquoi je m'entraîne autant","si je m'entraîne autant","ce que je m'entraîne autant","que je m'entraîne autant"],"Se conserva pourquoi; cambia tu → je."],
+["7.2","m","La personne qui fait respecter les règles du match :",["l'arbitre","l'entraîneur","le supporter","l'athlète"],"L'arbitre = el árbitro."],
+["7.2","m","La personne qui prépare et conseille les sportifs :",["l'entraîneur","l'arbitre","le spectateur","le supporter"],"L'entraîneur = el entrenador."],
+["7.2","m","Quand aucune équipe ne gagne, c'est…",["un match nul","une défaite","une victoire","un record"],"Match nul = empate."],
+["7.2","m","Faire mieux que le meilleur résultat jamais obtenu :",["battre un record","perdre un match","s'entraîner","supporter une équipe"],"Battre un record = batir un récord."],
+["7.2","m","Une compétition avec plusieurs matchs et des éliminations :",["un tournoi","un maillot","un podium","un arbitre"],"Un tournoi = un torneo."],
+["7.2","m","50 % =",["la moitié","un tiers","un quart","la plupart"],"La moitié = la mitad."],
+["7.2","m","25 % =",["un quart","un tiers","la moitié","trois quarts"],"Un quart = un cuarto."],
+["7.2","m","75 % =",["les trois quarts","les deux tiers","un quart","la majorité absolue"],"Les trois quarts."],
+["7.2","m","33 % =",["un tiers","un quart","deux tiers","la minorité"],"Un tiers = un tercio."],
+["7.2","m","66 % =",["les deux tiers","un tiers","la moitié","les trois quarts"],"Les deux tiers."],
+["7.2","m","«Un Français sur cinq fait du vélo» =",["20 %","5 %","50 %","15 %"],"1 de cada 5 = 20 %."],
+["7.2","m","¿Cómo suena la x en «exemple»?",["[gz]","[ks]","[s]","muda"],"ex + vocal suele sonar [gz]: exemple, examen, exercice."],
+["7.2","m","¿Cómo suena la x en «taxi»?",["[ks]","[gz]","[z]","muda"],"Taxi, excellent, texte → [ks]."],
+["7.2","m","¿Cómo suena la x en «deuxième»?",["[z]","[ks]","[gz]","[s]"],"Deuxième, sixième, dixième → [z]."],
+
+["7.3","m","Mon livre préféré ? C'est ___ de Pennac.",["celui","celle","ceux","celles"],"livre = masculino singular → celui."],
+["7.3","m","J'aime les BD, surtout ___ qui sont drôles.",["celles","ceux","celui","celle"],"BD (bande dessinée) = femenino plural → celles."],
+["7.3","m","Quelle histoire tu préfères ? ___-ci ou ___-là ?",["Celle","Celui","Ceux","Celles"],"histoire = femenino singular → celle-ci / celle-là."],
+["7.3","m","Tu lis les romans de Zola ou ___ de Hugo ?",["ceux","celles","celui","ce"],"romans = masculino plural → ceux."],
+["7.3","i","Cette saga est ___ que je relirai le plus.",["celle"],"saga = femenino singular → celle."],
+["7.3","i","Les livres qui m'ont marqué ? ___ que j'ai lus à 15 ans.",["ceux"],"livres = masculino plural → ceux."],
+["7.3","i","Ces deux poésies sont belles, mais je préfère ___-ci.",["celle"],"poésie = femenino singular → celle-ci."],
+["7.3","m","Un pronombre demostrativo NUNCA se usa…",["solo, sin -ci/-là, qui/que o de","con -ci","con de","con qui"],"Siempre va acompañado: celui-ci, celle qui…, ceux de…"],
+["7.3","m","C'est ___ roman de l'année !",["le meilleur","le mieux","le plus bon","le plus meilleur"],"Superlativo de bon → le meilleur."],
+["7.3","m","C'est l'autrice qui écrit ___ .",["le mieux","le meilleur","le plus bien","la meilleure"],"Superlativo de bien (adverbio) → le mieux."],
+["7.3","m","C'est le livre qui m'a donné ___ émotion.",["le plus d'","le plus","la plus","le plus de la"],"le plus de + nombre (de → d' ante vocal)."],
+["7.3","i","C'est l'histoire ___ (+ belle) du moment.",["la plus belle"],"histoire es femenino → la plus belle."],
+["7.3","i","C'est le coup de théâtre ___ (− attendu) de la saga.",["le moins attendu"],"Superlativo de inferioridad: le moins + adjetivo."],
+["7.3","m","Celui que je relirai ___ !",["le plus","la plus","plus de","le plus de"],"Verbo + le plus (invariable)."],
+["7.3","m","Ce sont ___ histoires de la collection.",["les meilleures","les mieux","les plus bonnes","les meilleurs"],"bon concuerda: histoires (f. pl.) → les meilleures."],
+["7.3","m","¿Cuál expresa DESACUERDO?",["Je ne partage pas ton avis.","Tu as raison !","Je suis d'accord avec toi.","C'est vrai."],"Je ne partage pas ton avis = no comparto tu opinión."],
+["7.3","i","Tu ___ raison, ce livre est génial !",["as"],"Avoir raison = tener razón."],
+["7.3","i","Je ne suis pas ___ avec toi.",["d'accord"],"Être d'accord."],
+["7.3","m","Un changement inattendu dans l'histoire :",["un rebondissement","un dénouement","un personnage","un recueil"],"Rebondissement = giro inesperado."],
+["7.3","m","La fin de l'histoire, quand l'intrigue se résout :",["le dénouement","le début","le rebondissement","le ton"],"Dénouement = desenlace."],
+["7.3","m","Un roman avec un crime et une enquête :",["un polar","un essai","un conte","un recueil"],"Polar = roman policier."],
+["7.3","m","Un livre qui réunit des poèmes :",["un recueil","un polar","une saga","une BD"],"Un recueil de poèmes."],
+["7.3","m","Une histoire de famille en plusieurs tomes :",["une saga","un essai","une biographie","un conte"],"Une saga."],
+["7.3","m","Le livre que j'ai le plus aimé dernièrement, c'est mon…",["coup de cœur","coup de théâtre","coup de pied","rebondissement"],"Coup de cœur = flechazo, favorito."],
+
+["8.1","m","C'est ton album photo ? — Oui, c'est ___ .",["le mien","la mienne","les miens","le tien"],"album (m. sing.), a mí → le mien."],
+["8.1","m","Ce n'est pas ma valise, c'est ___ (à elle).",["la sienne","le sien","la leur","la tienne"],"valise (f. sing.), a ella → la sienne."],
+["8.1","m","Nos parents sont nés en Italie. Et ___ (à vous) ?",["les vôtres","le vôtre","vos","les leurs"],"parents (pl.), a ustedes → les vôtres."],
+["8.1","i","Mes photos sont en noir et blanc, ___ (à toi) sont en couleur.",["les tiennes"],"photos (f. pl.), a ti → les tiennes."],
+["8.1","i","Leur maison est grande, ___ (à nous) est petite.",["la nôtre"],"maison (f. sing.), a nosotros → la nôtre (¡con acento!)."],
+["8.1","i","Mon grand-père est italien, ___ (à lui) est espagnol.",["le sien"],"grand-père (m. sing.), a él → le sien."],
+["8.1","i","J'ai mes souvenirs, ils ont ___ (à eux).",["les leurs"],"souvenirs (pl.), a ellos → les leurs."],
+["8.1","m","El pronombre posesivo concuerda con…",["la cosa poseída","el poseedor","el sujeto del verbo"],"Sa voiture à lui → la sienne (femenino por voiture)."],
+["8.1","m","¿Cuál es femenino?",["transmission","moment","mariage","héritage"],"-sion/-tion → femenino: la transmission."],
+["8.1","m","¿Cuál es masculino?",["déménagement","jeunesse","enfance","fierté"],"-ment → masculino: le déménagement."],
+["8.1","m","¿Cuál de estos nombres es femenino?",["identité","voyage","appartement","nuage"],"-té → femenino: l'identité (la)."],
+["8.1","m","___ musée",["un","une"],"Excepción: un musée (aunque termina en -ée)."],
+["8.1","m","___ plage",["une","un"],"Excepción: une plage (aunque termina en -age)."],
+["8.1","m","___ silence",["le","la"],"Excepción: le silence (aunque termina en -ence)."],
+["8.1","m","___ image",["une","un"],"Excepción: une image."],
+["8.1","m","___ été",["un","une"],"Excepción: un été (aunque termina en -té)."],
+["8.1","m","Le père de mon grand-père est mon…",["arrière-grand-père","beau-père","grand-oncle","petit-fils"],"Tres generaciones antes → arrière-grand-père (bisabuelo)."],
+["8.1","m","Le mari de ma sœur est mon…",["beau-frère","beau-père","neveu","cousin"],"Beau-frère = cuñado."],
+["8.1","m","La mère de mon mari / ma femme est ma…",["belle-mère","belle-sœur","grand-tante","nièce"],"Belle-mère = suegra."],
+["8.1","m","Les enfants de mes enfants sont mes…",["petits-enfants","neveux","ascendants","arrière-petits-enfants"],"Petits-enfants = nietos."],
+["8.1","m","Les générations précédentes =",["les ascendants","les descendants","la belle-famille","les cousins"],"Ascendants = antepasados (padres, abuelos…)."],
+["8.1","m","La fille de mon frère est ma…",["nièce","cousine","petite-fille","belle-fille"],"Nièce = sobrina."],
+["8.1","m","Le mari de ma fille est mon…",["gendre","beau-frère","neveu","petit-fils"],"Gendre = yerno."],
+["8.1","m","On peut ___ une trace.",["laisser","connaître","se souvenir","raconter"],"Laisser une trace = dejar una huella."],
+["8.1","m","Écrire un livre pour ___ la mémoire familiale à ses enfants.",["transmettre","laisser tomber","garder pour soi","oublier"],"Transmettre = transmitir."],
+["8.1","m","«Quelques années plus tard» sirve para…",["indicar la cronología","expresar una causa","comparar","expresar un deseo"],"Expresión de tiempo para ordenar una biografía."],
+["8.1","i","Il est né ___ 1952 et il s'est marié ___ les années 70. (dos palabras, separadas por espacio)",["en dans"],"en + año; dans les années + década."],
+["8.1","m","¿Cuál está bien escrito?",["naïf","naif","naîf","naéf"],"Tréma: la i se pronuncia aparte: na-if."],
+["8.1","m","En «il a eu un enfant», las vocales…",["se encadenan sin pausa (enchaînement)","se separan con una pausa","se eliminan"],"Enchaînement vocalique."],
+
+["8.2","m","Il y avait ___ élèves dans la classe : plus de trente !",["plusieurs","quelques","certaine","aucun"],"Cantidad importante → plusieurs."],
+["8.2","m","J'ai seulement ___ souvenirs de cette époque.",["quelques","plusieurs","certaines","beaucoup"],"Pequeña cantidad (seulement) → quelques."],
+["8.2","m","___ familles avaient une cave, d'autres non.",["Certaines","Certains","Quelques","Plusieurs"],"Parte de un conjunto + familles (f.) → certaines."],
+["8.2","m","___ outils étaient communs à tout le village.",["Certains","Certaines","Quelque","Plusieures"],"outils (m. pl.) → certains. ¡«plusieures» no existe!"],
+["8.2","m","«Plusieurs» y «quelques» son…",["invariables (iguales en masc. y fem.)","solo masculinos","solo femeninos"],"No cambian: plusieurs stylos / plusieurs trousses."],
+["8.2","m","On restait à la maison ___ la pluie.",["à cause de","grâce à","parce que","donc"],"Causa negativa + nombre → à cause de."],
+["8.2","m","On conservait les aliments ___ la glace.",["grâce à","à cause de","car","alors"],"Causa positiva + nombre → grâce à."],
+["8.2","m","Il n'y avait pas de télé, ___ on lisait beaucoup.",["donc","parce que","à cause de","car"],"Consecuencia → donc."],
+["8.2","m","On jouait dehors ___ on n'avait pas de jeux vidéo.",["car","donc","grâce à","alors"],"Causa + frase → car / parce que."],
+["8.2","m","On n'avait pas d'aspirateur. ___ on nettoyait tout à la main.",["C'est pour ça qu'","Parce qu'","À cause d'","Grâce à"],"Consecuencia → c'est pour ça que."],
+["8.2","m","«Alors», «donc», «c'est pour ça que» introducen…",["una consecuencia","una causa","una condición"],"Introducen el resultado."],
+["8.2","i","Tu te sers de ton ordinateur ? — Oui, je m'___ sers tous les jours.",["en"],"se servir DE → en."],
+["8.2","i","Il pense à son enfance ? — Oui, il ___ pense souvent.",["y"],"penser À + cosa → y."],
+["8.2","i","Vous avez besoin de ce téléphone ? — Non, nous n'___ avons pas besoin.",["en"],"avoir besoin DE → en."],
+["8.2","i","Elle jouait aux billes ? — Oui, elle ___ jouait.",["y"],"jouer À → y."],
+["8.2","i","Tu es habituée à la vie en ville ? — Oui, j'___ suis habituée.",["y"],"être habitué(e) À → y."],
+["8.2","i","On parle de la crise ? — Oui, on ___ parle beaucoup.",["en"],"parler DE + cosa → en."],
+["8.2","i","Tu peux te passer de ton portable ? — Non, je ne peux pas m'___ passer.",["en"],"se passer DE → en."],
+["8.2","m","Tu penses à ta grand-mère ? — Oui, …",["je pense à elle","j'y pense","j'en pense","je lui pense"],"En e y no reemplazan personas: penser à quelqu'un → à + pronombre tónico."],
+["8.2","i","changer → un ___",["changement"],"un changement."],
+["8.2","i","améliorer → une ___",["amélioration"],"une amélioration."],
+["8.2","i","disparaître → une ___",["disparition"],"une disparition."],
+["8.2","i","apparaître → une ___",["apparition"],"une apparition."],
+["8.2","i","innover → une ___",["innovation"],"une innovation."],
+["8.2","i","une dégradation → (verbe) ___",["dégrader","se dégrader"],"(se) dégrader."],
+["8.2","i","une évolution → (verbe) ___",["évoluer"],"évoluer."],
+["8.2","i","une révolution → (verbe) ___",["révolutionner"],"révolutionner."],
+["8.2","m","Avant la machine à laver, on faisait bouillir le linge dans…",["une lessiveuse","un aspirateur","un mixeur","une console"],"La lessiveuse: un recipiente grande para hervir la ropa."],
+["8.2","m","Autrefois, à l'école, les élèves portaient…",["une blouse","une tablette","un smartphone","un maillot"],"La blouse = guardapolvo escolar."],
+["8.2","m","Petites boules de verre pour jouer :",["les billes","la console","les cartes","la corde à sauter"],"Les billes = las bolitas (canicas)."],
+["8.2","m","Avant, on écrivait avec une plume et…",["un encrier","un aspirateur","une lessiveuse","un cartable"],"L'encrier = el tintero."],
+["8.2","i","Avant, nous ___ (jouer, imparfait) dans la rue.",["jouions"],"Hábito del pasado → imparfait: nous jouions."],
+
+["8.3","m","Il est urgent ___ agir.",["d'","à","que","pour"],"il est + adjetivo + de + infinitivo (de → d' ante vocal)."],
+["8.3","i","Il est nécessaire ___ protéger la planète.",["de"],"il est nécessaire DE + infinitivo."],
+["8.3","m","Il est important ___ respecter les différences.",["de","à","que","pour"],"Estructura impersonal con de."],
+["8.3","i","Nous ___ (construire) un monde meilleur.",["construisons"],"Base larga: construis- + ons."],
+["8.3","i","Les usines ___ (produire) trop de CO2.",["produisent"],"ils produisent."],
+["8.3","i","Tu ___ (conduire) une voiture électrique ?",["conduis"],"tu conduis."],
+["8.3","i","Elle ___ (traduire) des romans.",["traduit"],"il/elle traduit (base corta + t)."],
+["8.3","i","Vous ___ (réduire) vos déchets ?",["réduisez"],"vous réduisez."],
+["8.3","i","L'homme ___ (détruire) la forêt.",["détruit"],"il détruit."],
+["8.3","i","Je ___ (réduire) ma consommation de viande.",["réduis"],"je réduis."],
+["8.3","m","Participe passé de «construire» :",["construit","construisu","construi","construisé"],"construit (j'ai construit)."],
+["8.3","m","J'espère que les jeunes ___ à changer le monde.",["réussiront","réussir","aient réussi","réussiraient"],"J'espère que + futur simple."],
+["8.3","m","Je rêve ___ une société plus juste.",["d'","que","à","de la"],"Rêver de + nombre (d' ante vocal)."],
+["8.3","m","J'espère ___ dans un monde de tolérance.",["vivre","de vivre","que vivre","à vivre"],"Espérer + infinitivo directo, sin preposición."],
+["8.3","i","J'ai l'espoir que nous ___ (considérer, futur) la diversité comme une force.",["considérerons"],"Futur: considérer + -ons."],
+["8.3","i","J'espère qu'un jour il n'y ___ (avoir, futur) plus de pauvreté.",["aura"],"avoir → aur- + a."],
+["8.3","i","J'espère que le monde ___ (être, futur) plus égalitaire.",["sera"],"être → ser- + a."],
+["8.3","i","solidaire → la ___",["solidarité"],"la solidarité."],
+["8.3","i","libre → la ___",["liberté"],"la liberté."],
+["8.3","i","égalitaire → l'___",["égalité"],"l'égalité."],
+["8.3","i","inclusif → l'___",["inclusion"],"l'inclusion."],
+["8.3","i","respectueux → le ___",["respect"],"le respect."],
+["8.3","i","détruire → la ___",["destruction"],"la destruction."],
+["8.3","i","réduire → la ___",["réduction"],"la réduction."],
+["8.3","i","construire → la ___",["construction"],"la construction."],
+["8.3","m","L'attention à l'environnement répond surtout au problème…",["du réchauffement climatique","des préjugés","de l'exclusion","de la pauvreté"],"Ambiente ↔ clima y biodiversidad."],
+["8.3","m","L'inclusion répond au problème…",["de l'exclusion","du réchauffement climatique","de la destruction des forêts"],"Inclusión ↔ exclusión."],
+["8.3","m","Le respect des différences répond…",["aux préjugés et aux discriminations","à la pauvreté","au réchauffement climatique"],"Respeto ↔ prejuicios/discriminación."],
+["8.3","m","La solidarité répond surtout…",["à la pauvreté et aux inégalités sociales","aux préjugés","à la destruction de la biodiversité"],"Solidaridad ↔ pobreza/desigualdad."],
+["8.3","m","¿Qué sonido tiene «huit»?",["[ɥ], como en «lui»","[w], como en «oui»"],"u + vocal → [ɥ]: huit, nuit, juin."],
+["8.3","m","¿Qué sonido tiene «moi»?",["[w], como en «oui»","[ɥ], como en «lui»"],"oi → [wa]."]
+];
+
+/* ---------- VOCABULARIO: [lección, francés, español] ---------- */
+const V=`7.1|la une|la portada
+7.1|un article|un artículo
+7.1|une rubrique|una sección (del diario)
+7.1|le journal télévisé (JT)|el noticiero de TV
+7.1|l'information en continu|noticias las 24 h
+7.1|un fait-divers|una noticia de sucesos / policial
+7.1|le titre|el título
+7.1|le chapeau|la bajada / el copete
+7.1|un quotidien|un diario
+7.1|un hebdomadaire|un semanario
+7.1|l'actualité|la actualidad
+7.1|provoquer un accident|provocar un accidente
+7.1|entrer en collision avec|chocar con
+7.1|percuter un piéton|atropellar a un peatón
+7.1|porter plainte|hacer la denuncia
+7.1|ouvrir une enquête|abrir una investigación
+7.1|interpeller un suspect|detener a un sospechoso
+7.1|un témoin|un testigo
+7.1|une victime|una víctima
+7.1|blessé(e)|herido/a
+7.1|une infox / une fake news|una noticia falsa
+7.1|la désinformation|la desinformación
+7.1|fiable|confiable
+7.1|crédible|creíble
+7.1|truqué(e)|trucado/a, manipulado/a
+7.1|vérifier la source|verificar la fuente
+7.1|une rumeur|un rumor
+7.1|décrypter|descifrar, analizar
+7.1|une nouvelle réconfortante|una noticia reconfortante
+7.2|un(e) athlète|un/a atleta
+7.2|un(e) supporter|un/a hincha
+7.2|un arbitre|un árbitro
+7.2|un(e) entraîneur(-euse)|un/a entrenador/a
+7.2|une équipe|un equipo
+7.2|un tournoi|un torneo
+7.2|un championnat|un campeonato
+7.2|une épreuve|una prueba (deportiva)
+7.2|une course|una carrera
+7.2|une victoire|una victoria
+7.2|une défaite|una derrota
+7.2|un match nul|un empate
+7.2|battre un record|batir un récord
+7.2|s'entraîner|entrenar(se)
+7.2|une médaille|una medalla
+7.2|une coupe|una copa
+7.2|un maillot|una camiseta (deportiva)
+7.2|la majorité / la plupart des|la mayoría (de)
+7.2|la moitié|la mitad
+7.2|un tiers|un tercio
+7.2|un quart|un cuarto
+7.2|un sur deux|uno de cada dos
+7.2|un sondage|una encuesta
+7.3|un roman policier / un polar|una novela policial
+7.3|une BD (bande dessinée)|una historieta, un cómic
+7.3|un essai|un ensayo
+7.3|un recueil de poèmes|un poemario
+7.3|un conte|un cuento
+7.3|un tome|un tomo
+7.3|un personnage|un personaje
+7.3|l'intrigue|la trama
+7.3|un rebondissement|un giro inesperado
+7.3|le dénouement|el desenlace
+7.3|un univers burlesque|un universo burlesco
+7.3|un ton malicieux|un tono pícaro
+7.3|des dialogues percutants|diálogos contundentes
+7.3|un coup de cœur|un flechazo, un favorito
+7.3|je ne partage pas ton avis|no comparto tu opinión
+7.3|tu as raison|tenés razón
+7.3|pas du tout|para nada
+8.1|les ascendants|los antepasados (generaciones anteriores)
+8.1|les descendants|los descendientes
+8.1|la belle-famille|la familia política
+8.1|l'arrière-grand-père|el bisabuelo
+8.1|les petits-enfants|los nietos
+8.1|le beau-père|el suegro / el padrastro
+8.1|la belle-mère|la suegra / la madrastra
+8.1|le beau-frère|el cuñado
+8.1|la belle-sœur|la cuñada
+8.1|le gendre|el yerno
+8.1|la belle-fille|la nuera / la hijastra
+8.1|le neveu / la nièce|el sobrino / la sobrina
+8.1|le grand-oncle|el tío abuelo
+8.1|un aïeul|un antepasado
+8.1|laisser une trace|dejar una huella
+8.1|garder des souvenirs|guardar recuerdos
+8.1|connaître ses origines|conocer sus orígenes
+8.1|se souvenir de|acordarse de
+8.1|un témoignage|un testimonio
+8.1|grandir|crecer
+8.1|prendre sa retraite|jubilarse
+8.1|déménager|mudarse
+8.1|dans les années 60|en los años 60
+8.1|quelques années plus tard|algunos años más tarde
+8.2|une lessiveuse|una olla para hervir la ropa
+8.2|un lavoir|un lavadero
+8.2|un fer à repasser|una plancha
+8.2|une machine à laver|un lavarropas
+8.2|un aspirateur|una aspiradora
+8.2|un mixeur|una licuadora
+8.2|les billes|las bolitas (canicas)
+8.2|une corde à sauter|una soga de saltar
+8.2|une blouse|un guardapolvo
+8.2|un encrier|un tintero
+8.2|une ardoise|una pizarrita
+8.2|un cartable|una mochila escolar
+8.2|une trousse|una cartuchera
+8.2|une cave|un sótano
+8.2|une amélioration|una mejora
+8.2|une dégradation|un deterioro
+8.2|à cause de|por culpa de, a causa de
+8.2|grâce à|gracias a
+8.2|c'est pour ça que|por eso
+8.2|plusieurs|varios/as
+8.2|quelques|algunos/as, unos pocos
+8.3|l'égalité|la igualdad
+8.3|la solidarité|la solidaridad
+8.3|l'inclusion|la inclusión
+8.3|l'attention à l'environnement|el cuidado del medio ambiente
+8.3|le réchauffement climatique|el calentamiento global
+8.3|la pauvreté|la pobreza
+8.3|les préjugés|los prejuicios
+8.3|les inégalités sociales|las desigualdades sociales
+8.3|détruire|destruir
+8.3|réduire|reducir
+8.3|produire|producir
+8.3|construire|construir
+8.3|il est urgent de…|es urgente…
+8.3|j'ai l'espoir que…|tengo la esperanza de que…
+8.3|je rêve de…|sueño con…`.split("\n").map(l=>l.split("|"));
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/\s*'\s*/g,"'").replace(/\s+/g," ").trim().replace(/[.!?]+$/,"");
+const flat=s=>norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/œ/g,"oe");
+const qtext=q=>esc(q).replace(/___/g,'<span class="blank"></span>');
+let prog={};try{prog=JSON.parse(localStorage.getItem("mae2-d78")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("mae2-d78",JSON.stringify(prog))}catch(e){}};
+Q.forEach(q=>q.k=q[0]+"|"+q[2]);
+let filt="all";
+const inF=l=>filt==="all"||filt===l||(filt.length===1&&l[0]===filt);
+
+/* ---------- FIGURAS (SVG dibujado a mano) ---------- */
+const svg=(vb,label,inner,minw)=>`<svg viewBox="${vb}" role="img" aria-label="${label}"${minw?` style="min-width:${minw}px"`:""}>${inner}</svg>`;
+const fig=(body,cap,scroll)=>`<figure>${scroll?`<div class="scroll">${body}</div>`:body}<figcaption>${cap}</figcaption></figure>`;
+const flow=rows=>`<div class="flow">${rows.map(([c,r,ex])=>`<div><span class="c">${c}</span><span class="ar">→</span><span class="r"><b>${r}</b><small>${ex}</small></span></div>`).join("")}</div>`;
+const ICO={
+lessiveuse:`<rect x="14" y="24" width="72" height="8" rx="3" class="fI"/><path d="M20,32 h60 l-6,50 h-48 z" class="fL st"/><rect x="6" y="40" width="14" height="6" rx="2" class="fI"/><rect x="80" y="40" width="14" height="6" rx="2" class="fI"/><path d="M38,18 q-6,-6 0,-12 M50,18 q-6,-6 0,-12 M62,18 q-6,-6 0,-12" class="sI"/>`,
+machine:`<rect x="18" y="8" width="64" height="78" rx="8" class="fG st"/><rect x="18" y="8" width="64" height="16" rx="6" class="fL"/><circle cx="30" cy="16" r="3" class="fI"/><circle cx="40" cy="16" r="3" class="fI"/><circle cx="50" cy="56" r="21" class="fB st" opacity=".8"/><path d="M38,60 q12,-10 24,0" class="sI" stroke="#fff"/>`,
+encrier:`<rect x="22" y="58" width="40" height="26" rx="5" class="fI"/><rect x="33" y="50" width="18" height="9" rx="2" class="fI"/><path d="M48,56 C58,32 74,14 94,4 C90,24 76,44 52,60 z" class="fY st"/><path d="M52,60 L42,74" class="sI"/>`,
+tablette:`<rect x="24" y="6" width="52" height="80" rx="8" class="fI"/><rect x="29" y="13" width="42" height="62" rx="2" class="fB"/><circle cx="50" cy="80" r="2.5" class="fG"/><path d="M35,28 h28 M35,38 h20 M35,48 h24" stroke="#fff" stroke-width="3"/>`,
+billes:`<circle cx="30" cy="62" r="14" class="fR"/><circle cx="58" cy="66" r="12" class="fB"/><circle cx="78" cy="50" r="10" class="fY st"/><circle cx="48" cy="40" r="9" class="fB"/><circle cx="25" cy="57" r="4" fill="#fff" opacity=".7"/><circle cx="54" cy="62" r="3" fill="#fff" opacity=".7"/>`,
+console:`<path d="M20,38 q0,-14 16,-14 h28 q16,0 16,14 l7,26 q2,12 -8,12 q-8,0 -14,-12 h-30 q-6,12 -14,12 q-10,0 -8,-12 z" class="fI"/><rect x="28" y="40" width="16" height="5" class="fG"/><rect x="33.5" y="34.5" width="5" height="16" class="fG"/><circle cx="64" cy="38" r="4" class="fR"/><circle cx="72" cy="46" r="4" class="fY"/>`,
+ardoise:`<rect x="8" y="14" width="84" height="64" rx="5" fill="#9a6a3a"/><rect x="15" y="21" width="70" height="50" fill="#2d3b35"/><path d="M23,34 h30 M23,46 h46 M23,58 h22" stroke="#fff" stroke-width="2.5"/>`,
+ordinateur:`<rect x="20" y="12" width="60" height="44" rx="4" class="fI"/><rect x="24" y="16" width="52" height="36" class="fB"/><path d="M8,62 h84 l-8,12 h-68 z" class="fL st"/>`,
+fer:`<path d="M12,72 L28,42 H82 L90,72 Z" class="fI"/><path d="M38,42 Q56,12 74,42" class="sI" stroke-width="7"/><rect x="12" y="72" width="78" height="5" class="fL"/>`,
+medaille:`<polygon points="30,4 46,4 58,44 42,44" class="fR"/><polygon points="70,4 54,4 42,44 58,44" class="fB"/><circle cx="50" cy="60" r="22" class="fY st"/><text x="50" y="67" text-anchor="middle" class="tB dk">1</text>`,
+coupe:`<path d="M28,8 h44 v18 a22,22 0 0 1 -44,0 z" class="fY st"/><path d="M28,14 a10,10 0 0 0 0,22 M72,14 a10,10 0 0 1 0,22" class="sI"/><rect x="46" y="48" width="8" height="18" class="fY"/><rect x="33" y="66" width="34" height="12" rx="2" class="fI"/>`,
+podium:`<rect x="8" y="42" width="28" height="40" class="fL st"/><rect x="36" y="22" width="28" height="60" class="fY st"/><rect x="64" y="54" width="28" height="28" class="fL st"/><text x="22" y="66" text-anchor="middle" class="tB">2</text><text x="50" y="48" text-anchor="middle" class="tB dk">1</text><text x="78" y="74" text-anchor="middle" class="tB">3</text>`,
+maillot:`<polygon points="18,24 36,8 44,8 50,16 56,8 64,8 82,24 72,36 66,30 66,84 34,84 34,30 28,36" class="fB"/><text x="50" y="64" text-anchor="middle" class="tB cW">10</text>`,
+sifflet:`<circle cx="38" cy="56" r="20" class="fR"/><rect x="38" y="36" width="46" height="16" rx="3" class="fR"/><circle cx="38" cy="56" r="7" class="fG"/><path d="M84,40 q8,-22 -12,-32" class="sI"/>`
+};
+const ico=(k,x=0,y=0)=>`<g transform="translate(${x},${y})">${ICO[k]}</g>`;
+const pieP=(f,cx,cy,r)=>{if(f>=1)return`<circle cx="${cx}" cy="${cy}" r="${r}" class="fB"/>`;const a=f*2*Math.PI,x=cx+r*Math.sin(a),y=cy-r*Math.cos(a);return`<path d="M${cx},${cy} L${cx},${cy-r} A${r},${r} 0 ${f>.5?1:0} 1 ${x.toFixed(1)},${y.toFixed(1)} Z" class="fB"/>`};
+const pieOne=(f,cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" class="fL"/>${pieP(f,cx,cy,r)}<circle cx="${cx}" cy="${cy}" r="${r}" class="sI"/>`;
+const person=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="7" class="${on?"fR":"fL"}"/><rect x="${x-9}" y="${y+10}" width="18" height="22" rx="8" class="${on?"fR":"fL"}"/>`;
+const people=(n,k,x,y)=>Array.from({length:n},(_,i)=>person(x+i*21,y,i<k)).join("");
+const PIES=[[1/2,"la moitié","50 %"],[1/3,"un tiers","33 %"],[2/3,"les deux tiers","66 %"],[1/4,"un quart","25 %"],[3/4,"les trois quarts","75 %"]];
+const FAM=[[["arrière-grand-père","arrière-grand-mère"],[],[]],[["grand-père","grand-mère"],["grand-oncle","grand-tante"],[]],[["père","mère"],["oncle","tante"],["beau-père","belle-mère"]],[["frère","MOI","sœur"],["cousin","cousine"],["beau-frère","belle-sœur"]],[["fils","fille"],["neveu","nièce"],["gendre","belle-fille"]],[["petit-fils","petite-fille"],["petit-neveu","petite-nièce"],[]],[["arrière-petit-fils","arrière-petite-fille"],[],[]]];
+const FES={"arrière-grand-père":"el bisabuelo","arrière-grand-mère":"la bisabuela","grand-père":"el abuelo","grand-mère":"la abuela","grand-oncle":"el tío abuelo","grand-tante":"la tía abuela","père":"el padre","mère":"la madre","oncle":"el tío","tante":"la tía","beau-père":"el suegro (o padrastro)","belle-mère":"la suegra (o madrastra)","frère":"el hermano","sœur":"la hermana","cousin":"el primo","cousine":"la prima","beau-frère":"el cuñado","belle-sœur":"la cuñada","fils":"el hijo","fille":"la hija","neveu":"el sobrino","nièce":"la sobrina","gendre":"el yerno","belle-fille":"la nuera (o hijastra)","petit-fils":"el nieto","petite-fille":"la nieta","petit-neveu":"el sobrino nieto","petite-nièce":"la sobrina nieta","arrière-petit-fils":"el bisnieto","arrière-petite-fille":"la bisnieta","MOI":"yo"};
+const art=p=>p==="MOI"?"moi":(/^[aeiouéè]/.test(p)?"l'":/(mère|tante|sœur|cousine|fille|nièce)$/.test(p)?"la ":"le ")+p;
+function tree(lab,mark={},reveal=[]){
+ const cx=[140,400,660],cw=250,h=36;let o="";
+ ["ligne directe","oncles, cousins, neveux","belle-famille (du conjoint)"].forEach((t,i)=>o+=`<text x="${cx[i]+cw/2}" y="24" text-anchor="middle" class="tB ${i===2?"cR":"cB"}">${t}</text>`);
+ FAM.forEach((row,r)=>{const y=40+r*50;
+  o+=`<text x="122" y="${y+23}" text-anchor="end" class="tS m">${r===3?"moi":["−3","−2","−1","","+1","+2","+3"][r]+" gén."}</text>`;
+  row.forEach((cell,c)=>{const n=cell.length;if(!n)return;const sw=(cw-(n-1)*6)/n;
+   cell.forEach((p,k)=>{const x=cx[c]+k*(sw+6),me=p==="MOI",show=lab||me||reveal.includes(p);
+    o+=`<g class="pick ${mark[p]||""}" data-p="${p}"><rect x="${x}" y="${y}" width="${sw}" height="${h}" rx="8" class="node${me?" me":""}"/><text x="${x+sw/2}" y="${y+23}" text-anchor="middle" class="${me?"tB dk":"tN"}">${show?p:"?"}</text></g>`})})});
+ o+=`<line x1="30" y1="185" x2="30" y2="45" class="sI" marker-end="url(#ah)"/><text transform="rotate(-90 52 115)" x="52" y="115" text-anchor="middle" class="tS">ascendants</text><line x1="30" y1="235" x2="30" y2="372" class="sI" marker-end="url(#ah)"/><text transform="rotate(-90 52 305)" x="52" y="305" text-anchor="middle" class="tS">descendants</text>`;
+ return svg("0 0 920 390","Árbol de la familia por generaciones, con moi en el centro",o,680);
+}
+const NP=[["le nom du journal",20,18,380,44,330,40,45],["la rubrique",26,66,86,28,112,80,84],["le titre",26,96,370,52,300,126,126],["le chapeau",26,150,370,34,290,170,168],["la photo",26,188,178,100,204,192,190],["l'article",210,196,182,96,388,250,250],["la légende",26,290,178,22,170,300,302]];
+const NES={"le nom du journal":"el nombre del diario","la rubrique":"la sección (Société, Sport…)","le titre":"el título","le chapeau":"la bajada: resume el artículo","la photo":"la foto","l'article":"el cuerpo del artículo","la légende":"el epígrafe de la foto"};
+function news(lab,mark={}){
+ let o=`<rect x="10" y="10" width="390" height="310" rx="6" class="fG st"/><text x="205" y="46" text-anchor="middle" style="font:800 24px Rubik,sans-serif">LE PETIT QUOTIDIEN</text><line x1="24" y1="58" x2="386" y2="58" class="sI"/>
+<rect x="30" y="70" width="78" height="20" rx="4" class="fR"/><text x="69" y="84" text-anchor="middle" class="cW" style="font:700 11px sans-serif">SOCIÉTÉ</text>
+<text x="30" y="118" style="font:700 20px Rubik,sans-serif">Un chien retrouve son</text><text x="30" y="142" style="font:700 20px Rubik,sans-serif">maître après trois ans</text>
+<text x="30" y="164" class="tI">À Lyon, une belle histoire qui</text><text x="30" y="180" class="tI">émeut toute la ville.</text>
+<rect x="30" y="192" width="170" height="92" rx="4" class="fL"/><circle cx="170" cy="212" r="10" class="fY"/><polygon points="36,280 88,226 124,262 150,240 196,280" class="fB" opacity=".55"/>
+<text x="30" y="305" class="tI" style="font-size:11px">Max et son chien Rex, hier.</text>`+Array.from({length:8},(_,i)=>`<rect x="215" y="${200+i*12}" width="${i===7?100:170}" height="5" rx="2" class="fL"/>`).join("");
+ NP.forEach(([n,x,y,w,h,ax,ay,ly])=>{
+  if(lab)o+=`<line x1="${ax}" y1="${ay}" x2="424" y2="${ly-4}" class="sI dash" stroke-width="1.2"/><circle cx="${ax}" cy="${ay}" r="3" class="fR"/><text x="430" y="${ly}" class="tS">${n}</text>`;
+  else o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" class="hit ${mark[n]||""}" data-part="${n}"/>`;
+ });
+ return svg(lab?"0 0 560 330":"0 0 410 330","Portada de un diario con sus partes señaladas",o);
+}
+const VAL=[["l'attention à l'environnement",[0,1]],["le respect des différences",[2,3]],["l'inclusion",[4]],["la solidarité",[5,6]]];
+const PROB=["le réchauffement climatique","la destruction de la biodiversité","les discriminations","les préjugés","l'exclusion","la pauvreté","les inégalités sociales"];
+const book=(n,c)=>`<svg viewBox="0 0 60 44" aria-hidden="true">${Array.from({length:n},(_,i)=>`<rect x="${(n===1?22:6)+i*17}" y="6" width="14" height="32" rx="2" class="${c}"/><rect x="${(n===1?22:6)+i*17}" y="12" width="14" height="3" fill="#fff" opacity=".7"/>`).join("")}</svg>`;
+const FIG={
+timeline:()=>fig(svg("0 0 640 165","Línea de tiempo: el plus-que-parfait va antes del passé composé",`<line x1="20" y1="70" x2="620" y2="70" class="sI" marker-end="url(#ah)"/><path d="M325,60 Q225,0 128,60" class="sI dash" marker-end="url(#ah)"/><text x="226" y="26" text-anchor="middle" class="tS">antes de eso…</text>
+<circle cx="120" cy="70" r="9" class="fR"/><circle cx="330" cy="70" r="9" class="fB"/><circle cx="540" cy="70" r="9" class="fI"/>
+<text x="120" y="102" text-anchor="middle" class="tB cR">plus-que-parfait</text><text x="330" y="102" text-anchor="middle" class="tB cB">passé composé</text><text x="540" y="102" text-anchor="middle" class="tB">présent</text>
+<text x="120" y="126" text-anchor="middle" class="tI">Léa avait disparu…</text><text x="330" y="126" text-anchor="middle" class="tI">…on l'a retrouvée hier.</text><text x="540" y="126" text-anchor="middle" class="tI">Elle va bien.</text>
+<text x="120" y="150" text-anchor="middle" class="tS m">1º · lo anterior</text><text x="330" y="150" text-anchor="middle" class="tS m">2º · el pasado del relato</text><text x="540" y="150" text-anchor="middle" class="tS m">ahora</text>`),"El plus-que-parfait cuenta lo que pasó ANTES de otra acción pasada."),
+adv:()=>fig(flow([["1º ¿Termina en <b>-ant</b>?","-amment","constant → constamment"],["2º ¿Termina en <b>-ent</b>?","-emment","prudent → prudemment"],["3º ¿El masculino termina en vocal?","masculino + -ment","vrai → vraiment · poli → poliment"],["4º Todos los demás","femenino + -ment","sérieux → sérieuse → sérieusement"]]),"Cómo formar el adverbio: hacete las preguntas en este orden."),
+news:()=>fig(news(true),"Las partes de un artículo en «la une» (la portada). Practicalo en la pestaña Juegos."),
+inv:()=>fig(`<div class="tiles"><span class="tile"><b>Le champion</b><small>sujeto (nombre)</small></span><span class="tile"><b>va</b><small>verbo que termina en vocal</small></span><span class="tile hl"><b>-t-</b><small>letra de enlace</small></span><span class="tile"><b>-il</b><small>pronombre que repite el sujeto</small></span><span class="tile"><b>gagner ?</b><small>el resto</small></span></div>`,"Anatomía de una pregunta invertida escrita con sujeto nombre."),
+disc:()=>{let o=`<rect x="10" y="102" width="120" height="44" rx="10" class="fC st"/><text x="70" y="129" text-anchor="middle" class="tB">« Paroles »</text>`;
+ [["afirmación","dire que…"],["pregunta sí / no","demander si…"],["que / qu'est-ce que","demander ce que…"],["où, quand, comment…","demander où / quand…"]].forEach(([a,b],i)=>{const y=12+i*60;
+  o+=`<line x1="130" y1="124" x2="170" y2="${y+19}" class="sI"/><rect x="170" y="${y}" width="200" height="38" rx="8" class="fG st"/><text x="270" y="${y+24}" text-anchor="middle">${a}</text><line x1="370" y1="${y+19}" x2="416" y2="${y+19}" class="sI" marker-end="url(#ah)"/><rect x="420" y="${y}" width="210" height="38" rx="8" class="fB"/><text x="525" y="${y+24}" text-anchor="middle" class="cW tB">${b}</text>`});
+ return fig(svg("0 0 640 250","Árbol de decisión del discurso referido",o),"«Le sport est bon.» → Il dit <b>que</b> le sport est bon · «Tu viens ?» → Il demande <b>si</b> je viens · «Qu'est-ce que tu fais ?» → Il demande <b>ce que</b> je fais · «Comment vous sentez-vous ?» → On lui demande <b>comment</b> il se sent.")},
+sport:()=>fig(svg("0 0 600 130","Objetos del deporte",["medaille","coupe","podium","maillot","sifflet"].map((k,i)=>ico(k,i*120+10,0)+`<text x="${i*120+60}" y="120" text-anchor="middle" class="tS">${["une médaille","une coupe","le podium","un maillot","un sifflet (l'arbitre)"][i]}</text>`).join("")),"Vocabulario del deporte en imágenes."),
+pies:()=>fig(svg("0 0 640 170","Porciones de torta: mitad, tercio, dos tercios, cuarto, tres cuartos",PIES.map(([f,n,p],i)=>pieOne(f,64+i*128,64,48)+`<text x="${64+i*128}" y="140" text-anchor="middle" class="tB">${n}</text><text x="${64+i*128}" y="160" text-anchor="middle" class="tS m">${p}</text>`).join("")),"La parte azul es la proporción.")+fig(svg("0 0 640 80","Personas: uno de cada dos, uno de cada cinco, la mayoría y la minoría",people(2,1,20,8)+`<text x="30" y="72" text-anchor="middle" class="tS">un sur deux</text>`+people(5,1,110,8)+`<text x="152" y="72" text-anchor="middle" class="tS">un sur cinq</text>`+people(10,7,250,8)+`<text x="345" y="72" text-anchor="middle" class="tS">la majorité (7 sur 10)</text>`+people(5,1,480,8)+`<text x="522" y="72" text-anchor="middle" class="tS">la minorité</text>`),"«Un Français sur cinq» = 20 %. La majorité = más de la mitad."),
+demo:()=>fig(`<div class="grid4"><div class="m">${book(1,"fB")}<b>celui</b>le livre</div><div class="f">${book(1,"fR")}<b>celle</b>la BD</div><div class="m">${book(3,"fB")}<b>ceux</b>les romans</div><div class="f">${book(3,"fR")}<b>celles</b>les histoires</div></div>`,"Azul = masculino, rojo = femenino. Un libro = singular, varios = plural."),
+sup:()=>fig(`<div class="bars"><div><span>bon<i style="height:30%"></i></span><span>meilleur que<i style="height:60%"></i></span><span>le meilleur<i style="height:95%"></i></span></div><div><span>bien<i style="height:30%"></i></span><span>mieux que<i style="height:60%"></i></span><span>le mieux<i style="height:95%"></i></span></div></div>`,"Los irregulares suben de nivel: adjetivo → comparativo → superlativo."),
+arc:()=>fig(svg("0 0 640 205","Curva de un relato: inicio, giro inesperado, punto culminante y desenlace",`<polyline points="30,170 180,135 290,88 345,120 440,38 610,165" class="sB" stroke-linejoin="round"/>
+<circle cx="30" cy="170" r="7" class="fI"/><circle cx="345" cy="120" r="8" class="fR"/><circle cx="440" cy="38" r="7" class="fI"/><circle cx="610" cy="165" r="7" class="fI"/>
+<text x="30" y="194" class="tB">le début</text><text x="170" y="122" text-anchor="middle" class="tS">l'intrigue avance</text><text x="345" y="148" text-anchor="middle" class="tB cR">un rebondissement !</text><text x="440" y="24" text-anchor="middle" class="tB">le point culminant</text><text x="610" y="194" text-anchor="end" class="tB">le dénouement</text>`),"La estructura de una historia. El rebondissement es el giro que nadie esperaba."),
+genre:()=>fig(`<div class="chipset"><span class="f">-tion / -sion</span><span class="f">-ée</span><span class="f">-ure</span><span class="f">-esse</span><span class="f">-ence / -ance</span><span class="f">-té</span><span class="f">-ille</span><span class="m">-ment</span><span class="m">-age</span></div><div class="chipset"><span class="x">un lycée</span><span class="x">un musée</span><span class="x">le silence</span><span class="x">un été</span><span class="x">un côté</span><span class="x">une page</span><span class="x">une plage</span><span class="x">une image</span></div>`,"Rojo = terminaciones femeninas, azul = masculinas. Con borde punteado: las excepciones. Jugá a «¿Le o la?» en la pestaña Juegos."),
+tree:()=>fig(tree(true),"Las generaciones alrededor de «moi». Tocá una persona para ver la traducción.",true)+`<p class="pinfo"></p>`,
+quant:()=>{let o="";[["plusieurs",7,"fB","varios (más de dos)"],["quelques",2,"fB","unos pocos"],["certains",4,"fR","una parte del grupo"]].forEach(([n,k,c,es],g)=>{const x0=30+g*215;o+=`<rect x="${x0-14}" y="6" width="142" height="66" rx="16" class="sI dash"/>`;for(let i=0;i<10;i++)o+=`<circle cx="${x0+(i%5)*28}" cy="${24+Math.floor(i/5)*28}" r="9" class="${i<k?c:"fL"}"/>`;o+=`<text x="${x0+56}" y="94" text-anchor="middle" class="tB">${n}</text><text x="${x0+56}" y="112" text-anchor="middle" class="tS m">${es}</text>`});
+ return fig(svg("0 0 640 120","Cantidades: plusieurs, quelques, certains",o),"Cada grupo tiene 10 objetos: los coloreados son los que se nombran.")},
+cause:()=>fig(svg("0 0 640 130","Causa y consecuencia con sus conectores",`<text x="100" y="28" text-anchor="middle" class="tS m">la cause</text><text x="540" y="28" text-anchor="middle" class="tS m">la conséquence</text>
+<rect x="10" y="38" width="180" height="56" rx="10" class="fC st"/><text x="100" y="62" text-anchor="middle">Il n'y avait</text><text x="100" y="80" text-anchor="middle">pas de télé</text>
+<rect x="450" y="38" width="180" height="56" rx="10" class="fC st"/><text x="540" y="62" text-anchor="middle">on lisait</text><text x="540" y="80" text-anchor="middle">beaucoup</text>
+<line x1="196" y1="54" x2="444" y2="54" class="sB" marker-end="url(#ah)"/><text x="320" y="46" text-anchor="middle" class="tS cB">donc · alors · c'est pour ça que</text>
+<line x1="444" y1="80" x2="196" y2="80" class="sR" marker-end="url(#ah)"/><text x="320" y="102" text-anchor="middle" class="tS cR">parce que · car</text>`),"Hacia la derecha: consecuencia (Il n'y avait pas de télé, <b>donc</b> on lisait). Hacia la izquierda: causa (On lisait <b>car</b> il n'y avait pas de télé). Con un nombre: <b>à cause de</b> (algo negativo), <b>grâce à</b> (algo positivo)."),
+eny:()=>fig(flow([["verbo + <b>de</b> + cosa","en","On a besoin de ce téléphone → On en a besoin."],["verbo + <b>à</b> + cosa","y","Je pense à mon enfance → J'y pense."],["verbo + à / de + <b>persona</b>","pronombre tónico (lui, elle, eux…)","Je pense à ma grand-mère → Je pense à elle."]]),"¿En, y o pronombre tónico? Mirá la preposición y si es cosa o persona."),
+avant:()=>fig(`<div class="pairs">${[["lessiveuse","machine","une lessiveuse → une machine à laver"],["encrier","tablette","un encrier et une plume → une tablette"],["billes","console","les billes → la console"],["ardoise","ordinateur","une ardoise → un ordinateur"]].map(([a,b,t])=>`<div>${svg("0 0 240 95",t,ico(a,4,2)+`<line x1="108" y1="47" x2="132" y2="47" class="sI" marker-end="url(#ah)"/>`+ico(b,136,2))}${t}</div>`).join("")}</div>`,"Avant / maintenant: objetos de la vida cotidiana de antes y de ahora."),
+espoir:()=>fig(flow([["j'espère","+ nom / infinitif","J'espère vivre dans un monde de tolérance."],["j'espère que · j'ai l'espoir que","+ futur simple","J'espère que le monde sera plus juste."],["je rêve de / d'","+ nom / infinitif","Je rêve d'une société plus égalitaire."]]),"Tres maneras de expresar esperanza."),
+values:()=>{let o="";PROB.forEach((p,i)=>o+=`<rect x="400" y="${10+i*36}" width="230" height="28" rx="7" class="fC" stroke="var(--red)" stroke-width="1.5"/><text x="515" y="${29+i*36}" text-anchor="middle" class="tS">${p}</text>`);
+ VAL.forEach(([v,ps])=>{const ly=ps.reduce((s,i)=>s+10+i*36,0)/ps.length;ps.forEach(i=>o+=`<line x1="250" y1="${ly+14}" x2="398" y2="${24+i*36}" class="sI"/>`);o+=`<rect x="10" y="${ly}" width="240" height="28" rx="7" class="fB"/><text x="130" y="${ly+19}" text-anchor="middle" class="tS cW">${v}</text>`});
+ return fig(svg("0 0 640 262","Cada valor responde a problemas de la humanidad",`<text x="130" y="0" class="tS"></text>`+o),"Izquierda: valores (azul). Derecha: los problemas a los que responden (rojo).")}
+};
+
+/* ---------- EXPLICACIONES por tema ---------- */
+const fm=a=>`<div class="fm">${a.map((x,i)=>(i&&!x[2]?"<i>+</i>":"")+`<span class="${x[1]||"g"}">${x[0]}</span>`).join("")}</div>`;
+const lb=(t,c="")=>`<span class="lbl ${c}">${t}</span>`;
+const card=(h,tag,body,d8)=>`<article class="ficha ${d8?"d8":""}"><span class="tag">${tag}</span><h2>${h}</h2>${body}</article>`;
+const tb=(rows,head)=>`<table>${head?`<tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+const chipsH=(a,c="m")=>`<div class="chipset">${a.map(x=>`<span class="${c}">${x}</span>`).join("")}</div>`;
+const pastmap=()=>fig(svg("0 0 640 165","Mapa de los tiempos del pasado",`<line x1="20" y1="100" x2="620" y2="100" class="sI" marker-end="url(#ah)"/>
+<rect x="200" y="62" width="300" height="22" rx="11" class="fY" opacity=".75"/><text x="350" y="54" text-anchor="middle" class="tS">imparfait = el decorado, las costumbres</text>
+<circle cx="110" cy="100" r="9" class="fR"/><circle cx="300" cy="100" r="9" class="fB"/><circle cx="400" cy="100" r="9" class="fB"/><circle cx="570" cy="100" r="9" class="fI"/>
+<text x="110" y="128" text-anchor="middle" class="tB cR">plus-que-parfait</text><text x="350" y="128" text-anchor="middle" class="tB cB">passé composé</text><text x="570" y="128" text-anchor="middle" class="tB">présent</text>
+<text x="110" y="150" text-anchor="middle" class="tI">elle avait raté le bus</text><text x="350" y="150" text-anchor="middle" class="tI">elle est rentrée, elle a appelé</text><text x="570" y="150" text-anchor="middle" class="tI">elle va bien</text>`),"Los puntos son hechos; la banda amarilla es el fondo (descripción o costumbre) sobre el que pasan los hechos.");
+const CONJ6=(f)=>tb([["je / j'",f[0]],["tu",f[1]],["il / elle / on",f[2]],["nous",f[3]],["vous",f[4]],["ils / elles",f[5]]]);
+const VT={"7.1":["Les médias et l'information","ordinateur","news"],"7.2":["Le sport et les compétitions","medaille","sport"],"7.3":["Les livres","encrier","arc"],"8.1":["La famille et la transmission",null,"tree"],"8.2":["Les objets d'hier et d'aujourd'hui","lessiveuse","avant"],"8.3":["Valeurs et problèmes de l'humanité",null,"values"]};
+const PHR=[
+["Informar sobre una noticia","7.1",[["D'après le journal, …","Según el diario, …"],["On a appris que …","Nos enteramos de que …"],["Il paraît que …","Parece que …"],["Selon une enquête, la moitié des Français …","Según una encuesta, la mitad de los franceses …"],["Avant de partager, vérifiez la source.","Antes de compartir, verificá la fuente."]]],
+["Referir lo que dice otro","7.2",[["Il dit / explique / estime que …","Dice / explica / considera que …"],["Elle se demande si …","Se pregunta si …"],["Les journalistes se demandent pourquoi …","Los periodistas se preguntan por qué …"],["On lui demande comment il se sent.","Le preguntan cómo se siente."]]],
+["Opinar sobre un libro","7.3",[["C'est mon coup de cœur !","¡Es mi favorito!"],["Ça se lit d'une traite.","Se lee de un tirón."],["On plonge dans un univers …","Uno se sumerge en un universo …"],["Ça commence fort.","Empieza con todo."],["C'est le meilleur roman que j'ai lu.","Es la mejor novela que leí."],["Je l'ai trouvé un peu long.","Me pareció un poco largo."]]],
+["Estar de acuerdo o no","7.3",[["Je suis (tout à fait) d'accord avec toi.","Estoy (totalmente) de acuerdo con vos."],["Tu as raison. / C'est vrai.","Tenés razón. / Es verdad."],["Je ne suis pas d'accord.","No estoy de acuerdo."],["Je ne partage pas (tout à fait) ton avis.","No comparto (del todo) tu opinión."],["Pas du tout !","¡Para nada!"]]],
+["Contar una biografía","8.1",[["Il est né en 1950 à Beyrouth.","Nació en 1950 en Beirut."],["Elle a grandi à la campagne.","Creció en el campo."],["À l'âge de vingt ans, il …","A los veinte años, él …"],["Quelques années plus tard, …","Algunos años más tarde, …"],["Il a pris sa retraite en 2015.","Se jubiló en 2015."],["Ma grand-mère m'a transmis …","Mi abuela me transmitió …"],["Je me souviens de …","Me acuerdo de …"]]],
+["Comparar antes y ahora","8.2",[["Avant, on lavait le linge à la main.","Antes, se lavaba la ropa a mano."],["À cette époque, il n'y avait pas de …","En esa época, no había …"],["Aujourd'hui / De nos jours, on …","Hoy / Hoy en día, …"],["Ça a beaucoup changé.","Cambió mucho."],["Le téléphone portable est apparu dans les années 90.","El celular apareció en los años 90."]]],
+["Necesidad y esperanza","8.3",[["Il est urgent d'agir.","Es urgente actuar."],["Il est nécessaire de protéger …","Es necesario proteger …"],["J'espère que nous réussirons.","Espero que lo logremos."],["J'ai l'espoir que le monde sera plus juste.","Tengo la esperanza de que el mundo sea más justo."],["Je rêve d'un monde sans pauvreté.","Sueño con un mundo sin pobreza."]]]
+];
+function teoria(){
+ const S=[
+ ["tiempos","Tiempos verbales","Primero el mapa general; después cada tiempo con su fórmula.",[
+  card("Mapa de los tiempos del pasado","Dossiers 7 y 8",pastmap()+tb([["<b style='color:var(--red)'>plus-que-parfait</b>","lo que pasó <b>antes</b> de otra acción pasada","déjà, avant, la veille, la semaine précédente"],["<b style='color:var(--blue)'>passé composé</b>","hechos terminados que hacen avanzar la historia","hier, soudain, un jour, en 2010"],["<b>imparfait</b>","descripción, contexto, costumbres del pasado","avant, à cette époque, tous les jours, d'habitude"]],["Tiempo","Para qué","Palabras típicas"])+lb("Los tres juntos","k")+`<p class="ex">Hier soir, il <mark>pleuvait</mark> (imparfait). Léa <mark>est rentrée</mark> (passé composé) très tard : elle <mark>avait raté</mark> (plus-que-parfait) le dernier bus.</p>`),
+  card("Le plus-que-parfait","Dossier 7 · Leçon 1",lb("Cuándo se usa")+`<p>Para una acción <b>anterior</b> a otra acción pasada. Muy común en los faits-divers y para explicar una causa en el pasado.</p>`+lb("Cómo se forma")+fm([["sujet","g"],["avoir / être en imparfait","b"],["participe passé","r"]])+tb([["j'avais lu","j'étais parti(e)"],["tu avais lu","tu étais parti(e)"],["il/elle avait lu","il était parti / elle était partie"],["nous avions lu","nous étions parti(e)s"],["vous aviez lu","vous étiez parti(e)(s)"],["ils/elles avaient lu","ils étaient partis / elles étaient parties"]],["con avoir","con être"])+lb("Ejemplos")+`<ul><li class="ex">La police a retrouvé l'enfant qui avait disparu la veille.</li><li class="ex">Il a eu un accident parce qu'il avait bu.</li><li class="ex">Quand je suis arrivée, le film avait déjà commencé.</li></ul>`+lb("Errores típicos","r")+`<ul><li>✗ <s>il a bu</s> para algo anterior → ✓ <b>il avait bu</b></li><li>Con être, concordá: <b>elles étaient parties</b>, <b>elle s'était perdue</b>.</li></ul>`),
+  card("L'imparfait (costumbres del pasado)","Dossier 8 · Leçon 2",lb("Cuándo se usa")+`<p>Para describir cómo era la vida antes y las costumbres: <i>avant, à cette époque, quand j'étais petit…</i></p>`+lb("Cómo se forma")+fm([["base de «nous» en presente (sin -ons)","b"],["-ais, -ais, -ait, -ions, -iez, -aient","r"]])+`<p>nous <b>jou</b>ons → je jouais · nous <b>fais</b>ons → je faisais · nous <b>pren</b>ons → je prenais</p>`+CONJ6(["je jouais","tu jouais","il jouait","nous jouions","vous jouiez","ils jouaient"])+lb("Errores típicos","r")+`<ul><li>Única excepción: <b>être → j'étais</b>.</li><li>Verbos en -ger y -cer: on mang<b>e</b>ait, on commen<b>ç</b>ait (pero nous mangions).</li></ul>`,1),
+  card("Le futur simple","Dossier 8 · Leçon 3",lb("Cuándo se usa")+`<p>Para el futuro, y siempre después de <b>j'espère que / j'ai l'espoir que</b>.</p>`+lb("Cómo se forma")+fm([["infinitivo (los -re pierden la -e)","b"],["-ai, -as, -a, -ons, -ez, -ont","r"]])+`<p>réussir → je réussir<b>ai</b> · construire → nous construir<b>ons</b></p>`+lb("Irregulares para memorizar","k")+chipsH(["être → je serai","avoir → j'aurai","faire → je ferai","aller → j'irai","pouvoir → je pourrai","venir → je viendrai","devenir → je deviendrai","voir → je verrai","vouloir → je voudrai"])+lb("Ejemplo")+`<p class="ex">J'espère que les nouvelles générations réussiront à changer le monde.</p>`,1),
+  card("Le présent des verbes en -uire","Dossier 8 · Leçon 3",lb("Cómo se forma")+`<p>Dos bases, como <i>lire</i>: corta en singular, larga (con -s-) en plural.</p><table><tr><td class="sb">je <b>détrui</b>s</td><td class="lb">nous <b>détruis</b>ons</td></tr><tr><td class="sb">tu <b>détrui</b>s</td><td class="lb">vous <b>détruis</b>ez</td></tr><tr><td class="sb">il/elle/on <b>détrui</b>t</td><td class="lb">ils/elles <b>détruis</b>ent</td></tr></table>`+lb("Verbos del mismo grupo","k")+chipsH(["conduire","produire","réduire","construire","traduire","détruire"])+lb("Participio pasado")+`<p>-uire → <b>-uit</b>: j'ai construit, il a détruit, nous avons réduit.</p>`,1),
+  card("¿Avoir o être?","Repaso para los tiempos compuestos",lb("Con être")+`<p>Estos verbos de movimiento o cambio de estado, y <b>todos los pronominales</b>:</p>`+chipsH(["naître","mourir","aller","venir","arriver","partir","entrer","sortir","monter","descendre","tomber","rester","retourner","rentrer","devenir","revenir","se marier, s'installer…"],"f")+lb("Con avoir")+`<p>Todos los demás (y être / avoir mismos): j'avais été, j'avais eu.</p>`+lb("Concordancia","r")+`<p>Con être, el participio concuerda con el sujeto: <b>elles étaient arrivées</b>.</p>`)
+ ]],
+ ["gramatica","Reglas gramaticales","Pronombres, preguntas, comparación, conectores y más.",[
+  card("Mapa de los pronombres","Dossiers 7 y 8",tb([["<b>celui, celle, ceux, celles</b>","un nombre ya mencionado","Quel livre ? Celui de Pennac."],["<b>le mien, la tienne, les leurs…</b>","posesivo + nombre","C'est ton album ? Oui, c'est le mien."],["<b>en</b>","de + cosa","J'en ai besoin."],["<b>y</b>","à + cosa","J'y pense souvent."],["<b>lui, elle, eux, elles</b>","una persona después de preposición","Je pense à elle."]],["Pronombre","Reemplaza a…","Ejemplo"])),
+  card("Les pronoms démonstratifs","Dossier 7 · Leçon 3",FIG.demo()+lb("Nunca van solos")+fm([["celui / celle / ceux / celles","b"],["-ci / -là","r"]])+fm([["celui / celle / ceux / celles","b"],["qui / que + frase","r"]])+fm([["celui / celle / ceux / celles","b"],["de + nombre","r"]])+`<p class="ex">Je préfère celle-ci. — Ceux que j'ai lus à 15 ans. — La saga de Julie, c'est celle de Pennac.</p>`),
+  card("Les pronoms possessifs","Dossier 8 · Leçon 1",fm([["ma valise (à lui)","g"],["→",null,1],["la sienne","r",1]])+tb([["le mien · le tien · le sien","la mienne · la tienne · la sienne","les miens · les miennes…"],["le nôtre · le vôtre · le leur","la nôtre · la vôtre · la leur","les nôtres · les vôtres · les leurs"]],["masc.","fem.","plural"])+lb("Regla")+`<p>Concuerdan con la <b>cosa</b>, no con el dueño: <i>son père (de ella) → le sien</i>.</p>`+lb("Errores típicos","r")+`<p><b>notre</b> maison (adjetivo, sin acento) → <b>la nôtre</b> (pronombre, con acento).</p>`,1),
+  card("Les pronoms en et y","Dossier 8 · Leçon 2",FIG.eny()+lb("Verbos con de → en","k")+chipsH(["avoir besoin de","se servir de","se passer de","parler de","se souvenir de","s'occuper de"])+lb("Verbos con à → y","k")+chipsH(["penser à","jouer à","être habitué(e) à","participer à","s'intéresser à"],"f")+lb("Posición")+`<p>Antes del verbo conjugado: <i>On s'<b>en</b> servait. Elles <b>y</b> étaient habituées.</i></p>`,1),
+  card("La question inversée à l'écrit","Dossier 7 · Leçon 2",FIG.inv()+`<ul><li>Verbo-pronombre con guion: <i>Pratiquez-vous un sport ?</i></li><li>Sujeto nombre → se repite con pronombre: <i>Les athlètes participeront-ils ?</i></li><li>Verbo terminado en vocal + il/elle/on → <b>-t-</b>: <i>Aime-t-elle le foot ?</i></li></ul>`),
+  card("Le discours rapporté au présent","Dossier 7 · Leçon 2",FIG.disc()+lb("Lo que cambia","r")+tb([["je → il / elle","«Je suis fatigué.» → Il dit qu'il est fatigué."],["mon → son","«Mon équipe a gagné.» → Il dit que son équipe a gagné."],["tu → je (si te hablan a vos)","«Tu viens ?» → Elle me demande si je viens."],["sin inversión ni «?»","«Comment allez-vous ?» → Il demande comment je vais."]])),
+  card("Le superlatif","Dossier 7 · Leçon 3",fm([["le / la / les plus · moins","b"],["adjetivo","r"]])+fm([["verbo","r"],["le plus · le moins","b"]])+fm([["le plus · le moins","b"],["adverbio","r"]])+fm([["le plus · le moins + de","b"],["nombre","r"]])+`<p class="ex">la plus belle histoire · celui que je relirai le plus · le roman qui décrit le plus finement… · celui qui m'a donné le plus d'émotion</p>`+FIG.sup()),
+  card("Les adverbes en -ment","Dossier 7 · Leçon 1",FIG.adv()+lb("Posición")+`<p>Después del verbo: <i>Il parle <b>lentement</b>.</i> En passé composé, los adverbios cortos van entre auxiliar y participio: <i>Il a <b>vraiment</b> aimé.</i></p>`),
+  card("Plusieurs, quelques, certain(e)s","Dossier 8 · Leçon 2",FIG.quant()+`<p><b>Plusieurs</b> y <b>quelques</b> son invariables; <b>certains / certaines</b> concuerdan con el nombre.</p>`,1),
+  card("La cause et la conséquence","Dossier 8 · Leçon 2",FIG.cause()+tb([["parce que, car","+ frase","causa"],["à cause de","+ nombre","causa negativa"],["grâce à","+ nombre","causa positiva"],["donc, alors, c'est pour ça que","+ frase","consecuencia"]]),1),
+  card("La nécessité: il est + adjectif + de","Dossier 8 · Leçon 3",fm([["Il est","g"],["important / urgent / nécessaire…","b"],["de / d'","y"],["infinitivo","r"]])+chipsH(["important","urgent","nécessaire","fondamental","essentiel","indispensable"])+`<p>También: <b>il faut</b> + infinitivo. <i>Il faut agir.</i></p>`,1),
+  card("Exprimer un espoir","Dossier 8 · Leçon 3",FIG.espoir()+lb("Errores típicos","r")+`<p>En español decimos «espero que <b>vengas</b>» (subjuntivo), pero en francés va <b>indicativo</b>: <i>j'espère que tu viendras / que tu vas bien</i>.</p>`,1),
+  card("Le genre des noms","Dossier 8 · Leçon 1",FIG.genre(),1)
+ ]],
+ ["vocabulario","Vocabulario por temas","Cada tema con su dibujo y la lista francés–español.",IDS.map(id=>{const [t,ic,fg]=VT[id];return card(t,`Dossier ${id[0]} · Leçon ${id[2]}`,(ic?`<div style="width:70px;float:right">${svg("0 0 100 90",t,ICO[ic])}</div>`:"")+FIG[fg]()+tb(V.filter(v=>v[0]===id).map(v=>[`<b>${esc(v[1])}</b>`,esc(v[2])]),["Français","Español"]),id[0]==="8")})],
+ ["frases","Frases útiles por situación","Para hablar y escribir en las tareas de cada lección.",PHR.map(([t,id,rows])=>card(t,`Dossier ${id[0]} · Leçon ${id[2]}`,tb(rows.map(([a,b])=>[`<b>${esc(a)}</b>`,esc(b)]),["Français","Español"]),id[0]==="8"))],
+ ["pronunciacion","Pronunciación","Los puntos de fonética de los dos dossiers.",[
+  card("Sonidos y grafías","Dossiers 7 y 8",tb([["-emment / -amment","[amɑ̃]","prudemment, évidemment, constamment"],["x","[ks]","taxi, excellent, texte"],["x","[gz]","exemple, examen, exercice"],["x","[s] / [z]","six, dix / deuxième, sixième"],["x final","muda","prix, deux, heureux"],["ï, ë (tréma)","vocal separada","Noël, maïs, naïf, aïeul"],["ou + vocal, oi","[w]","oui, moi, loin"],["u + vocal","[ɥ]","huit, lui, nuit, juin"]],["Grafía","Sonido","Ejemplos"])+lb("Enchaînement vocalique")+`<p>Dos vocales seguidas se encadenan sin pausa: <i>il a‿eu‿un‿enfant</i>.</p>`)
+ ]]];
+ $("#tnav").innerHTML=S.map(([id,t])=>`<button data-go="${id}">${t}</button>`).join("");
+ $("#tbody").innerHTML=S.map(([id,t,d,cards],i)=>`<section class="tsec ${i%2?"alt":""}" id="s-${id}"><h2>${t}</h2><p>${d}</p><div class="fgrid">${cards.join("")}</div></section>`).join("");
+}
+
+/* ---------- JUEGOS con imágenes ---------- */
+const OBJ=[["lessiveuse","une lessiveuse","olla para hervir la ropa (antes)"],["machine","une machine à laver","un lavarropas"],["encrier","un encrier et une plume","tintero y pluma"],["tablette","une tablette","una tablet"],["billes","les billes","las bolitas"],["console","une console","una consola"],["ardoise","une ardoise","una pizarrita"],["ordinateur","un ordinateur portable","una notebook"],["fer","un fer à repasser","una plancha"],["medaille","une médaille","una medalla"],["coupe","une coupe","una copa"],["podium","le podium","el podio"],["maillot","un maillot","una camiseta deportiva"],["sifflet","un sifflet (de l'arbitre)","un silbato"]];
+const GEN=[["transmission","f","-sion / -tion → femenino"],["décision","f","-sion / -tion → femenino"],["adaptation","f","-sion / -tion → femenino"],["arrivée","f","-ée → femenino"],["idée","f","-ée → femenino"],["voiture","f","-ure → femenino"],["couture","f","-ure → femenino"],["jeunesse","f","-esse → femenino"],["enfance","f","-ance → femenino"],["adolescence","f","-ence → femenino"],["fierté","f","-té → femenino"],["santé","f","-té → femenino"],["identité","f","-té → femenino"],["famille","f","-ille → femenino"],["déménagement","m","-ment → masculino"],["moment","m","-ment → masculino"],["appartement","m","-ment → masculino"],["événement","m","-ment → masculino"],["mariage","m","-age → masculino"],["héritage","m","-age → masculino"],["voyage","m","-age → masculino"],["nuage","m","-age → masculino"],["lycée","m","Excepción: un lycée"],["musée","m","Excepción: un musée"],["silence","m","Excepción: le silence"],["été","m","Excepción: un été"],["côté","m","Excepción: un côté"],["page","f","Excepción: une page"],["plage","f","Excepción: une plage"],["image","f","Excepción: une image"]];
+const GAMES=[["tree","Árbol genealógico"],["news","Partes del diario"],["pie","Porcentajes"],["obj","Objetos"],["genre","¿Le o la?"]];
+let gk="tree",gok=0,gn=0,gq=null,gdone=false;
+const rndG=a=>a[Math.floor(Math.random()*a.length)];
+function gpick(){$("#gpick").innerHTML=GAMES.map(([k,t])=>`<button data-g="${k}" class="${gk===k?"on":""}">${t}</button>`).join("")}
+function gnew(){
+ gdone=false;
+ if(gk==="tree"){const t=rndG(FAM.flat(2).filter(p=>p!=="MOI"));gq={type:"pick",ans:t,exp:`${art(t)} = ${FES[t]}`,prompt:`Tocá: ${art(t)}`,draw:(m,rv)=>`<div class="scroll">${tree(false,m,rv)}</div>`}}
+ else if(gk==="news"){const t=rndG(NP)[0];gq={type:"pick",ans:t,exp:`${t} = ${NES[t]}`,prompt:`Tocá: ${t}`,draw:m=>news(false,m)}}
+ else if(gk==="pie"){const items=[...PIES.map(([f,n])=>({n,s:svg("0 0 200 200","porción",pieOne(f,100,100,88))})),{n:"un sur cinq",s:svg("0 0 120 50","personas",people(5,1,12,6))},{n:"la majorité",s:svg("0 0 225 50","personas",people(10,7,12,6))},{n:"la minorité",s:svg("0 0 225 50","personas",people(10,3,12,6))}];
+  const it=rndG(items),names=items.map(x=>x.n);gq={type:"choose",ans:it.n,opts:shuffle([it.n,...shuffle(names.filter(x=>x!==it.n)).slice(0,3)]),prompt:"¿Qué proporción está coloreada?",img:it.s,exp:"Azul o rojo = la parte que se nombra."}}
+ else if(gk==="obj"){const it=rndG(OBJ);gq={type:"choose",ans:it[1],opts:shuffle([it[1],...shuffle(OBJ.filter(x=>x!==it)).slice(0,3).map(x=>x[1])]),prompt:"¿Cómo se llama en francés?",img:svg("0 0 100 90","objeto",ICO[it[0]]),exp:`${it[1]} = ${it[2]}`}}
+ else{const it=rndG(GEN);gq={type:"choose",ans:it[1]==="m"?"masculin · le / un":"féminin · la / une",opts:["masculin · le / un","féminin · la / une"],prompt:it[0],exp:it[2]}}
+ grender({},[]);
+}
+function grender(m,rv){
+ const q=gq;
+ $("#gbox").innerHTML=`<div class="qmeta"><span id="gscore">Aciertos: ${gok} / ${gn}</span><span>${GAMES.find(g=>g[0]===gk)[1]}</span></div><p class="gprompt">${esc(q.prompt)}</p>${q.type==="pick"?q.draw(m,rv):`${q.img?`<div class="gimg">${q.img}</div>`:""}<div class="opts">${q.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`}<div class="fb"></div><div class="row"></div>`;
+}
+function gjudge(good,picked){
+ gdone=true;gn++;if(good)gok++;
+ if(gq.type==="pick"){const m={[gq.ans]:"good"};if(!good)m[picked]="bad";grender(m,[gq.ans,picked])}
+ else document.querySelectorAll("#gbox [data-o]").forEach(b=>{b.disabled=true;if(b.dataset.o===gq.ans)b.classList.add("good");else if(b.dataset.o===picked)b.classList.add("bad")});
+ $("#gscore").textContent=`Aciertos: ${gok} / ${gn}`;
+ const fb=$("#gbox .fb");fb.className="fb show "+(good?"ok":"ko");fb.innerHTML=`<strong>${good?"¡Correcto!":"Era: "+esc(gq.ans)}</strong>${esc(gq.exp)}`;
+ $("#gbox .row").innerHTML=`<button class="btn" data-gnext>Siguiente →</button>`;$("#gbox [data-gnext]").focus({preventScroll:true});
+}
+$("#gpick").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;gk=b.dataset.g;gok=0;gn=0;gpick();gnew()});
+$("#gbox").addEventListener("click",e=>{
+ if(gdone){if(e.target.closest("[data-gnext]"))gnew();return}
+ const p=e.target.closest("[data-p]");if(p&&p.dataset.p!=="MOI"&&gq.type==="pick"){gjudge(p.dataset.p===gq.ans,p.dataset.p);return}
+ const h=e.target.closest("[data-part]");if(h){gjudge(h.dataset.part===gq.ans,h.dataset.part);return}
+ const o=e.target.closest("[data-o]");if(o)gjudge(o.dataset.o===gq.ans,o.dataset.o);
+});
+$("#tnav").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)document.getElementById("s-"+b.dataset.go).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+document.querySelector("main").addEventListener("click",e=>{const g=e.target.closest("#fgrid [data-p], #tbody [data-p]");if(!g)return;const f=g.closest("figure"),info=f&&f.nextElementSibling;if(info&&info.classList.contains("pinfo"))info.textContent=`${art(g.dataset.p)} = ${FES[g.dataset.p]}`});
+
+function mast(){
+ $("#mast").innerHTML='<h3>Tu dominio por lección (preguntas acertadas)</h3>'+IDS.map(id=>{
+  const qs=Q.filter(q=>q[0]===id),ok=qs.filter(q=>prog[q.k]===1).length,p=Math.round(ok/qs.length*100);
+  return `<div class="mrow"><b>${id}</b><div class="mbar"><i style="width:${p}%"></i></div><small>${p}%</small></div><div class="mname">${esc(LES[id])}</div>`}).join("");
+}
+
+function chips(){
+ const list=[["all","Todo"],["7","Dossier 7"],["8","Dossier 8"],...IDS.map(i=>[i,i+" "+LES[i]])];
+ $("#chips").innerHTML=list.map(([v,t])=>`<button data-f="${v}" class="${filt===v?"on":""}">${esc(t)}</button>`).join("");
+}
+
+function fichas(){
+ $("#fgrid").innerHTML=IDS.filter(inF).map(id=>`<article class="ficha ${id[0]==="8"?"d8":""}"><span class="tag">Dossier ${id[0]} · Leçon ${id[2]}</span><h2>${esc(LES[id])}</h2>${F[id].replace(/@@(\w+)@@/g,(m,k)=>FIG[k]?FIG[k]():"")}</article>`).join("");
+}
+
+/* ---------- motor de preguntas (práctica y examen) ---------- */
+const KEYS=["é","è","ê","à","â","ç","ù","û","î","ï","ô","ë","œ","'"];
+function engine(box,exam){
+ let pool=[],i=0,ok=0,miss=[],cur=null,done=false;
+ function start(){
+  pool=shuffle(Q.filter(q=>inF(q[0])));
+  if(!exam)pool.sort((a,b)=>(prog[a.k]===1)-(prog[b.k]===1));
+  else pool=pool.slice(0,20);
+  i=0;ok=0;miss=[];show();
+ }
+ function show(){
+  if(i>=pool.length)return end();
+  cur=pool[i];done=false;
+  const pct=Math.round(i/pool.length*100);
+  let body;
+  if(cur[1]==="m"){
+   const o=shuffle(cur[3]);
+   body=`<div class="opts">${o.map(x=>`<button data-o="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+  }else{
+   body=`<form class="ans"><input id="${exam?"e":"q"}in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tu respuesta"><button class="btn">Comprobar</button></form><div class="keys">${KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`;
+  }
+  box.innerHTML=`<div class="qmeta"><span>Pregunta ${i+1} / ${pool.length}</span><span>${cur[0]} · ${esc(LES[cur[0]])}</span></div><div class="qbar"><i style="width:${pct}%"></i></div><p class="qtext">${qtext(cur[2])}</p>${body}<div class="fb"></div><div class="row" id="${exam?"e":"q"}nav"><span style="color:var(--mute)">Aciertos: ${ok}</span></div>`;
+  const inp=box.querySelector("input");if(inp)inp.focus({preventScroll:true});
+ }
+ function judge(good,note){
+  done=true;
+  prog[cur.k]=good?1:(prog[cur.k]===1?1:0);if(!good)prog[cur.k]=0;save();mast();
+  if(good)ok++;else miss.push(cur);
+  const right=cur[1]==="m"?cur[3][0]:cur[3][0];
+  const fb=box.querySelector(".fb");
+  fb.className="fb show "+(good?"ok":"ko");
+  fb.innerHTML=`<strong>${good?(note||"¡Correcto!"):"Respuesta correcta: "+esc(right)}</strong>${esc(cur[4])}`;
+  box.querySelector(".row").innerHTML=`<span style="color:var(--mute)">Aciertos: ${ok} / ${i+1}</span><button class="btn" data-next>${i+1>=pool.length?"Ver resultado":"Siguiente →"}</button>`;
+  box.querySelector("[data-next]").focus({preventScroll:true});
+ }
+ function end(){
+  const p=pool.length?Math.round(ok/pool.length*100):0;
+  const by={};miss.forEach(q=>by[q[0]]=(by[q[0]]||0)+1);
+  const nota=pool.length?(ok/pool.length*10).toFixed(1).replace(".",","):"0";
+  box.innerHTML=`<div class="qmeta"><span>${exam?"Resultado del examen":"Ronda terminada"}</span></div>
+  <div class="row" style="gap:20px"><div class="score">${exam?nota+"/10":p+"%"}</div><div>${ok} de ${pool.length} correctas<br><span style="color:var(--mute)">${p>=80?"¡Muy bien! Estás listo/a.":p>=60?"Bien, repasá los puntos de abajo.":"Volvé a las fichas de las lecciones con errores."}</span></div></div>
+  ${miss.length?`<h3 style="margin-top:20px;font-size:18px">Para repasar</h3><p style="color:var(--mute);margin:4px 0">${Object.entries(by).map(([l,n])=>`${l} ${esc(LES[l])}: ${n} error${n>1?"es":""}`).join(" · ")}</p><ul class="miss">${miss.map(q=>`<li>${qtext(q[2])}<br><b>${esc(q[3][0])}</b> — ${esc(q[4])}</li>`).join("")}</ul>`:""}
+  <div class="row"><button class="btn" data-restart>${exam?"Otro examen":"Otra ronda"}</button></div>`;
+ }
+ box.addEventListener("click",e=>{
+  const o=e.target.closest("[data-o]");
+  if(o&&!done){
+   const good=o.dataset.o===cur[3][0];
+   box.querySelectorAll("[data-o]").forEach(b=>{b.disabled=true;if(b.dataset.o===cur[3][0])b.classList.add("good")});
+   if(!good)o.classList.add("bad");
+   judge(good);return;
+  }
+  const k=e.target.closest("[data-k]");
+  if(k){const inp=box.querySelector("input");if(inp&&!done){const s=inp.selectionStart??inp.value.length,t=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+k.dataset.k+inp.value.slice(t);inp.focus();inp.setSelectionRange(s+1,s+1)}return}
+  if(e.target.closest("[data-next]")){i++;show();return}
+  if(e.target.closest("[data-restart]"))start();
+ });
+ box.addEventListener("submit",e=>{
+  e.preventDefault();if(done)return;
+  const inp=box.querySelector("input"),v=inp.value;if(!v.trim())return;
+  inp.disabled=true;
+  if(cur[3].some(a=>norm(a)===norm(v)))judge(true);
+  else if(cur[3].some(a=>flat(a)===flat(v)))judge(true,"¡Correcto! Ojo con los acentos: "+cur[3][0]);
+  else judge(false);
+ });
+ return {start};
+}
+const practice=engine($("#qbox"),false),exam=engine($("#ebox"),true);
+
+/* ---------- conjugación ---------- */
+const P=[["je",0],["tu",1],["il",2],["elle",2],["nous",3],["vous",4],["ils",5],["elles",5]];
+const IMPA=["avais","avais","avait","avions","aviez","avaient"],IMPE=["étais","étais","était","étions","étiez","étaient"],PRA=["ai","as","a","avons","avez","ont"];
+const RFX=["me","te","se","nous","vous","se"];
+const el=(s,n)=>s==="je"&&/^[aeéèêiouhy]/i.test(n)?"j'"+n:s+" "+n;
+const elR=(r,n)=>/^(me|te|se)$/.test(r)&&/^[aeéèêiouh]/i.test(n)?r[0]+"'"+n:r+" "+n;
+function agree(pp,s){
+ if(s==="il")return[pp];if(s==="elle")return[pp+"e"];if(s==="ils")return[pp+"s"];if(s==="elles")return[pp+"es"];
+ if(s==="je"||s==="tu")return[pp,pp+"e"];if(s==="nous")return[pp+"s",pp+"es"];return[pp,pp+"e",pp+"s",pp+"es"];
+}
+const PQP=[["lire","lu","a"],["faire","fait","a"],["voir","vu","a"],["prendre","pris","a"],["écrire","écrit","a"],["perdre","perdu","a"],["gagner","gagné","a"],["oublier","oublié","a"],["signaler","signalé","a"],["ouvrir","ouvert","a"],["vivre","vécu","a"],["recevoir","reçu","a"],["mettre","mis","a"],["dire","dit","a"],["disparaître","disparu","a"],["être","été","a"],["avoir","eu","a"],["partir","parti","e"],["arriver","arrivé","e"],["venir","venu","e"],["rentrer","rentré","e"],["tomber","tombé","e"],["naître","né","e"],["mourir","mort","e"],["sortir","sorti","e"],["devenir","devenu","e"],["se marier","marié","p"],["s'installer","installé","p"],["se perdre","perdu","p"]];
+const UIRE=["détruire","conduire","produire","réduire","construire","traduire"];
+const FUT={"réussir":"réussir","être":"ser","avoir":"aur","faire":"fer","pouvoir":"pourr","aller":"ir","vivre":"vivr","changer":"changer","devenir":"deviendr","construire":"construir","considérer":"considérer","protéger":"protéger"};
+const FE=["ai","as","a","ons","ez","ont"];
+const IMP={"jouer":"jou","aller":"all","faire":"fais","avoir":"av","être":"ét","prendre":"pren","vivre":"viv","utiliser":"utilis","laver":"lav","écrire":"écriv","conserver":"conserv","pouvoir":"pouv"};
+const IE=["ais","ais","ait","ions","iez","aient"];
+const TENSES=[["pqp","Plus-que-parfait"],["imp","Imparfait"],["uire","Présent -uire"],["pcuire","Passé composé -uire"],["fut","Futur simple"]];
+let on=new Set(["pqp","uire","fut"]),cq=null,streak=0,cdone=false;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function gen(){
+ const t=rnd([...on]),[s,n]=rnd(P);let inf,forms=[];
+ if(t==="pqp"){const v=rnd(PQP);inf=v[0];
+  if(v[2]==="a")forms=[el(s,IMPA[n]+" "+v[1])];
+  else if(v[2]==="e")forms=agree(v[1],s).map(pp=>el(s,IMPE[n]+" "+pp));
+  else forms=agree(v[1],s).map(pp=>s+" "+elR(RFX[n],IMPE[n]+" "+pp));
+ }else if(t==="uire"){inf=rnd(UIRE);const b=inf.slice(0,-2);forms=[s+" "+b+["s","s","t","sons","sez","sent"][n]];}
+ else if(t==="pcuire"){inf=rnd(UIRE);forms=[el(s,PRA[n]+" "+inf.slice(0,-2)+"t")];}
+ else if(t==="fut"){inf=rnd(Object.keys(FUT));forms=[el(s,FUT[inf]+FE[n])];}
+ else{inf=rnd(Object.keys(IMP));let st=IMP[inf];let f=st+IE[n];if(/ge$/.test(st)&&/^a/.test(IE[n]))f=st+"e"+IE[n];forms=[el(s,f)];}
+ const strip=forms.map(f=>f.replace(/^(je |j'|tu |il |elle |nous |vous |ils |elles )/,""));
+ return {t,s,inf,forms,all:[...forms,...strip]};
+}
+function tenses(){$("#tenses").innerHTML=TENSES.map(([v,l])=>`<label><input type="checkbox" value="${v}" ${on.has(v)?"checked":""}>${l}</label>`).join("")}
+function conj(){
+ if(!on.size){$("#cbox").innerHTML='<p>Elegí al menos un tiempo.</p>';return}
+ cq=gen();cdone=false;
+ $("#cbox").innerHTML=`<div class="prompt"><span class="inf">${esc(cq.inf)}</span><span class="pill">${cq.s}</span><span class="pill t">${TENSES.find(x=>x[0]===cq.t)[1]}</span></div>
+ <form class="ans" id="cform"><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ej.: ${cq.s==="je"?"j'avais lu":cq.s+" …"}"><button class="btn">Comprobar</button></form>
+ <div class="keys">${KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>
+ <div class="fb" id="cfb"></div><div class="row"><span class="streak">Racha: ${streak}</span><button class="btn ghost" type="button" data-skip>Ver respuesta</button></div>`;
+ $("#cin").focus({preventScroll:true});
+}
+function cjudge(good,note){
+ cdone=true;$("#cin").disabled=true;
+ streak=good?streak+1:0;
+ const fb=$("#cfb");fb.className="fb show "+(good?"ok":"ko");
+ fb.innerHTML=`<strong>${good?(note||"¡Correcto!"):"Respuesta: "+esc(cq.forms.join(" / "))}</strong>${cq.t==="pqp"?"Plus-que-parfait = auxiliar en imparfait + participio.":cq.t==="uire"?"Verbos en -uire: base corta (s, s, t) y base larga con -s- (ons, ez, ent).":cq.t==="fut"?"Futur: base (infinitivo o irregular) + ai, as, a, ons, ez, ont.":cq.t==="imp"?"Imparfait: base de nous + ais, ais, ait, ions, iez, aient.":"Passé composé: avoir + participio en -uit."}`;
+ document.querySelector("#cbox .row").innerHTML=`<span class="streak">Racha: ${streak}</span><button class="btn" type="button" data-cnext>Siguiente →</button>`;
+ document.querySelector("[data-cnext]").focus({preventScroll:true});
+}
+$("#cbox").addEventListener("submit",e=>{e.preventDefault();if(cdone)return;const v=$("#cin").value;if(!v.trim())return;
+ if(cq.all.some(a=>norm(a)===norm(v)))cjudge(true);
+ else if(cq.all.some(a=>flat(a)===flat(v)))cjudge(true,"¡Correcto! Ojo con los acentos: "+cq.forms[0]);
+ else cjudge(false);});
+$("#cbox").addEventListener("click",e=>{
+ const k=e.target.closest("[data-k]");if(k&&!cdone){const inp=$("#cin"),s=inp.selectionStart??inp.value.length,t=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+k.dataset.k+inp.value.slice(t);inp.focus();inp.setSelectionRange(s+1,s+1);return}
+ if(e.target.closest("[data-skip]")&&!cdone){cjudge(false);return}
+ if(e.target.closest("[data-cnext]"))conj();
+});
+$("#tenses").addEventListener("change",e=>{const c=e.target;c.checked?on.add(c.value):on.delete(c.value);conj()});
+
+/* ---------- tarjetas ---------- */
+let deck=[],ci=0,flip=false,dir="fr";
+function deckStart(){deck=shuffle(V.filter(v=>inF(v[0])));ci=0;flip=false;cards()}
+function cards(){
+ const box=$("#flash");
+ if(!deck.length){box.innerHTML=`<div class="card"><span class="w">¡Mazo terminado!</span></div><div class="row" style="justify-content:center"><button class="btn" data-again>Empezar de nuevo</button></div>`;return}
+ const c=deck[0],front=dir==="fr"?c[1]:c[2],back=dir==="fr"?c[2]:c[1];
+ box.innerHTML=`<div class="cnt">Quedan ${deck.length} · lección ${c[0]}</div>
+ <button class="card ${flip?"back":""}" data-flip aria-label="Dar vuelta la tarjeta"><span><span class="w">${esc(flip?back:front)}</span><span class="h">${flip?"":"Tocá para ver la traducción"}</span></span></button>
+ <div class="row" style="justify-content:center"><button class="btn red" data-bad>Repasar</button><button class="btn" data-good>La sabía</button><button class="btn ghost" data-dir>${dir==="fr"?"Francés → español":"Español → francés"}</button></div>`;
+}
+$("#flash").addEventListener("click",e=>{
+ if(e.target.closest("[data-flip]")){flip=!flip;cards()}
+ else if(e.target.closest("[data-good]")){deck.shift();flip=false;cards()}
+ else if(e.target.closest("[data-bad]")){deck.push(deck.shift());flip=false;cards()}
+ else if(e.target.closest("[data-dir]")){dir=dir==="fr"?"es":"fr";flip=false;cards()}
+ else if(e.target.closest("[data-again]"))deckStart();
+});
+function vtable(){$("#vtable").innerHTML=`<table><thead><tr><th>Lec.</th><th>Français</th><th>Español</th></tr></thead><tbody>${V.filter(v=>inF(v[0])).map(v=>`<tr><td>${v[0]}</td><td>${esc(v[1])}</td><td>${esc(v[2])}</td></tr>`).join("")}</tbody></table>`}
+
+/* ---------- navegación ---------- */
+let tab="teoria";
+function go(t){
+ tab=t;document.querySelectorAll(".tabs button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.t===t);if(b.dataset.t===t)b.scrollIntoView({inline:"center",block:"nearest"})});
+ const nv=document.querySelector("nav");if(nv.getBoundingClientRect().top<=0)window.scrollTo({top:nv.offsetTop});
+ document.querySelectorAll("main > section").forEach(s=>s.hidden=s.id!==t);
+ $("#chips").hidden=["teoria","juegos","conj"].includes(t);
+ try{localStorage.setItem("mae2-d78-tab",t)}catch(e){}
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;chips();fichas();practice.start();exam.start();deckStart();vtable()});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!(e.target instanceof HTMLInputElement)){const n=document.querySelector("main section:not([hidden]) [data-next],main section:not([hidden]) [data-cnext],main section:not([hidden]) [data-gnext]");if(n&&document.activeElement!==n){e.preventDefault();n.click()}}
+});
+teoria();gpick();gnew();mast();chips();fichas();practice.start();exam.start();tenses();conj();deckStart();vtable();
+try{const t=localStorage.getItem("mae2-d78-tab");if(t&&document.getElementById(t))go(t)}catch(e){}
+if("serviceWorker" in navigator&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>
