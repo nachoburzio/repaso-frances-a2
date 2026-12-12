@@ -1,4 +1,4 @@
-# Repaso de francés A2 · Dossiers 7 y 8
+# Repaso de francés A2 · Dossiers 4 a 8
 
 Página de estudio interactiva: explicaciones con dibujos, práctica, conjugación, tarjetas de vocabulario, juegos con imágenes y examen.
 

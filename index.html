@@ -7,12 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Francés D7-8">
+<meta name="apple-mobile-web-app-title" content="Francés D4-8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<title>Repaso Dossiers 7 y 8</title>
-<meta name="claude:search" content="Página interactiva para repasar francés nivel A2: los dossiers 7 (S'informer, se cultiver) y 8 (Se souvenir, transmettre) de un manual de FLE. Tiene fichas de gramática y vocabulario, preguntas de opción múltiple y para completar, ejercicios de conjugación, tarjetas de vocabulario y un examen de 20 preguntas con nota. Funciona como un cuaderno de ejercicios o una app de práctica tipo flashcards.">
+<title>Repaso Dossiers 4 a 8</title>
+<meta name="claude:search" content="Página interactiva para repasar francés nivel A2: los dossiers 4 a 8 (vida activa, ocio, viajes, información, recuerdos) de un manual de FLE. Tiene fichas de gramática y vocabulario, preguntas de opción múltiple y para completar, ejercicios de conjugación, tarjetas de vocabulario y un examen de 20 preguntas con nota. Funciona como un cuaderno de ejercicios o una app de práctica tipo flashcards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -184,10 +184,10 @@ figure{padding:8px;margin:10px 0}.scroll+figcaption::before{content:"Deslizá de
  <div class="wrap top">
   <div>
    <span class="book">Mon alter ego 2 · A2</span>
-   <h1>Repaso de los dossiers 7 y 8</h1>
-   <p>Dossier 7 <b>S'informer, se cultiver</b> · Dossier 8 <b>Se souvenir, transmettre</b>. Gramática, tiempos verbales, vocabulario y frases útiles de las 6 lecciones.</p>
+   <h1>Repaso de los dossiers 4 a 8</h1>
+   <p>Dossier 4 <b>S'insérer dans la vie active</b> · 5 <b>Se distraire</b> · 6 <b>Découvrir de nouveaux horizons</b> · 7 <b>S'informer, se cultiver</b> · 8 <b>Se souvenir, transmettre</b>. Gramática, tiempos verbales, vocabulario y frases útiles de las 15 lecciones.</p>
   </div>
-  <div class="mast" id="mast"><h3>Tu dominio por lección (preguntas acertadas)</h3></div>
+  <div class="mast" id="mast"><h3>Tu dominio por dossier (preguntas acertadas)</h3></div>
  </div>
 </header>
 <nav><div class="wrap">
@@ -204,7 +204,7 @@ figure{padding:8px;margin:10px 0}.scroll+figcaption::before{content:"Deslizá de
 <main class="wrap">
  <div class="chips" id="chips" hidden></div>
  <section id="teoria">
-  <p class="lead">Toda la teoría de los dossiers 7 y 8, ordenada por tema: cuándo se usa cada cosa, cómo se forma, ejemplos y errores típicos.</p>
+  <p class="lead">Toda la teoría de los dossiers 4 a 8, ordenada por tema: cuándo se usa cada cosa, cómo se forma, ejemplos y errores típicos.</p>
   <div class="tnav" id="tnav"></div>
   <div id="tbody"></div>
  </section>
@@ -217,7 +217,7 @@ figure{padding:8px;margin:10px 0}.scroll+figcaption::before{content:"Deslizá de
   <div class="qbox" id="qbox"></div>
  </section>
  <section id="conj" hidden>
-  <p class="lead">Escribí la forma completa, con el pronombre (por ejemplo <i>j'avais lu</i>) o sin él (<i>avais lu</i>). Elegí qué tiempos practicar.</p>
+  <p class="lead">Escribí la forma completa, con el pronombre (por ejemplo <i>j'avais lu</i>) o sin él (<i>avais lu</i>). Para el gérondif escribí <i>en faisant</i>. Elegí qué tiempos practicar.</p>
   <div class="qbox">
    <div class="tenses" id="tenses"></div>
    <div id="cbox"></div>
@@ -242,11 +242,436 @@ figure{padding:8px;margin:10px 0}.scroll+figcaption::before{content:"Deslizá de
 
 <script>
 {
-const LES={"7.1":"Suivre l'actualité","7.2":"Suivre l'actualité sportive","7.3":"Choisir un livre","8.1":"Partager l'histoire familiale","8.2":"Témoigner d'une époque","8.3":"Transmettre des expériences et des valeurs"};
+/* ---------- DOSSIERS 4, 5 y 6 ---------- */
+const LES0={"4.1":"Acquérir une expérience professionnelle","4.2":"Trouver un emploi","4.3":"Se former","5.1":"Sortir au restaurant","5.2":"Choisir un programme de divertissement","5.3":"Participer à des manifestations culturelles","6.1":"Se dépayser, déconnecter","6.2":"Voyager, découvrir des traditions","6.3":"Vivre une nouvelle expérience, relever un défi"};
+const DOS={"4":"S'insérer dans la vie active","5":"Se distraire","6":"Découvrir de nouveaux horizons","7":"S'informer, se cultiver","8":"Se souvenir, transmettre"};
+const F0={
+"4.1":`<h3>Savoir y connaître (presente)</h3>
+<table><tr><th>savoir</th><th>connaître</th></tr>
+<tr><td>je sais</td><td>je connais</td></tr><tr><td>tu sais</td><td>tu connais</td></tr><tr><td>il/elle/on sait</td><td>il/elle/on connaît</td></tr><tr><td>nous savons</td><td>nous connaissons</td></tr><tr><td>vous savez</td><td>vous connaissez</td></tr><tr><td>ils/elles savent</td><td>ils/elles connaissent</td></tr></table>
+<ul><li><b>savoir + infinitivo</b> (una habilidad): <span class="ex">Je sais parler anglais. Il sait conduire.</span></li>
+<li><b>savoir + que / si / où / comment…</b>: <span class="ex">Je sais où il habite.</span></li>
+<li><b>connaître + nombre</b> (persona, lugar, cosa): <span class="ex">Je connais ce logiciel. Tu connais Lyon ?</span></li>
+<li>Otras estructuras: <mark>maîtriser</mark> + nombre (maîtriser l'anglais), <mark>être capable de</mark> + infinitivo, <mark>avoir des compétences en</mark> + nombre, <mark>avoir le sens de</mark> + nombre (le sens du contact), <mark>être doué(e) pour</mark>.</li></ul>
+<div class="tip">Nunca «connaître + infinitivo»: <s>je connais nager</s> → <b>je sais nager</b>.</div>
+<h3>Le futur simple para describir una misión</h3>
+<p>En los anuncios de empleo y de service civique: <span class="ex">Vous accompagnerez les jeunes. Vous participerez à l'organisation d'événements. Vous serez en contact avec le public.</span></p>
+<p>Base = infinitivo (o irregular: <i>ser-, aur-, fer-, ir-, pourr-, devr-, saur-</i>) + <b>-ai, -as, -a, -ons, -ez, -ont</b>.</p>
+<h3>Vocabulaire: l'emploi</h3>
+<ul><li>un service civique, une mission, un(e) volontaire, une indemnité, un poste, un stage, un contrat (CDD / CDI), un employeur, un(e) salarié(e), à temps plein / à temps partiel</li></ul>
+<div class="tip">Pronunciación: la <b>e caduc</b> del futuro casi no se oye: <i>j'accompagn(e)rai, vous particip(e)rez</i>. Practicá también [ʀ] / [l]: <i>rôle, lire, réel</i>.</div>`,
+"4.2":`<h3>Les marqueurs temporels (1)</h3>
+<table><tr><th>Marcador</th><th>Sentido</th><th>Ejemplo</th></tr>
+<tr><td><b>pendant</b> + duración</td><td>duración terminada</td><td>J'ai travaillé à Londres pendant deux ans.</td></tr>
+<tr><td><b>depuis</b> + duración / fecha</td><td>empezó en el pasado y sigue (presente)</td><td>Je travaille ici depuis 2020 / depuis trois ans.</td></tr>
+<tr><td><b>il y a</b> + duración</td><td>momento del pasado = «hace»</td><td>J'ai obtenu mon diplôme il y a cinq ans.</td></tr></table>
+<h3>Passé composé e imparfait: complementarios (1)</h3>
+<ul><li><b>Passé composé</b>: los hechos, las etapas del recorrido. <span class="ex">J'ai fait un stage, puis j'ai été embauché.</span></li>
+<li><b>Imparfait</b>: las circunstancias, la descripción, lo que duraba. <span class="ex">J'étais étudiant et je cherchais un petit boulot.</span></li></ul>
+<p class="ex">Quand j'habitais à Lille (circunstancia), j'ai rencontré mon futur patron (hecho).</p>
+<h3>Vocabulaire: la candidature et le parcours</h3>
+<ul><li>postuler à un poste, envoyer sa candidature, un CV, une lettre de motivation, une offre d'emploi, un entretien d'embauche, un recruteur, être embauché(e), démissionner, être licencié(e), obtenir un diplôme, faire un stage</li>
+<li>Qualités: dynamique, rigoureux / rigoureuse, autonome, organisé(e), motivé(e), polyvalent(e), avoir l'esprit d'équipe, être à l'écoute</li>
+<li>Motivation: Je suis très intéressé(e) par ce poste. — Ce poste correspond à mon profil. — Je souhaite mettre mes compétences au service de…</li></ul>`,
+"4.3":`<h3>Le conditionnel présent</h3>
+<p><b>Formación:</b> <mark>base del futuro + terminaciones del imparfait</mark> (-ais, -ais, -ait, -ions, -iez, -aient).</p>
+<table><tr><th>vouloir</th><th>aimer</th><th>devoir</th><th>pouvoir</th></tr>
+<tr><td>je voudrais</td><td>j'aimerais</td><td>je devrais</td><td>je pourrais</td></tr>
+<tr><td>tu voudrais</td><td>tu aimerais</td><td>tu devrais</td><td>tu pourrais</td></tr>
+<tr><td>il voudrait</td><td>il aimerait</td><td>il devrait</td><td>il pourrait</td></tr>
+<tr><td>nous voudrions</td><td>nous aimerions</td><td>nous devrions</td><td>nous pourrions</td></tr>
+<tr><td>vous voudriez</td><td>vous aimeriez</td><td>vous devriez</td><td>vous pourriez</td></tr>
+<tr><td>ils voudraient</td><td>ils aimeraient</td><td>ils devraient</td><td>ils pourraient</td></tr></table>
+<ul><li><b>Deseo</b>: je voudrais / j'aimerais + infinitivo; también <b>je souhaite</b> + infinitivo, <b>je rêve de</b> + infinitivo.</li>
+<li><b>Consejo, sugerencia</b>: tu devrais / vous pourriez + infinitivo; <b>je vous conseille de</b> / <b>je vous suggère de</b> + infinitivo.</li></ul>
+<h3>Quand y si para proyectarse en el futuro</h3>
+<ul><li><b>Quand + futur → futur</b> (es seguro): <span class="ex">Quand j'aurai mon bac, je partirai à l'étranger.</span></li>
+<li><b>Si + présent → futur</b> (es una condición): <span class="ex">Si je réussis mes examens, je ferai un master.</span></li></ul>
+<div class="tip">Error típico: después de <b>si</b> nunca va futuro: <s>si je réussirai</s> → <b>si je réussis</b>. Después de <b>quand</b> sí va futuro (en español va subjuntivo: «cuando tenga»).</div>
+<h3>Vocabulaire: la formation</h3>
+<ul><li>le bac, une licence (bac + 3), un master (bac + 5), un BTS (bac + 2), un doctorat, la fac / l'université, une grande école, s'inscrire, une formation en alternance, un(e) apprenti(e), la formation continue, se reconvertir, un diplôme, une filière</li>
+<li>Indicadores cronológicos: d'abord, ensuite, puis, après, enfin, au bout de (deux ans)</li></ul>`,
+"5.1":`<h3>La phrase exclamative</h3>
+<ul><li><b>Comme / Que + frase</b>: <span class="ex">Comme c'est bon ! Que ce restaurant est agréable !</span></li>
+<li><b>Quel / Quelle / Quels / Quelles + nombre</b> (concuerda): <span class="ex">Quel accueil ! Quelle ambiance ! Quels desserts ! Quelles portions !</span></li></ul>
+<h3>Très y beaucoup</h3>
+<table><tr><th>très</th><th>beaucoup</th></tr>
+<tr><td>+ adjetivo: c'est très bon</td><td>verbo + beaucoup: j'aime beaucoup</td></tr>
+<tr><td>+ adverbio: très bien cuisiné</td><td>beaucoup de + nombre: beaucoup de monde</td></tr>
+<tr><td>expresiones con avoir: j'ai très faim, très soif</td><td></td></tr></table>
+<p>Para matizar: <b>plutôt</b> bon, <b>assez</b> cher, <b>vraiment</b> délicieux, <b>super</b> sympa, <b>trop</b> salé, <b>pas du tout</b> copieux.</p>
+<h3>Vocabulaire: le restaurant</h3>
+<ul><li>la carte, le menu, l'entrée, le plat (principal), le dessert, l'addition, réserver une table, le serveur / la serveuse, le chef</li>
+<li>Caracterizar: copieux, savoureux, fade, raffiné, épicé, salé, cuit / pas assez cuit, un bon rapport qualité-prix, une ambiance chaleureuse, un service rapide / lent</li>
+<li>Tipos de restaurante: une brasserie, un bistrot, un restaurant gastronomique, une crêperie, un fast-food, la cuisine du terroir</li>
+<li>En el restaurante: Vous avez choisi ? — Je vais prendre… / Je prendrai… — Comme boisson ? — L'addition, s'il vous plaît.</li></ul>
+<div class="tip">Pronunciación: la exclamación sube fuerte y baja: <i>Comme c'est bon !</i></div>`,
+"5.2":`<h3>La place de l'adverbe au passé composé</h3>
+<p>Los adverbios cortos van <b>entre el auxiliar y el participio</b>:</p>
+<ul><li><span class="ex">J'ai <b>déjà</b> vu ce film.</span> — <span class="ex">Je n'ai <b>pas encore</b> vu la saison 2.</span> — <span class="ex">Je n'ai <b>jamais</b> regardé cette série.</span></li>
+<li>Igual con bien, beaucoup, souvent, toujours, vraiment: <span class="ex">J'ai beaucoup aimé.</span></li></ul>
+<h3>L'accord du participe passé avec le COD</h3>
+<p>Con <b>avoir</b>, el participio concuerda con el COD <b>solo si el COD está antes del verbo</b>:</p>
+<ul><li><span class="ex">J'ai vu <b>la série</b>.</span> (COD después → no concuerda)</li>
+<li><span class="ex">Je <b>l'</b>ai vu<b>e</b>.</span> — <span class="ex">La série <b>que</b> j'ai regardé<b>e</b>.</span> — <span class="ex">Ces films, je <b>les</b> ai adoré<b>s</b>.</span></li></ul>
+<h3>Les pronoms relatifs qui, que, à qui</h3>
+<table><tr><th>Pronombre</th><th>Función</th><th>Ejemplo</th></tr>
+<tr><td><b>qui</b></td><td>sujeto</td><td>Une série qui parle de l'amitié.</td></tr>
+<tr><td><b>que / qu'</b></td><td>COD</td><td>Le film que j'ai vu hier.</td></tr>
+<tr><td><b>à qui</b></td><td>persona después de un verbo con «à»</td><td>L'actrice à qui on a donné le prix.</td></tr></table>
+<h3>Donner son avis</h3>
+<ul><li>Je pense que… / Je trouve que… / À mon avis,… / Pour moi,… / Selon moi,…</li>
+<li>Demandar: Qu'est-ce que tu en penses ? Tu as aimé ? Ça t'a plu ?</li></ul>
+<h3>Vocabulaire: le cinéma et les séries</h3>
+<ul><li>un film, une série, un épisode, une saison, un réalisateur / une réalisatrice, un acteur / une actrice, le scénario, la bande-annonce, en VO (version originale), les sous-titres</li>
+<li>Géneros: une comédie, un drame, un thriller, un polar, un film d'animation, un documentaire, un film de science-fiction</li>
+<li>Adjectifs: captivant, palpitant, émouvant, drôle, réussi, original, ennuyeux, décevant, prévisible</li></ul>
+<div class="tip">Pronunciación: <b>qui il</b> / <b>qu'il</b> / <b>à qui il</b> suenan parecido: escuchá bien la <i>l</i> de <i>qu'il</i>.</div>`,
+"5.3":`<h3>Les marqueurs temporels (2): dans, jusqu'à</h3>
+<ul><li><b>dans</b> + duración = momento del futuro («dentro de»): <span class="ex">Le festival commence dans deux semaines.</span></li>
+<li><b>jusqu'à</b> + fecha / momento = límite («hasta»): <span class="ex">L'exposition est ouverte jusqu'au 30 juin.</span></li>
+<li>Repaso: il y a (pasado), depuis (sigue), pendant (duración), <b>dans</b> (futuro).</li></ul>
+<h3>La mise en relief: c'est / ce sont… qui / que</h3>
+<ul><li><b>C'est … qui</b> (sujeto): <span class="ex">C'est Léa qui organise le festival.</span></li>
+<li><b>C'est … que</b> (complemento): <span class="ex">C'est ce projet que les habitants ont choisi.</span></li>
+<li>En plural: <b>ce sont</b>: <span class="ex">Ce sont les habitants qui peignent la fresque.</span></li></ul>
+<h3>Les verbes en -eindre, -aindre, -oindre (presente)</h3>
+<table><tr><th>peindre</th><th>craindre</th><th>rejoindre</th></tr>
+<tr><td>je peins</td><td>je crains</td><td>je rejoins</td></tr><tr><td>tu peins</td><td>tu crains</td><td>tu rejoins</td></tr><tr><td>il peint</td><td>il craint</td><td>il rejoint</td></tr>
+<tr><td>nous peignons</td><td>nous craignons</td><td>nous rejoignons</td></tr><tr><td>vous peignez</td><td>vous craignez</td><td>vous rejoignez</td></tr><tr><td>ils peignent</td><td>ils craignent</td><td>ils rejoignent</td></tr></table>
+<p>Singular: <b>-s, -s, -t</b>. Plural: base con <b>-gn-</b> [ɲ]. Participio: peint, craint, rejoint. Igual: éteindre, atteindre, se plaindre.</p>
+<h3>Vocabulaire: les projets culturels</h3>
+<ul><li>un festival, une exposition, un vernissage, une fresque, un atelier, un(e) artiste, une œuvre, exposer, le public, les habitants, un projet participatif, une manifestation culturelle, l'entrée gratuite, un concert en plein air, un bénévole</li></ul>
+<div class="tip">El sonido [ɲ] se escribe <b>gn</b>, como la «ñ»: monta<b>gn</b>e, pei<b>gn</b>ons, campa<b>gn</b>e.</div>`,
+"6.1":`<h3>Les pronoms en et y (lugar)</h3>
+<ul><li><b>y</b> reemplaza un lugar con <i>à, en, dans, chez, sur</i> (adonde voy / donde estoy): <span class="ex">Tu vas en Bretagne ? — Oui, j'y vais en juillet.</span></li>
+<li><b>en</b> reemplaza un lugar con <b>de</b> (de donde vengo): <span class="ex">Tu viens de la plage ? — Oui, j'en viens.</span></li>
+<li>Posición: antes del verbo conjugado; con infinitivo, antes del infinitivo: <span class="ex">Je vais y aller.</span></li></ul>
+<h3>Exprimer la ressemblance</h3>
+<ul><li><b>On dirait</b> + nombre / frase: <span class="ex">On dirait un tableau !</span></li>
+<li><b>Ça ressemble à</b>, <b>c'est similaire à</b>, <b>c'est comparable à</b>, <b>ça fait penser à</b> + nombre</li>
+<li><b>comme</b>: <span class="ex">Une eau turquoise comme aux Caraïbes.</span></li></ul>
+<h3>Si + imparfait para sugerir</h3>
+<p class="ex">Si on partait à la montagne ce week-end ? — Si nous allions au bord du lac ?</p>
+<p>Reaccionar: <b>Bonne idée !</b> — <b>Pourquoi pas ?</b> — <b>Ça me tente !</b> — <b>Ça ne me dit rien.</b> — <b>Je préférerais…</b></p>
+<h3>Vocabulaire: paysages et hébergements</h3>
+<ul><li>une montagne, un sommet, une colline, une vallée, une falaise, une plage, une île, un lac, une rivière, une cascade, une forêt, un volcan, un désert, la campagne</li>
+<li>Adjectifs: sauvage, escarpé, verdoyant, isolé, préservé, paisible, spectaculaire</li>
+<li>Hébergements: un gîte, une chambre d'hôtes, un camping, une cabane, un refuge, une auberge de jeunesse</li></ul>
+<div class="tip">Liaison <b>obligatoria</b> adjetivo + nombre: <i>un petit‿hôtel, de beaux‿endroits</i>. <b>Prohibida</b> entre un nombre singular y su adjetivo: <i>un chalet | isolé</i>.</div>`,
+"6.2":`<h3>Le gérondif</h3>
+<p><b>Formación:</b> <mark>en + base de «nous» + -ant</mark>: nous march<b>ons</b> → <b>en marchant</b>; nous fais<b>ons</b> → en faisant; nous pren<b>ons</b> → en prenant.</p>
+<p>Irregulares: être → <b>en étant</b>, avoir → <b>en ayant</b>, savoir → <b>en sachant</b>.</p>
+<ul><li><b>Simultaneidad</b>: <span class="ex">Il chante en marchant.</span> (mientras camina)</li>
+<li><b>Manera / medio</b>: <span class="ex">On découvre une culture en voyageant.</span> (viajando)</li></ul>
+<div class="tip">El sujeto del gérondif es el mismo que el del verbo principal.</div>
+<h3>Les pronoms indéfinis</h3>
+<table><tr><th>Positivo</th><th>Negativo</th></tr>
+<tr><td><b>quelqu'un</b> (alguien)</td><td><b>ne … personne</b> (nadie)</td></tr>
+<tr><td><b>quelque chose</b> (algo)</td><td><b>ne … rien</b> (nada)</td></tr>
+<tr><td><b>tout le monde</b> (todos), <b>tout</b> (todo)</td><td></td></tr></table>
+<p class="ex">Je ne connais personne. — Il n'a rien acheté. — Personne n'est venu. — Rien ne change.</p>
+<p>En passé composé: <i>je n'ai <b>rien</b> vu</i> pero <i>je n'ai vu <b>personne</b></i>.</p>
+<h3>Le pronom on (síntesis)</h3>
+<ul><li><b>on = nous</b> (oral): <span class="ex">On part demain.</span></li>
+<li><b>on = la gente en general</b>: <span class="ex">Aux Antilles, on fête le carnaval en février.</span></li>
+<li><b>on = alguien</b> (no se sabe quién): <span class="ex">On m'a volé mon passeport.</span></li>
+<li>Siempre con el verbo en 3.ª persona singular.</li></ul>
+<h3>Vocabulaire: les voyages et le carnaval</h3>
+<ul><li>un séjour, un circuit, une excursion, un itinéraire, une étape, un guide, faire ses bagages, réserver un vol, un aller-retour, le dépaysement</li>
+<li>Le carnaval: un défilé, un char, un déguisement, se déguiser, un masque, un costume, la fanfare, Mardi gras, les Antilles</li></ul>`,
+"6.3":`<h3>Les verbes prépositionnels + infinitif</h3>
+<table><tr><th>+ à</th><th>+ de</th></tr>
+<tr><td>arriver à, réussir à, commencer à, continuer à, apprendre à, hésiter à, se préparer à, chercher à</td><td>décider de, essayer de, arrêter de, empêcher de, éviter de, oublier de, accepter de, refuser de, finir de, choisir de</td></tr></table>
+<p class="ex">J'ai réussi à atteindre le sommet. — J'ai décidé de partir seule. — La pluie m'a empêché de continuer.</p>
+<h3>Passé composé e imparfait (2) en un relato</h3>
+<ul><li><b>Imparfait</b>: el decorado, el clima, las sensaciones y los sentimientos: <span class="ex">Il faisait froid, j'étais épuisée, j'avais peur.</span></li>
+<li><b>Passé composé</b>: los hechos que hacen avanzar la historia: <span class="ex">Soudain, j'ai glissé. Puis j'ai trouvé un refuge.</span></li></ul>
+<p class="ex">Je marchais depuis six heures quand j'ai vu l'ours.</p>
+<h3>Vocabulaire: l'aventure et les sensations</h3>
+<ul><li>relever un défi, une aventure, un exploit, se surpasser, dépasser ses limites, l'endurance, une randonnée, un sentier (GR), traverser, un sac à dos</li>
+<li>Sensations: avoir peur, avoir le vertige, avoir froid / chaud, être épuisé(e), être fier / fière, se sentir libre, l'adrénaline, la solitude, ressentir</li></ul>
+<div class="tip">Sonidos que se oponen: [k] / [g] (<i>car / gare</i>), [ʃ] / [ʒ] (<i>chou / joue</i>), [s] / [z] (<i>poisson / poison</i>).</div>`
+};
+const Q0=[
+["4.1","m","Je ___ parler trois langues.",["sais","connais","maîtrise","suis capable"],"Habilidad + infinitivo → savoir."],
+["4.1","m","Tu ___ Marie ? Elle travaille avec moi.",["connais","sais","maîtrises","es"],"Persona → connaître."],
+["4.1","i","Nous ___ (savoir) utiliser ce logiciel.",["savons"],"savoir: je sais, tu sais, il sait, nous savons, vous savez, ils savent."],
+["4.1","i","Ils ___ (connaître) bien la région.",["connaissent"],"connaître: ils connaissent."],
+["4.1","i","Elle ___ (connaître) tous les clients.",["connaît","connait"],"il/elle connaît (con acento circunflejo)."],
+["4.1","i","Vous ___ (savoir) où est le bureau ?",["savez"],"vous savez."],
+["4.1","m","Il ___ parfaitement l'anglais.",["maîtrise","sait","connaît parler","est capable"],"maîtriser + nombre (une langue, un logiciel)."],
+["4.1","m","Elle a le sens ___ contact.",["du","de","au","pour le"],"avoir le sens de + le → du."],
+["4.1","m","Je suis capable ___ travailler en équipe.",["de","à","pour","que"],"être capable de + infinitivo."],
+["4.1","i","Mission: vous ___ (accompagner) les personnes âgées.",["accompagnerez"],"Futur para describir una misión: vous accompagnerez."],
+["4.1","i","Vous ___ (être) en contact avec le public.",["serez"],"être → ser- : vous serez."],
+["4.1","i","Le volontaire ___ (faire) des visites à domicile.",["fera"],"faire → fer- : il fera."],
+["4.1","m","Un contrat de travail sans date de fin, c'est un…",["CDI","CDD","stage","service civique"],"CDI = contrat à durée indéterminée; CDD = à durée déterminée."],
+["4.1","m","L'argent que reçoit un volontaire du service civique, c'est…",["une indemnité","un salaire fixe","une facture","un diplôme"],"Une indemnité = asignación/compensación."],
+["4.2","m","J'ai vécu en Espagne ___ trois ans, puis je suis rentré.",["pendant","depuis","il y a","dans"],"Duración terminada → pendant."],
+["4.2","m","Je travaille dans cette entreprise ___ 2019.",["depuis","pendant","il y a","dans"],"Empezó y sigue → depuis + fecha (con presente)."],
+["4.2","m","J'ai obtenu mon diplôme ___ cinq ans.",["il y a","depuis","pendant","dans"],"Momento del pasado («hace») → il y a."],
+["4.2","m","Je cherche du travail ___ six mois (et je cherche encore).",["depuis","pendant","il y a","jusqu'à"],"Sigue en el presente → depuis."],
+["4.2","i","Quand j'___ (être) étudiant, j'ai travaillé dans un café.",["étais"],"Circunstancia/descripción → imparfait."],
+["4.2","i","Hier, j'___ (avoir) un entretien d'embauche.",["ai eu"],"Hecho puntual → passé composé."],
+["4.2","m","Je faisais un stage quand on m'___ un poste.",["a proposé","proposait","avait proposé","propose"],"Acción que interrumpe la circunstancia → passé composé."],
+["4.2","m","Il ___ fatigué, alors il a démissionné.",["était","a été","est","sera"],"Estado/descripción → imparfait."],
+["4.2","m","La lettre qu'on joint au CV pour expliquer pourquoi on veut le poste :",["la lettre de motivation","l'offre d'emploi","le contrat","la démission"],"Lettre de motivation = carta de presentación."],
+["4.2","m","Quitter volontairement son emploi, c'est…",["démissionner","être licencié","être embauché","postuler"],"Démissionner = renunciar. Être licencié = ser despedido."],
+["4.2","m","Une personne qui travaille seule sans aide est…",["autonome","rigoureuse","polyvalente","motivée"],"Autonome = autónoma."],
+["4.2","m","Une personne capable de faire des tâches très différentes est…",["polyvalente","rigoureuse","timide","autonome"],"Polyvalent(e) = polivalente."],
+["4.2","m","Envoyer sa candidature pour un poste =",["postuler","embaucher","licencier","recruter"],"Postuler (à un poste) = postularse."],
+["4.3","i","J'___ (aimer) faire un master.",["aimerais"],"Conditionnel de aimer: j'aimerais."],
+["4.3","i","Je ___ (vouloir) m'inscrire à la fac.",["voudrais"],"vouloir → voudr- + ais."],
+["4.3","i","Tu ___ (devoir) faire une formation en alternance.",["devrais"],"Consejo: tu devrais."],
+["4.3","i","Vous ___ (pouvoir) contacter un conseiller.",["pourriez"],"Sugerencia: vous pourriez."],
+["4.3","i","Nous ___ (aimer) étudier à l'étranger.",["aimerions"],"nous aimerions."],
+["4.3","m","Le conditionnel se forme avec…",["la base du futur + les terminaisons de l'imparfait","la base du présent + -ais","l'infinitif + -ai, -as, -a","avoir au conditionnel + participe"],"je voudr- (futur) + -ais (imparfait) = je voudrais."],
+["4.3","m","Je vous conseille ___ visiter le salon de l'étudiant.",["de","à","que","pour"],"conseiller / suggérer de + infinitivo."],
+["4.3","m","Je rêve ___ devenir architecte.",["de","à","que","pour"],"rêver de + infinitivo."],
+["4.3","m","Quand j'___ mon diplôme, je partirai au Canada.",["aurai","ai","aurais","avais"],"Quand + futur → futur."],
+["4.3","m","Si je ___ mes examens, je ferai un master.",["réussis","réussirai","réussirais","réussissais"],"Si + présent → futur. Nunca futur después de si."],
+["4.3","i","Si tu travailles bien, tu ___ (avoir) ton bac.",["auras"],"Si + présent → futur: tu auras."],
+["4.3","m","Bac + 5 en France, c'est…",["un master","une licence","un BTS","le bac"],"Licence = bac + 3, master = bac + 5, BTS = bac + 2."],
+["4.3","m","Une formation qui combine cours et travail en entreprise :",["l'alternance","la licence","la démission","le chômage"],"Formation en alternance = formación dual."],
+["4.3","m","Changer de métier = …",["se reconvertir","s'inscrire","démissionner","postuler"],"Se reconvertir = reconvertirse profesionalmente."],
+["5.1","m","___ ambiance ! J'adore ce restaurant.",["Quelle","Quel","Comme","Que"],"Quel(le) + nombre; ambiance es femenino → Quelle."],
+["5.1","m","___ c'est bon !",["Comme","Quel","Quelle","Très"],"Comme / Que + frase."],
+["5.1","m","___ desserts délicieux !",["Quels","Quelles","Quel","Comme"],"desserts: masculino plural → Quels."],
+["5.1","m","Ce plat est ___ bon.",["très","beaucoup","beaucoup de","trop de"],"très + adjetivo."],
+["5.1","m","J'aime ___ la cuisine marocaine.",["beaucoup","très","très beaucoup","beaucoup de"],"verbo + beaucoup. Nunca «très beaucoup»."],
+["5.1","m","Il y a ___ monde ce soir.",["beaucoup de","très","beaucoup","très de"],"beaucoup de + nombre."],
+["5.1","m","J'ai ___ faim !",["très","beaucoup","beaucoup de","trop de"],"Con avoir faim/soif/peur se usa très."],
+["5.1","m","Un plat sans goût est…",["fade","savoureux","copieux","raffiné"],"Fade = insípido, soso."],
+["5.1","m","Une portion très généreuse, c'est un plat…",["copieux","fade","épicé","raffiné"],"Copieux = abundante."],
+["5.1","m","Pour payer, on demande…",["l'addition","la carte","le menu","l'entrée"],"L'addition = la cuenta."],
+["5.1","m","Le premier plat d'un repas en France :",["l'entrée","le plat principal","le dessert","l'addition"],"Ojo: l'entrée = la entrada (primer plato), no el plato principal."],
+["5.1","m","Ni trop cher ni de mauvaise qualité : un bon…",["rapport qualité-prix","service","menu","accueil"],"Un bon rapport qualité-prix = buena relación precio-calidad."],
+["5.1","m","Le serveur demande : «Vous avez choisi ?» Vous répondez :",["Oui, je vais prendre le poisson.","Oui, l'addition.","Oui, j'ai réservé.","Oui, c'est fade."],"Je vais prendre / Je prendrai… para pedir."],
+["5.2","m","J'ai ___ vu ce film deux fois.",["déjà","encore","jamais","pas encore"],"déjà va entre auxiliar y participio."],
+["5.2","m","Ordena: je / pas encore / ai / vu / n' / la saison 2",["Je n'ai pas encore vu la saison 2.","Je n'ai vu pas encore la saison 2.","Je pas encore n'ai vu la saison 2.","Je n'ai pas vu encore la saison 2."],"ne + auxiliar + pas encore + participio."],
+["5.2","m","Je n'ai ___ regardé cette série.",["jamais","déjà","pas","encore"],"ne … jamais = nunca."],
+["5.2","i","La série que j'ai ___ (regarder) est géniale.",["regardée"],"COD «que» (= la série) antes del verbo → concordancia: regardée."],
+["5.2","i","Ces films, je les ai ___ (adorer).",["adorés"],"«les» (ces films) antes → adorés."],
+["5.2","i","Cette actrice, je l'ai ___ (voir) au festival.",["vue"],"l' = cette actrice (fem.) → vue."],
+["5.2","m","C'est une série ___ parle de l'amitié.",["qui","que","à qui","qu'"],"Sujeto de «parle» → qui."],
+["5.2","m","Le film ___ j'ai vu hier était drôle.",["que","qui","à qui","dont"],"COD de «ai vu» → que."],
+["5.2","m","C'est l'actrice ___ on a donné le César.",["à qui","qui","que","qu'"],"donner quelque chose à quelqu'un → à qui."],
+["5.2","m","C'est le réalisateur ___ je pense pour le prix.",["à qui","que","qui","dont"],"penser à quelqu'un → à qui."],
+["5.2","m","Pour donner son avis :",["À mon avis, c'est réussi.","À mon avis que c'est réussi.","Je pense c'est réussi.","Pour moi que c'est réussi."],"À mon avis / Pour moi + frase; je pense QUE / je trouve QUE + frase."],
+["5.2","m","La courte vidéo qui présente un film :",["la bande-annonce","le scénario","les sous-titres","l'épisode"],"La bande-annonce = el tráiler."],
+["5.2","m","Un film en VO est un film…",["en version originale","doublé en français","sans son","en noir et blanc"],"VO = versión original (a menudo con subtítulos)."],
+["5.2","m","Un film qui fait pleurer est…",["émouvant","ennuyeux","drôle","prévisible"],"Émouvant = conmovedor."],
+["5.2","m","Un film où on sait tout avant la fin est…",["prévisible","captivant","palpitant","original"],"Prévisible = previsible."],
+["5.3","m","Le festival commence ___ deux semaines.",["dans","il y a","depuis","pendant"],"Momento futuro → dans («dentro de»)."],
+["5.3","m","L'exposition est ouverte ___ 30 juin.",["jusqu'au","dans le","depuis le","il y a le"],"jusqu'à + le → jusqu'au (hasta)."],
+["5.3","m","___ Léa qui organise le concert.",["C'est","Ce sont","Il est","Elle est"],"Mise en relief: C'est … qui."],
+["5.3","m","___ les habitants qui ont choisi le projet.",["Ce sont","C'est","Ils sont","Il y a"],"Plural → Ce sont … qui."],
+["5.3","m","C'est cette fresque ___ je préfère.",["que","qui","à qui","dont"],"«je préfère» ya tiene sujeto: la fresque es COD → que."],
+["5.3","m","C'est Paul ___ a peint la fresque.",["qui","que","qu'","à qui"],"Paul es el sujeto de «a peint» → qui."],
+["5.3","i","Nous ___ (peindre) un mur du quartier.",["peignons"],"Plural con -gn-: nous peignons."],
+["5.3","i","Je ___ (peindre) depuis dix ans.",["peins"],"Singular: je peins, tu peins, il peint."],
+["5.3","i","Ils ___ (craindre) la pluie pour le concert.",["craignent"],"craindre: ils craignent."],
+["5.3","i","Tu nous ___ (rejoindre) au festival ?",["rejoins"],"rejoindre: tu rejoins."],
+["5.3","i","Vous ___ (rejoindre) le groupe à 18 h.",["rejoignez"],"vous rejoignez."],
+["5.3","i","Il ___ (éteindre) la lumière.",["éteint","eteint"],"éteindre como peindre: il éteint."],
+["5.3","m","Participio pasado de «peindre» :",["peint","peindu","peigné","peindé"],"peindre → peint, craindre → craint, rejoindre → rejoint."],
+["5.3","m","La soirée d'ouverture d'une exposition :",["le vernissage","l'atelier","la fresque","le défilé"],"Le vernissage = la inauguración."],
+["5.3","m","Une grande peinture sur un mur :",["une fresque","un atelier","une affiche","un vernissage"],"Une fresque = un mural."],
+["5.3","m","Une personne qui aide sans être payée :",["un bénévole","un salarié","un artiste","un spectateur"],"Bénévole = voluntario."],
+["5.3","m","¿Cómo se escribe el sonido [ɲ] (como la ñ)?",["gn","ni","nn","ng"],"gn: montagne, peignons."],
+["6.1","m","Tu vas en Bretagne cet été ? — Oui, j'___ vais en juillet.",["y","en","le","lui"],"Lugar adonde voy (en Bretagne) → y."],
+["6.1","m","Tu reviens de la plage ? — Oui, j'___ reviens.",["en","y","la","lui"],"Lugar de donde vengo (de la plage) → en."],
+["6.1","m","Tu es déjà allé au Mont-Blanc ? — Non, je n'___ suis jamais allé.",["y","en","le","lui"],"au Mont-Blanc (à + lugar) → y."],
+["6.1","m","Je vais au lac demain. → Je vais ___ demain.",["y aller","en aller","aller y","le aller"],"Con infinitivo, el pronombre va antes del infinitivo: je vais y aller."],
+["6.1","m","Ces rochers rouges… ___ un paysage de Mars !",["On dirait","On ressemble","Ça dirait","On dit"],"On dirait + nombre = parece."],
+["6.1","m","Ce lac ressemble ___ une mer.",["à","de","que","comme"],"ressembler à."],
+["6.1","m","C'est similaire ___ ce que j'ai vu en Norvège.",["à","de","que","avec"],"similaire à."],
+["6.1","m","Para sugerir: «___ on partait à la montagne ?»",["Si","Quand","Que","Comme"],"Si + imparfait = sugerencia: Si on partait… ?"],
+["6.1","i","Si on ___ (aller) camper ce week-end ?",["allait"],"Si + imparfait: si on allait…"],
+["6.1","i","Si nous ___ (faire) une randonnée ?",["faisions"],"Si nous faisions… ?"],
+["6.1","m","Respuesta negativa a una sugerencia:",["Ça ne me dit rien.","Ça me tente !","Bonne idée !","Pourquoi pas ?"],"Ça ne me dit rien = no me tienta."],
+["6.1","m","Une paroi rocheuse très haute au bord de la mer :",["une falaise","une colline","une vallée","une cascade"],"Une falaise = un acantilado."],
+["6.1","m","Une maison de campagne qu'on loue pour les vacances :",["un gîte","un refuge","une auberge de jeunesse","un camping"],"Un gîte = casa rural de alquiler."],
+["6.1","m","Un abri en montagne pour les randonneurs :",["un refuge","un gîte","une chambre d'hôtes","une cabane de plage"],"Un refuge = refugio de montaña."],
+["6.1","m","¿Dónde la liaison es obligatoria?",["un petit‿hôtel","un chalet‿isolé","un enfant‿anglais","un restaurant‿italien"],"Adjetivo + nombre → liaison obligatoria. Nombre singular + adjetivo → prohibida."],
+["6.2","i","On découvre une culture en ___ (voyager).",["voyageant"],"nous voyageons → en voyageant (la -e- se mantiene)."],
+["6.2","i","Il écoute de la musique en ___ (faire) du sport.",["faisant"],"nous faisons → en faisant."],
+["6.2","i","J'ai appris l'espagnol en ___ (vivre) à Madrid.",["vivant"],"nous vivons → en vivant."],
+["6.2","i","Gérondif de «être» : en ___",["étant"],"Irregular: en étant."],
+["6.2","i","Gérondif de «avoir» : en ___",["ayant"],"Irregular: en ayant."],
+["6.2","m","Gérondif de «savoir» :",["en sachant","en savant","en saisant","en sutant"],"Irregular: en sachant."],
+["6.2","m","Il chante en marchant = Il chante…",["mientras camina","después de caminar","para caminar","sin caminar"],"Gérondif = simultaneidad o manera."],
+["6.2","m","Il y a ___ à la porte ! Va ouvrir.",["quelqu'un","personne","rien","tout le monde"],"quelqu'un = alguien."],
+["6.2","m","Je n'ai vu ___ au carnaval, il n'y avait pas de monde.",["personne","quelqu'un","rien","tout le monde"],"ne … personne = nadie."],
+["6.2","m","Tu as acheté un souvenir ? — Non, je n'ai ___ acheté.",["rien","personne","quelque chose","jamais rien de"],"ne … rien; en passé composé «rien» va antes del participio."],
+["6.2","m","___ n'est venu à la fête.",["Personne","Quelqu'un","Rien","Tout le monde"],"Personne como sujeto + ne: Personne n'est venu."],
+["6.2","m","Tu veux boire ___ ?",["quelque chose","quelqu'un","personne","tout le monde"],"quelque chose = algo."],
+["6.2","m","«Aux Antilles, on fête le carnaval.» Aquí on =",["la gente en general","nous","quelqu'un","je"],"On = la gente / se impersonal."],
+["6.2","m","«On m'a volé mon sac.» Aquí on =",["alguien (no se sabe quién)","nous","la gente en general","je"],"On = alguien desconocido."],
+["6.2","m","«On part demain, toi et moi.» Aquí on =",["nous","la gente en general","quelqu'un","ils"],"En el oral, on = nous."],
+["6.2","m","Le passage du carnaval dans la rue, avec musique et chars :",["le défilé","le séjour","le circuit","l'itinéraire"],"Le défilé = el desfile."],
+["6.2","m","Se mettre un costume pour le carnaval :",["se déguiser","se dépayser","se reconvertir","se surpasser"],"Se déguiser = disfrazarse."],
+["6.2","m","Le sentiment d'être dans un autre monde en voyage :",["le dépaysement","le défilé","le déguisement","l'itinéraire"],"Le dépaysement = sensación de estar en un lugar muy distinto."],
+["6.3","m","J'ai réussi ___ atteindre le sommet.",["à","de","pour","—"],"réussir à + infinitivo."],
+["6.3","m","Elle a décidé ___ partir seule.",["de","à","pour","—"],"décider de + infinitivo."],
+["6.3","m","La pluie nous a empêchés ___ continuer.",["de","à","pour","—"],"empêcher quelqu'un de + infinitivo."],
+["6.3","m","Il a commencé ___ pleuvoir.",["à","de","pour","—"],"commencer à + infinitivo."],
+["6.3","m","Essaie ___ dormir un peu.",["de","à","pour","—"],"essayer de + infinitivo."],
+["6.3","m","J'ai arrêté ___ fumer avant l'expédition.",["de","à","pour","—"],"arrêter de + infinitivo."],
+["6.3","m","Évitez ___ marcher seul la nuit.",["de","à","pour","—"],"éviter de + infinitivo."],
+["6.3","m","Je n'arrive pas ___ dormir sous la tente.",["à","de","pour","—"],"arriver à + infinitivo = lograr."],
+["6.3","m","Il a appris ___ nager à 30 ans.",["à","de","pour","—"],"apprendre à + infinitivo."],
+["6.3","i","Il ___ (faire) très froid quand nous sommes partis.",["faisait"],"Clima / decorado → imparfait."],
+["6.3","i","Soudain, j'___ (glisser) sur un rocher.",["ai glissé"],"Hecho repentino (soudain) → passé composé."],
+["6.3","i","J'___ (avoir) peur, mais j'ai continué.",["avais"],"Sentimiento → imparfait."],
+["6.3","m","Je marchais depuis six heures quand j'___ un ours.",["ai vu","voyais","avais vu","vois"],"La acción que interrumpe → passé composé."],
+["6.3","m","Avoir peur quand on est en hauteur :",["avoir le vertige","avoir froid","être fier","se surpasser"],"Avoir le vertige = tener vértigo."],
+["6.3","m","Très, très fatigué :",["épuisé","fier","libre","dépaysé"],"Épuisé(e) = agotado."],
+["6.3","m","Aller au-delà de ses capacités :",["se surpasser","se déguiser","se reconvertir","se dépayser"],"Se surpasser = superarse."],
+["6.3","m","Accepter et réussir un challenge :",["relever un défi","porter plainte","faire ses bagages","prendre un défi"],"Relever un défi = aceptar un reto."],
+["6.3","m","¿Qué par de palabras opone [ʃ] y [ʒ]?",["chou / joue","car / gare","poisson / poison","sel / zèle"],"chou [ʃ] / joue [ʒ]."],
+["6.3","m","«poisson» y «poison»: ¿qué cambia?",["[s] / [z]","[k] / [g]","[ʃ] / [ʒ]","nada"],"ss entre vocales = [s]; s sola entre vocales = [z]."]
+];
+const V0=`4.1|un service civique|un voluntariado cívico (programa estatal)
+4.1|une mission|una misión, una tarea
+4.1|un(e) volontaire|un(a) voluntario/a
+4.1|une indemnité|una asignación, compensación
+4.1|un poste|un puesto
+4.1|un stage|una pasantía
+4.1|un CDD / un CDI|contrato temporal / indefinido
+4.1|un employeur|un empleador
+4.1|un(e) salarié(e)|un(a) empleado/a
+4.1|à temps partiel|a tiempo parcial
+4.1|maîtriser|dominar
+4.1|avoir le sens du contact|tener don de gente
+4.1|être capable de|ser capaz de
+4.2|postuler à un poste|postularse a un puesto
+4.2|une candidature|una postulación
+4.2|une lettre de motivation|una carta de presentación
+4.2|une offre d'emploi|una oferta de trabajo
+4.2|un entretien d'embauche|una entrevista de trabajo
+4.2|un recruteur|un reclutador
+4.2|être embauché(e)|ser contratado/a
+4.2|démissionner|renunciar
+4.2|être licencié(e)|ser despedido/a
+4.2|rigoureux / rigoureuse|riguroso/a, meticuloso/a
+4.2|autonome|autónomo/a
+4.2|polyvalent(e)|polivalente
+4.2|l'esprit d'équipe|el espíritu de equipo
+4.2|un parcours|una trayectoria
+4.3|le bac|el título de secundaria
+4.3|une licence|título de grado (bac + 3)
+4.3|un master|una maestría (bac + 5)
+4.3|la fac|la facultad
+4.3|s'inscrire|inscribirse
+4.3|une formation en alternance|una formación dual (estudio + trabajo)
+4.3|un(e) apprenti(e)|un(a) aprendiz
+4.3|la formation continue|la formación continua
+4.3|se reconvertir|cambiar de profesión
+4.3|une filière|una rama, una carrera
+4.3|au bout de|al cabo de
+4.3|je rêve de…|sueño con…
+5.1|la carte|la carta (del restaurante)
+5.1|l'entrée|la entrada (primer plato)
+5.1|le plat principal|el plato principal
+5.1|l'addition|la cuenta
+5.1|réserver une table|reservar una mesa
+5.1|copieux / copieuse|abundante
+5.1|savoureux / savoureuse|sabroso/a
+5.1|fade|insípido, soso
+5.1|épicé(e)|picante
+5.1|raffiné(e)|refinado/a
+5.1|le rapport qualité-prix|la relación precio-calidad
+5.1|une ambiance chaleureuse|un ambiente cálido
+5.1|une brasserie|una cervecería-restaurante
+5.1|plutôt|más bien, bastante
+5.2|un réalisateur|un director (de cine)
+5.2|la bande-annonce|el tráiler
+5.2|une saison|una temporada
+5.2|un épisode|un episodio
+5.2|en VO|en versión original
+5.2|les sous-titres|los subtítulos
+5.2|un polar|una película policial
+5.2|un film d'animation|una película animada
+5.2|captivant(e)|atrapante
+5.2|émouvant(e)|conmovedor/a
+5.2|décevant(e)|decepcionante
+5.2|prévisible|previsible
+5.2|ennuyeux / ennuyeuse|aburrido/a
+5.2|à mon avis|en mi opinión
+5.3|un vernissage|una inauguración (de exposición)
+5.3|une fresque|un mural
+5.3|un atelier|un taller
+5.3|une œuvre|una obra
+5.3|exposer|exponer
+5.3|un(e) bénévole|un(a) voluntario/a
+5.3|participatif / participative|participativo/a
+5.3|une manifestation culturelle|un evento cultural
+5.3|en plein air|al aire libre
+5.3|peindre|pintar
+5.3|craindre|temer
+5.3|rejoindre|unirse a, reunirse con
+5.3|jusqu'à|hasta
+6.1|une falaise|un acantilado
+6.1|une colline|una colina
+6.1|une vallée|un valle
+6.1|une cascade|una cascada
+6.1|un sommet|una cumbre
+6.1|sauvage|salvaje, virgen
+6.1|escarpé(e)|escarpado/a
+6.1|verdoyant(e)|verde, frondoso/a
+6.1|un gîte|una casa rural
+6.1|une chambre d'hôtes|un bed and breakfast
+6.1|un refuge|un refugio
+6.1|une auberge de jeunesse|un albergue juvenil
+6.1|on dirait…|parece…
+6.1|ça me tente|me tienta
+6.1|ça ne me dit rien|no me tienta
+6.2|un séjour|una estadía
+6.2|une excursion|una excursión
+6.2|un itinéraire|un itinerario
+6.2|faire ses bagages|hacer las valijas
+6.2|un aller-retour|un pasaje de ida y vuelta
+6.2|le dépaysement|el cambio de aires
+6.2|un défilé|un desfile
+6.2|un char|una carroza
+6.2|un déguisement|un disfraz
+6.2|se déguiser|disfrazarse
+6.2|quelqu'un|alguien
+6.2|ne … personne|nadie
+6.2|ne … rien|nada
+6.2|tout le monde|todo el mundo
+6.3|relever un défi|aceptar un reto
+6.3|un exploit|una hazaña
+6.3|se surpasser|superarse
+6.3|dépasser ses limites|superar sus límites
+6.3|une randonnée|una caminata, un trekking
+6.3|un sentier|un sendero
+6.3|un sac à dos|una mochila
+6.3|avoir le vertige|tener vértigo
+6.3|épuisé(e)|agotado/a
+6.3|fier / fière|orgulloso/a
+6.3|se sentir libre|sentirse libre
+6.3|réussir à|lograr
+6.3|empêcher de|impedir
+6.3|éviter de|evitar
+`;
+const VT0={"4.1":["El empleo","medaille",null],"4.2":["Buscar trabajo",null,null],"4.3":["La formación",null,null],"5.1":["El restaurante",null,null],"5.2":["Cine y series",null,null],"5.3":["Proyectos culturales",null,null],"6.1":["Paisajes y alojamientos",null,null],"6.2":["Viajes y carnaval",null,null],"6.3":["Aventura y sensaciones",null,null]};
+const PHR0=[
+["Presentarse para un puesto","4.2",[["Je suis très intéressé(e) par ce poste.","Me interesa mucho este puesto."],["J'ai travaillé pendant deux ans comme…","Trabajé durante dos años como…"],["Je travaille depuis 2021 chez…","Trabajo desde 2021 en…"],["Ce poste correspond à mon profil.","Este puesto corresponde a mi perfil."],["Je suis rigoureux, autonome et j'ai l'esprit d'équipe.","Soy riguroso, autónomo y tengo espíritu de equipo."]]],
+["Pedir y dar consejos sobre estudios","4.3",[["Je voudrais m'inscrire en master.","Quisiera inscribirme en una maestría."],["Tu devrais faire une formation en alternance.","Deberías hacer una formación dual."],["Je vous conseille de visiter le salon de l'étudiant.","Le aconsejo visitar la feria del estudiante."],["Quand j'aurai mon diplôme, je travaillerai à l'étranger.","Cuando tenga mi título, trabajaré en el exterior."]]],
+["En el restaurante","5.1",[["Je voudrais réserver une table pour deux.","Quisiera reservar una mesa para dos."],["Je vais prendre le plat du jour.","Voy a pedir el plato del día."],["Quel accueil ! C'est vraiment délicieux.","¡Qué recibimiento! Está realmente delicioso."],["Ce n'est pas assez cuit.","No está lo bastante cocido."],["L'addition, s'il vous plaît.","La cuenta, por favor."]]],
+["Dar su opinión sobre una película o serie","5.2",[["À mon avis, c'est une série captivante.","En mi opinión, es una serie atrapante."],["Je trouve que la fin est prévisible.","Me parece que el final es previsible."],["Je n'ai pas encore vu la dernière saison.","Todavía no vi la última temporada."],["Qu'est-ce que tu en penses ?","¿Qué te parece?"]]],
+["Sugerir una escapada","6.1",[["Si on partait à la montagne ce week-end ?","¿Y si nos vamos a la montaña este fin de semana?"],["On dirait un paysage de carte postale !","¡Parece un paisaje de postal!"],["Bonne idée ! Ça me tente.","¡Buena idea! Me tienta."],["Ça ne me dit rien, je préférerais la mer.","No me tienta, preferiría el mar."]]],
+["Contar una aventura","6.3",[["J'ai décidé de relever le défi.","Decidí aceptar el reto."],["Il faisait froid et j'étais épuisé(e).","Hacía frío y estaba agotado/a."],["Soudain, j'ai glissé.","De repente, me resbalé."],["Finalement, j'ai réussi à atteindre le sommet !","¡Finalmente logré llegar a la cumbre!"],["J'étais fier / fière de moi.","Estaba orgulloso/a de mí."]]]
+];
+
+const LES={...LES0,"7.1":"Suivre l'actualité","7.2":"Suivre l'actualité sportive","7.3":"Choisir un livre","8.1":"Partager l'histoire familiale","8.2":"Témoigner d'une époque","8.3":"Transmettre des expériences et des valeurs"};
 const IDS=Object.keys(LES);
 
 /* ---------- FICHAS ---------- */
-const F={
+const F={...F0,
 "7.1":`<h3>Le plus-que-parfait</h3>
 <p><b>Formación:</b> <mark>avoir / être en imparfait + participe passé</mark>. Mismas reglas de auxiliar y concordancia que el passé composé.</p>
 <table><tr><th>avoir</th><th>être</th></tr>
@@ -370,7 +795,7 @@ const F={
 };
 
 /* ---------- PREGUNTAS: [lección, tipo m/i, pregunta, opciones (1ª correcta) o respuestas, explicación] ---------- */
-const Q=[
+const Q=[...Q0,
 ["7.1","m","Quand je suis arrivé à la gare, le train ___ .",["était déjà parti","est déjà parti","partait déjà","partira"],"El tren se fue ANTES de que yo llegara: acción anterior a otra pasada → plus-que-parfait."],
 ["7.1","m","Le plus-que-parfait se forme avec…",["avoir / être à l'imparfait + participe passé","avoir / être au présent + participe passé","avoir / être au futur + infinitif","le radical de nous + -ais"],"Imparfait del auxiliar + participio: j'avais fini, j'étais parti."],
 ["7.1","i","Elle a retrouvé le livre qu'elle ___ (perdre) la semaine d'avant.",["avait perdu"],"Perdió el libro antes de encontrarlo → avait perdu."],
@@ -556,7 +981,7 @@ const Q=[
 ];
 
 /* ---------- VOCABULARIO: [lección, francés, español] ---------- */
-const V=`7.1|la une|la portada
+const V=(V0+`7.1|la une|la portada
 7.1|un article|un artículo
 7.1|une rubrique|una sección (del diario)
 7.1|le journal télévisé (JT)|el noticiero de TV
@@ -684,7 +1109,7 @@ const V=`7.1|la une|la portada
 8.3|construire|construir
 8.3|il est urgent de…|es urgente…
 8.3|j'ai l'espoir que…|tengo la esperanza de que…
-8.3|je rêve de…|sueño con…`.split("\n").map(l=>l.split("|"));
+8.3|je rêve de…|sueño con…`).trim().split("\n").map(l=>l.split("|"));
 
 /* ---------- utilidades ---------- */
 const $=s=>document.querySelector(s);
@@ -806,8 +1231,8 @@ const pastmap=()=>fig(svg("0 0 640 165","Mapa de los tiempos del pasado",`<line 
 <text x="110" y="128" text-anchor="middle" class="tB cR">plus-que-parfait</text><text x="350" y="128" text-anchor="middle" class="tB cB">passé composé</text><text x="570" y="128" text-anchor="middle" class="tB">présent</text>
 <text x="110" y="150" text-anchor="middle" class="tI">elle avait raté le bus</text><text x="350" y="150" text-anchor="middle" class="tI">elle est rentrée, elle a appelé</text><text x="570" y="150" text-anchor="middle" class="tI">elle va bien</text>`),"Los puntos son hechos; la banda amarilla es el fondo (descripción o costumbre) sobre el que pasan los hechos.");
 const CONJ6=(f)=>tb([["je / j'",f[0]],["tu",f[1]],["il / elle / on",f[2]],["nous",f[3]],["vous",f[4]],["ils / elles",f[5]]]);
-const VT={"7.1":["Les médias et l'information","ordinateur","news"],"7.2":["Le sport et les compétitions","medaille","sport"],"7.3":["Les livres","encrier","arc"],"8.1":["La famille et la transmission",null,"tree"],"8.2":["Les objets d'hier et d'aujourd'hui","lessiveuse","avant"],"8.3":["Valeurs et problèmes de l'humanité",null,"values"]};
-const PHR=[
+const VT={...VT0,"7.1":["Les médias et l'information","ordinateur","news"],"7.2":["Le sport et les compétitions","medaille","sport"],"7.3":["Les livres","encrier","arc"],"8.1":["La famille et la transmission",null,"tree"],"8.2":["Les objets d'hier et d'aujourd'hui","lessiveuse","avant"],"8.3":["Valeurs et problèmes de l'humanité",null,"values"]};
+const PHR=[...PHR0,
 ["Informar sobre una noticia","7.1",[["D'après le journal, …","Según el diario, …"],["On a appris que …","Nos enteramos de que …"],["Il paraît que …","Parece que …"],["Selon une enquête, la moitié des Français …","Según una encuesta, la mitad de los franceses …"],["Avant de partager, vérifiez la source.","Antes de compartir, verificá la fuente."]]],
 ["Referir lo que dice otro","7.2",[["Il dit / explique / estime que …","Dice / explica / considera que …"],["Elle se demande si …","Se pregunta si …"],["Les journalistes se demandent pourquoi …","Los periodistas se preguntan por qué …"],["On lui demande comment il se sent.","Le preguntan cómo se siente."]]],
 ["Opinar sobre un libro","7.3",[["C'est mon coup de cœur !","¡Es mi favorito!"],["Ça se lit d'une traite.","Se lee de un tirón."],["On plonge dans un univers …","Uno se sumerge en un universo …"],["Ça commence fort.","Empieza con todo."],["C'est le meilleur roman que j'ai lu.","Es la mejor novela que leí."],["Je l'ai trouvé un peu long.","Me pareció un poco largo."]]],
@@ -824,6 +1249,11 @@ function teoria(){
   card("L'imparfait (costumbres del pasado)","Dossier 8 · Leçon 2",lb("Cuándo se usa")+`<p>Para describir cómo era la vida antes y las costumbres: <i>avant, à cette époque, quand j'étais petit…</i></p>`+lb("Cómo se forma")+fm([["base de «nous» en presente (sin -ons)","b"],["-ais, -ais, -ait, -ions, -iez, -aient","r"]])+`<p>nous <b>jou</b>ons → je jouais · nous <b>fais</b>ons → je faisais · nous <b>pren</b>ons → je prenais</p>`+CONJ6(["je jouais","tu jouais","il jouait","nous jouions","vous jouiez","ils jouaient"])+lb("Errores típicos","r")+`<ul><li>Única excepción: <b>être → j'étais</b>.</li><li>Verbos en -ger y -cer: on mang<b>e</b>ait, on commen<b>ç</b>ait (pero nous mangions).</li></ul>`,1),
   card("Le futur simple","Dossier 8 · Leçon 3",lb("Cuándo se usa")+`<p>Para el futuro, y siempre después de <b>j'espère que / j'ai l'espoir que</b>.</p>`+lb("Cómo se forma")+fm([["infinitivo (los -re pierden la -e)","b"],["-ai, -as, -a, -ons, -ez, -ont","r"]])+`<p>réussir → je réussir<b>ai</b> · construire → nous construir<b>ons</b></p>`+lb("Irregulares para memorizar","k")+chipsH(["être → je serai","avoir → j'aurai","faire → je ferai","aller → j'irai","pouvoir → je pourrai","venir → je viendrai","devenir → je deviendrai","voir → je verrai","vouloir → je voudrai"])+lb("Ejemplo")+`<p class="ex">J'espère que les nouvelles générations réussiront à changer le monde.</p>`,1),
   card("Le présent des verbes en -uire","Dossier 8 · Leçon 3",lb("Cómo se forma")+`<p>Dos bases, como <i>lire</i>: corta en singular, larga (con -s-) en plural.</p><table><tr><td class="sb">je <b>détrui</b>s</td><td class="lb">nous <b>détruis</b>ons</td></tr><tr><td class="sb">tu <b>détrui</b>s</td><td class="lb">vous <b>détruis</b>ez</td></tr><tr><td class="sb">il/elle/on <b>détrui</b>t</td><td class="lb">ils/elles <b>détruis</b>ent</td></tr></table>`+lb("Verbos del mismo grupo","k")+chipsH(["conduire","produire","réduire","construire","traduire","détruire"])+lb("Participio pasado")+`<p>-uire → <b>-uit</b>: j'ai construit, il a détruit, nous avons réduit.</p>`,1),
+  card("Le conditionnel présent","Dossier 4 · Leçon 3",lb("Cuándo se usa")+`<p>Para un <b>deseo</b> educado (je voudrais, j'aimerais) y para un <b>consejo</b> o sugerencia (tu devrais, vous pourriez).</p>`+lb("Cómo se forma")+fm([["base del futuro","b"],["-ais, -ais, -ait, -ions, -iez, -aient","r"]])+`<p>vouloir → je <b>voudr</b>ais · devoir → tu <b>devr</b>ais · aimer → nous <b>aimer</b>ions</p>`+CONJ6(["je voudrais","tu voudrais","il voudrait","nous voudrions","vous voudriez","ils voudraient"])+lb("También","k")+`<p>je souhaite / je rêve de + infinitivo · je vous conseille de / je vous suggère de + infinitivo</p>`+lb("Error típico","r")+`<p>Futur: je voudr<b>ai</b> [e] ≠ conditionnel: je voudr<b>ais</b> [ɛ].</p>`,1),
+  card("Passé composé o imparfait","Dossier 4 · Leçon 2 y Dossier 6 · Leçon 3",tb([["<b style='color:var(--blue)'>passé composé</b>","hechos, etapas, lo que hace avanzar la historia","J'ai fait un stage. Soudain, j'ai glissé."],["<b>imparfait</b>","circunstancias, descripción, clima, sensaciones","J'étais étudiant. Il faisait froid. J'avais peur."]],["Tiempo","Para…","Ejemplo"])+lb("Juntos en una frase")+`<p class="ex">Je marchais depuis six heures (decorado) quand j'ai vu l'ours (hecho).</p>`+lb("Palabras pista","k")+chipsH(["soudain","un jour","tout à coup","puis"])+chipsH(["quand j'étais…","d'habitude","il faisait…","j'avais…"],"f"),1),
+  card("Le gérondif","Dossier 6 · Leçon 2",fm([["en","y"],["base de «nous»","b"],["-ant","r"]])+`<p>nous fais<b>ons</b> → en fais<b>ant</b> · nous voyage<b>ons</b> → en voyage<b>ant</b></p>`+lb("Irregulares","k")+chipsH(["être → en étant","avoir → en ayant","savoir → en sachant"])+lb("Cuándo se usa")+`<p><b>Simultaneidad</b> (mientras): <i>il chante en marchant</i>. <b>Manera</b>: <i>on apprend en voyageant</i>.</p>`,1),
+  card("Quand y si + futur","Dossier 4 · Leçon 3",fm([["Quand","g"],["futur","b"],["→ futur","r"]])+`<p class="ex">Quand j'aurai mon diplôme, je partirai.</p>`+fm([["Si","g"],["présent","b"],["→ futur","r"]])+`<p class="ex">Si je réussis, je ferai un master.</p>`+fm([["Si","g"],["imparfait","b"],["?","r"]])+`<p class="ex">Si on partait à la mer ? (sugerencia, Dossier 6)</p>`+lb("Error típico","r")+`<p>Nunca futuro después de <b>si</b>: <s>si je réussirai</s>.</p>`,1),
+  card("Présent: savoir, connaître, -eindre","Dossier 4 · Leçon 1 y Dossier 5 · Leçon 3",tb([["je sais","je connais","je peins"],["tu sais","tu connais","tu peins"],["il sait","il connaît","il peint"],["nous savons","nous connaissons","nous peignons"],["vous savez","vous connaissez","vous peignez"],["ils savent","ils connaissent","ils peignent"]],["savoir","connaître","peindre"])+lb("savoir o connaître")+`<p><b>savoir</b> + infinitivo / que / où…: <i>je sais nager</i>. <b>connaître</b> + nombre: <i>je connais Paris</i>.</p>`+lb("Como peindre","k")+chipsH(["craindre","rejoindre","éteindre","atteindre","se plaindre"]),1),
   card("¿Avoir o être?","Repaso para los tiempos compuestos",lb("Con être")+`<p>Estos verbos de movimiento o cambio de estado, y <b>todos los pronominales</b>:</p>`+chipsH(["naître","mourir","aller","venir","arriver","partir","entrer","sortir","monter","descendre","tomber","rester","retourner","rentrer","devenir","revenir","se marier, s'installer…"],"f")+lb("Con avoir")+`<p>Todos los demás (y être / avoir mismos): j'avais été, j'avais eu.</p>`+lb("Concordancia","r")+`<p>Con être, el participio concuerda con el sujeto: <b>elles étaient arrivées</b>.</p>`)
  ]],
  ["gramatica","Reglas gramaticales","Pronombres, preguntas, comparación, conectores y más.",[
@@ -839,12 +1269,20 @@ function teoria(){
   card("La cause et la conséquence","Dossier 8 · Leçon 2",FIG.cause()+tb([["parce que, car","+ frase","causa"],["à cause de","+ nombre","causa negativa"],["grâce à","+ nombre","causa positiva"],["donc, alors, c'est pour ça que","+ frase","consecuencia"]]),1),
   card("La nécessité: il est + adjectif + de","Dossier 8 · Leçon 3",fm([["Il est","g"],["important / urgent / nécessaire…","b"],["de / d'","y"],["infinitivo","r"]])+chipsH(["important","urgent","nécessaire","fondamental","essentiel","indispensable"])+`<p>También: <b>il faut</b> + infinitivo. <i>Il faut agir.</i></p>`,1),
   card("Exprimer un espoir","Dossier 8 · Leçon 3",FIG.espoir()+lb("Errores típicos","r")+`<p>En español decimos «espero que <b>vengas</b>» (subjuntivo), pero en francés va <b>indicativo</b>: <i>j'espère que tu viendras / que tu vas bien</i>.</p>`,1),
+  card("Les marqueurs temporels","Dossier 4 · Leçon 2 y Dossier 5 · Leçon 3",tb([["<b>il y a</b> + duración","pasado, «hace»","J'ai eu mon bac il y a 5 ans."],["<b>pendant</b> + duración","duración cerrada","J'ai travaillé pendant 2 ans."],["<b>depuis</b> + duración / fecha","empezó y sigue","Je travaille ici depuis 2020."],["<b>dans</b> + duración","futuro, «dentro de»","Le festival commence dans 2 semaines."],["<b>jusqu'à</b> + momento","límite, «hasta»","Ouvert jusqu'au 30 juin."]],["Marcador","Sentido","Ejemplo"])),
+  card("Qui, que, à qui y la concordancia","Dossier 5 · Leçon 2",tb([["<b>qui</b>","sujeto","une série qui parle d'amitié"],["<b>que</b>","COD","le film que j'ai vu"],["<b>à qui</b>","persona + verbo con à","l'actrice à qui on a donné le prix"]])+lb("Concordancia con avoir","r")+`<p>El participio concuerda con el <b>COD puesto antes</b>: <i>la série que j'ai regardé<b>e</b> · je les ai adoré<b>s</b></i>. Si el COD va después, no: <i>j'ai regardé la série</i>.</p>`+lb("Adverbio en passé composé")+`<p>Entre auxiliar y participio: <i>j'ai <b>déjà</b> vu · je n'ai <b>pas encore</b> vu · je n'ai <b>jamais</b> vu</i>.</p>`),
+  card("Exclamar: comme, que, quel · très y beaucoup","Dossier 5 · Leçon 1",fm([["Comme / Que","b"],["frase !","r"]])+fm([["Quel / Quelle / Quels / Quelles","b"],["nombre !","r"]])+`<p class="ex">Comme c'est bon ! Quelle ambiance !</p>`+tb([["très","+ adjetivo / adverbio","très bon, très bien"],["beaucoup","verbo + beaucoup","j'aime beaucoup"],["beaucoup de","+ nombre","beaucoup de monde"]])),
+  card("La mise en relief","Dossier 5 · Leçon 3",fm([["C'est / Ce sont","b"],["lo que destaco","y"],["qui (sujeto) / que (COD)","r"]])+`<p class="ex">C'est Léa qui organise. — C'est ce projet que j'aime. — Ce sont les habitants qui peignent.</p>`),
+  card("En e y para lugares · sugerir","Dossier 6 · Leçon 1",tb([["<b>y</b>","à / en / dans / chez + lugar","Tu vas en Bretagne ? J'y vais."],["<b>en</b>","de + lugar","Tu viens de la plage ? J'en viens."]])+lb("Parecido")+chipsH(["on dirait…","ça ressemble à…","c'est similaire à…","ça fait penser à…","comme…"])+lb("Sugerir: si + imparfait")+`<p class="ex">Si on partait à la montagne ? — Ça me tente ! / Ça ne me dit rien.</p>`,1),
+  card("Indefinidos y el pronombre on","Dossier 6 · Leçon 2",tb([["quelqu'un","ne … personne"],["quelque chose","ne … rien"],["tout le monde, tout",""]],["Positivo","Negativo"])+`<p class="ex">Personne n'est venu. — Je n'ai rien vu. — Je n'ai vu personne.</p>`+lb("on")+tb([["on = nous","On part demain."],["on = la gente","Aux Antilles, on fête le carnaval."],["on = alguien","On m'a volé mon sac."]]),1),
+  card("Verbos + à / de + infinitivo","Dossier 6 · Leçon 3",lb("+ à","k")+chipsH(["arriver à","réussir à","commencer à","continuer à","apprendre à","hésiter à","se préparer à"])+lb("+ de","k")+chipsH(["décider de","essayer de","arrêter de","empêcher de","éviter de","oublier de","accepter de","refuser de"],"f")+`<p class="ex">J'ai réussi à atteindre le sommet. La pluie m'a empêché de continuer.</p>`,1),
   card("Le genre des noms","Dossier 8 · Leçon 1",FIG.genre(),1)
  ]],
- ["vocabulario","Vocabulario por temas","Cada tema con su dibujo y la lista francés–español.",IDS.map(id=>{const [t,ic,fg]=VT[id];return card(t,`Dossier ${id[0]} · Leçon ${id[2]}`,(ic?`<div style="width:70px;float:right">${svg("0 0 100 90",t,ICO[ic])}</div>`:"")+FIG[fg]()+tb(V.filter(v=>v[0]===id).map(v=>[`<b>${esc(v[1])}</b>`,esc(v[2])]),["Français","Español"]),id[0]==="8")})],
- ["frases","Frases útiles por situación","Para hablar y escribir en las tareas de cada lección.",PHR.map(([t,id,rows])=>card(t,`Dossier ${id[0]} · Leçon ${id[2]}`,tb(rows.map(([a,b])=>[`<b>${esc(a)}</b>`,esc(b)]),["Français","Español"]),id[0]==="8"))],
- ["pronunciacion","Pronunciación","Los puntos de fonética de los dos dossiers.",[
-  card("Sonidos y grafías","Dossiers 7 y 8",tb([["-emment / -amment","[amɑ̃]","prudemment, évidemment, constamment"],["x","[ks]","taxi, excellent, texte"],["x","[gz]","exemple, examen, exercice"],["x","[s] / [z]","six, dix / deuxième, sixième"],["x final","muda","prix, deux, heureux"],["ï, ë (tréma)","vocal separada","Noël, maïs, naïf, aïeul"],["ou + vocal, oi","[w]","oui, moi, loin"],["u + vocal","[ɥ]","huit, lui, nuit, juin"]],["Grafía","Sonido","Ejemplos"])+lb("Enchaînement vocalique")+`<p>Dos vocales seguidas se encadenan sin pausa: <i>il a‿eu‿un‿enfant</i>.</p>`)
+ ["vocabulario","Vocabulario por temas","Cada tema con su dibujo y la lista francés–español.",IDS.map(id=>{const [t,ic,fg]=VT[id];return card(t,`Dossier ${id[0]} · Leçon ${id[2]}`,(ic?`<div style="width:70px;float:right">${svg("0 0 100 90",t,ICO[ic])}</div>`:"")+(fg?FIG[fg]():"")+tb(V.filter(v=>v[0]===id).map(v=>[`<b>${esc(v[1])}</b>`,esc(v[2])]),["Français","Español"]),+id[0]%2===0)})],
+ ["frases","Frases útiles por situación","Para hablar y escribir en las tareas de cada lección.",PHR.map(([t,id,rows])=>card(t,`Dossier ${id[0]} · Leçon ${id[2]}`,tb(rows.map(([a,b])=>[`<b>${esc(a)}</b>`,esc(b)]),["Français","Español"]),+id[0]%2===0))],
+ ["pronunciacion","Pronunciación","Los puntos de fonética de los dossiers 4 a 8.",[
+  card("Sonidos y grafías","Dossiers 7 y 8",tb([["-emment / -amment","[amɑ̃]","prudemment, évidemment, constamment"],["x","[ks]","taxi, excellent, texte"],["x","[gz]","exemple, examen, exercice"],["x","[s] / [z]","six, dix / deuxième, sixième"],["x final","muda","prix, deux, heureux"],["ï, ë (tréma)","vocal separada","Noël, maïs, naïf, aïeul"],["ou + vocal, oi","[w]","oui, moi, loin"],["u + vocal","[ɥ]","huit, lui, nuit, juin"]],["Grafía","Sonido","Ejemplos"])+lb("Enchaînement vocalique")+`<p>Dos vocales seguidas se encadenan sin pausa: <i>il a‿eu‿un‿enfant</i>.</p>`),
+  card("Sonidos de los dossiers 4 a 6","Dossiers 4, 5 y 6",tb([["[ʀ] / [l]","rôle, lire, réel","D4"],["e caduc en el futuro","j'accompagn(e)rai","D4"],["gn","[ɲ] como la ñ: montagne, peignons","D5"],["liaison adj. + nombre","obligatoria: un petit‿hôtel","D6"],["nombre sing. + adj.","sin liaison: un chalet | isolé","D6"],["[k]/[g] · [ʃ]/[ʒ] · [s]/[z]","car/gare · chou/joue · poisson/poison","D6"]],["Punto","Ejemplo","Dossier"]))
  ]]];
  $("#tnav").innerHTML=S.map(([id,t])=>`<button data-go="${id}">${t}</button>`).join("");
  $("#tbody").innerHTML=S.map(([id,t,d,cards],i)=>`<section class="tsec ${i%2?"alt":""}" id="s-${id}"><h2>${t}</h2><p>${d}</p><div class="fgrid">${cards.join("")}</div></section>`).join("");
@@ -890,18 +1328,18 @@ $("#tnav").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if
 document.querySelector("main").addEventListener("click",e=>{const g=e.target.closest("#fgrid [data-p], #tbody [data-p]");if(!g)return;const f=g.closest("figure"),info=f&&f.nextElementSibling;if(info&&info.classList.contains("pinfo"))info.textContent=`${art(g.dataset.p)} = ${FES[g.dataset.p]}`});
 
 function mast(){
- $("#mast").innerHTML='<h3>Tu dominio por lección (preguntas acertadas)</h3>'+IDS.map(id=>{
-  const qs=Q.filter(q=>q[0]===id),ok=qs.filter(q=>prog[q.k]===1).length,p=Math.round(ok/qs.length*100);
-  return `<div class="mrow"><b>${id}</b><div class="mbar"><i style="width:${p}%"></i></div><small>${p}%</small></div><div class="mname">${esc(LES[id])}</div>`}).join("");
+ $("#mast").innerHTML='<h3>Tu dominio por dossier (preguntas acertadas)</h3>'+Object.keys(DOS).map(d=>{
+  const qs=Q.filter(q=>q[0][0]===d),ok=qs.filter(q=>prog[q.k]===1).length,p=Math.round(ok/qs.length*100);
+  return `<div class="mrow"><b>D${d}</b><div class="mbar"><i style="width:${p}%"></i></div><small>${p}%</small></div><div class="mname">${esc(DOS[d])}</div>`}).join("");
 }
 
 function chips(){
- const list=[["all","Todo"],["7","Dossier 7"],["8","Dossier 8"],...IDS.map(i=>[i,i+" "+LES[i]])];
+ const list=[["all","Todo"],...Object.keys(DOS).map(d=>[d,"Dossier "+d]),...IDS.map(i=>[i,i+" "+LES[i]])];
  $("#chips").innerHTML=list.map(([v,t])=>`<button data-f="${v}" class="${filt===v?"on":""}">${esc(t)}</button>`).join("");
 }
 
 function fichas(){
- $("#fgrid").innerHTML=IDS.filter(inF).map(id=>`<article class="ficha ${id[0]==="8"?"d8":""}"><span class="tag">Dossier ${id[0]} · Leçon ${id[2]}</span><h2>${esc(LES[id])}</h2>${F[id].replace(/@@(\w+)@@/g,(m,k)=>FIG[k]?FIG[k]():"")}</article>`).join("");
+ $("#fgrid").innerHTML=IDS.filter(inF).map(id=>`<article class="ficha ${+id[0]%2===0?"d8":""}"><span class="tag">Dossier ${id[0]} · Leçon ${id[2]}</span><h2>${esc(LES[id])}</h2>${F[id].replace(/@@(\w+)@@/g,(m,k)=>FIG[k]?FIG[k]():"")}</article>`).join("");
 }
 
 /* ---------- motor de preguntas (práctica y examen) ---------- */
@@ -989,8 +1427,13 @@ const FUT={"réussir":"réussir","être":"ser","avoir":"aur","faire":"fer","pouv
 const FE=["ai","as","a","ons","ez","ont"];
 const IMP={"jouer":"jou","aller":"all","faire":"fais","avoir":"av","être":"ét","prendre":"pren","vivre":"viv","utiliser":"utilis","laver":"lav","écrire":"écriv","conserver":"conserv","pouvoir":"pouv"};
 const IE=["ais","ais","ait","ions","iez","aient"];
-const TENSES=[["pqp","Plus-que-parfait"],["imp","Imparfait"],["uire","Présent -uire"],["pcuire","Passé composé -uire"],["fut","Futur simple"]];
-let on=new Set(["pqp","uire","fut"]),cq=null,streak=0,cdone=false;
+const COND={"vouloir":"voudr","aimer":"aimer","devoir":"devr","pouvoir":"pourr","préférer":"préférer","souhaiter":"souhaiter","être":"ser","avoir":"aur","faire":"fer","aller":"ir","savoir":"saur","conseiller":"conseiller"};
+const PRES={"savoir":["sais","sais","sait","savons","savez","savent"],"connaître":["connais","connais","connaît","connaissons","connaissez","connaissent"],"peindre":["peins","peins","peint","peignons","peignez","peignent"],"craindre":["crains","crains","craint","craignons","craignez","craignent"],"rejoindre":["rejoins","rejoins","rejoint","rejoignons","rejoignez","rejoignent"],"éteindre":["éteins","éteins","éteint","éteignons","éteignez","éteignent"]};
+const PRE=["suis","es","est","sommes","êtes","sont"];
+const GER={"faire":"faisant","voyager":"voyageant","prendre":"prenant","marcher":"marchant","lire":"lisant","être":"étant","avoir":"ayant","savoir":"sachant","partir":"partant","choisir":"choisissant","boire":"buvant","écrire":"écrivant","dire":"disant","commencer":"commençant","découvrir":"découvrant","vivre":"vivant"};
+const TENSES=[["pres","Présent (savoir, connaître, -eindre)"],["pc","Passé composé"],["imp","Imparfait"],["pqp","Plus-que-parfait"],["fut","Futur simple"],["cond","Conditionnel"],["ger","Gérondif"],["uire","Présent -uire"],["pcuire","Passé composé -uire"]];
+const CNOTE={pqp:"Plus-que-parfait = auxiliar en imparfait + participio.",uire:"Verbos en -uire: base corta (s, s, t) y base larga con -s- (ons, ez, ent).",fut:"Futur: base (infinitivo o irregular) + ai, as, a, ons, ez, ont.",imp:"Imparfait: base de nous + ais, ais, ait, ions, iez, aient.",pcuire:"Passé composé: avoir + participio en -uit.",cond:"Conditionnel: base del futuro + ais, ais, ait, ions, iez, aient.",pc:"Passé composé: avoir / être en presente + participio (con être, concordancia).",pres:"savoir y connaître son irregulares; -eindre / -aindre / -oindre: s, s, t y base con -gn- en plural.",ger:"Gérondif: en + base de nous + -ant (irregulares: étant, ayant, sachant)."};
+let on=new Set(["pres","pc","cond","pqp","fut"]),cq=null,streak=0,cdone=false;
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function gen(){
  const t=rnd([...on]),[s,n]=rnd(P);let inf,forms=[];
@@ -1001,6 +1444,14 @@ function gen(){
  }else if(t==="uire"){inf=rnd(UIRE);const b=inf.slice(0,-2);forms=[s+" "+b+["s","s","t","sons","sez","sent"][n]];}
  else if(t==="pcuire"){inf=rnd(UIRE);forms=[el(s,PRA[n]+" "+inf.slice(0,-2)+"t")];}
  else if(t==="fut"){inf=rnd(Object.keys(FUT));forms=[el(s,FUT[inf]+FE[n])];}
+ else if(t==="cond"){inf=rnd(Object.keys(COND));forms=[el(s,COND[inf]+IE[n])];}
+ else if(t==="pres"){inf=rnd(Object.keys(PRES));forms=[el(s,PRES[inf][n])];}
+ else if(t==="ger"){inf=rnd(Object.keys(GER));return {t,s:"—",inf,forms:["en "+GER[inf]],all:["en "+GER[inf],GER[inf]]};}
+ else if(t==="pc"){const v=rnd(PQP);inf=v[0];
+  if(v[2]==="a")forms=[el(s,PRA[n]+" "+v[1])];
+  else if(v[2]==="e")forms=agree(v[1],s).map(pp=>el(s,PRE[n]+" "+pp));
+  else forms=agree(v[1],s).map(pp=>s+" "+elR(RFX[n],PRE[n]+" "+pp));
+ }
  else{inf=rnd(Object.keys(IMP));let st=IMP[inf];let f=st+IE[n];if(/ge$/.test(st)&&/^a/.test(IE[n]))f=st+"e"+IE[n];forms=[el(s,f)];}
  const strip=forms.map(f=>f.replace(/^(je |j'|tu |il |elle |nous |vous |ils |elles )/,""));
  return {t,s,inf,forms,all:[...forms,...strip]};
@@ -1010,7 +1461,7 @@ function conj(){
  if(!on.size){$("#cbox").innerHTML='<p>Elegí al menos un tiempo.</p>';return}
  cq=gen();cdone=false;
  $("#cbox").innerHTML=`<div class="prompt"><span class="inf">${esc(cq.inf)}</span><span class="pill">${cq.s}</span><span class="pill t">${TENSES.find(x=>x[0]===cq.t)[1]}</span></div>
- <form class="ans" id="cform"><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ej.: ${cq.s==="je"?"j'avais lu":cq.s+" …"}"><button class="btn">Comprobar</button></form>
+ <form class="ans" id="cform"><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ej.: ${cq.t==="ger"?"en …":cq.s==="je"?"j'avais lu":cq.s+" …"}"><button class="btn">Comprobar</button></form>
  <div class="keys">${KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>
  <div class="fb" id="cfb"></div><div class="row"><span class="streak">Racha: ${streak}</span><button class="btn ghost" type="button" data-skip>Ver respuesta</button></div>`;
  $("#cin").focus({preventScroll:true});
@@ -1019,7 +1470,7 @@ function cjudge(good,note){
  cdone=true;$("#cin").disabled=true;
  streak=good?streak+1:0;
  const fb=$("#cfb");fb.className="fb show "+(good?"ok":"ko");
- fb.innerHTML=`<strong>${good?(note||"¡Correcto!"):"Respuesta: "+esc(cq.forms.join(" / "))}</strong>${cq.t==="pqp"?"Plus-que-parfait = auxiliar en imparfait + participio.":cq.t==="uire"?"Verbos en -uire: base corta (s, s, t) y base larga con -s- (ons, ez, ent).":cq.t==="fut"?"Futur: base (infinitivo o irregular) + ai, as, a, ons, ez, ont.":cq.t==="imp"?"Imparfait: base de nous + ais, ais, ait, ions, iez, aient.":"Passé composé: avoir + participio en -uit."}`;
+ fb.innerHTML=`<strong>${good?(note||"¡Correcto!"):"Respuesta: "+esc(cq.forms.join(" / "))}</strong>${CNOTE[cq.t]}`;
  document.querySelector("#cbox .row").innerHTML=`<span class="streak">Racha: ${streak}</span><button class="btn" type="button" data-cnext>Siguiente →</button>`;
  document.querySelector("[data-cnext]").focus({preventScroll:true});
 }
