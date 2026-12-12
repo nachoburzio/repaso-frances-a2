@@ -166,6 +166,14 @@ td.sb{background:color-mix(in srgb,var(--blue) 14%,transparent)}td.lb{background
 .ficha h4{margin:12px 0 4px;font-size:16px}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding:18px 0 calc(30px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.vpick{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}.vpick select{font:inherit;font-size:17px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;flex:1;max-width:320px}
+.vinfo{margin:14px 0 6px;font-size:16px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:10px}
+.vcard{background:var(--card);border-radius:12px;padding:10px 14px}.vcard h4{font-size:16px;color:var(--blue);margin:0 0 4px}
+.vcard div{padding:4px 0;border-bottom:1px solid var(--line);font-size:16px}.vcard div:last-child{border:0}
+.pr{color:var(--mute)}.en{color:var(--red);font-weight:700}.st{color:var(--blue);font-weight:700}.ax{color:#15803d;font-weight:700}
+.vkey{color:var(--mute);font-size:14px;margin-top:10px}#vrules .ficha{scroll-margin-top:70px}#vconj{scroll-margin-top:70px;margin-bottom:18px}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr 1fr;gap:8px}.vcard{padding:8px 10px}.vcard div{font-size:14px}.vcard h4{font-size:14.5px}}
 @media(max-width:600px){table{font-size:14px}.qbox{padding:16px;border-radius:14px}.ficha{padding:15px;border-radius:14px}
 header{padding:calc(16px + env(safe-area-inset-top)) 0 16px}header h1{font-size:28px}header p{font-size:15px;margin-top:6px}.book{margin-bottom:8px;font-size:13px}.top{gap:14px}
 .mast{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;padding:11px 13px}.mast h3{grid-column:1/-1;font-size:14px}.mname{display:none}.mrow{grid-template-columns:2.4em minmax(0,1fr) 2.6em;font-size:13.5px}
@@ -193,6 +201,7 @@ figure{padding:8px;margin:10px 0}.scroll+figcaption::before{content:"Deslizá de
 <nav><div class="wrap">
  <div class="tabs" role="tablist">
   <button role="tab" data-t="teoria" aria-selected="true">Explicaciones</button>
+  <button role="tab" data-t="tiempos" aria-selected="false">Tiempos</button>
   <button role="tab" data-t="fichas" aria-selected="false">Por lección</button>
   <button role="tab" data-t="quiz" aria-selected="false">Práctica</button>
   <button role="tab" data-t="conj" aria-selected="false">Conjugar</button>
@@ -207,6 +216,12 @@ figure{padding:8px;margin:10px 0}.scroll+figcaption::before{content:"Deslizá de
   <p class="lead">Toda la teoría de los dossiers 4 a 8, ordenada por tema: cuándo se usa cada cosa, cómo se forma, ejemplos y errores típicos.</p>
   <div class="tnav" id="tnav"></div>
   <div id="tbody"></div>
+ </section>
+ <section id="tiempos" hidden>
+  <p class="lead">Cómo se conjuga cada tiempo. Arriba elegís un verbo y ves todos sus tiempos; abajo están las reglas de formación de cada uno.</p>
+  <div class="tnav" id="vtnav"></div>
+  <div class="qbox" id="vconj"><label class="vpick">Verbo: <select id="vsel"></select></label><div id="vout"></div></div>
+  <div class="fgrid" id="vrules"></div>
  </section>
  <section id="fichas" hidden>
   <p class="lead">Resumen de cada lección: lo que tenés que saber de gramática, vocabulario, pronunciación y frases. Elegí una lección arriba para ver solo esa.</p>
@@ -1485,6 +1500,108 @@ $("#cbox").addEventListener("click",e=>{
 });
 $("#tenses").addEventListener("change",e=>{const c=e.target;c.checked?on.add(c.value):on.delete(c.value);conj()});
 
+/* ---------- solapa TIEMPOS: conjugador + reglas ---------- */
+const VB={
+"parler":{p:"er",pp:"parlé",a:"a"},
+"aimer":{p:"er",pp:"aimé",a:"a"},
+"travailler":{p:"er",pp:"travaillé",a:"a"},
+"manger":{p:["mange","manges","mange","mangeons","mangez","mangent"],pp:"mangé",a:"a",n:"Verbo en -ger: delante de a / o se agrega una e para que la g suene suave: nous mang<b>e</b>ons, je mang<b>e</b>ais, en mang<b>e</b>ant."},
+"commencer":{p:["commence","commences","commence","commençons","commencez","commencent"],pp:"commencé",a:"a",n:"Verbo en -cer: delante de a / o la c lleva cedilla: nous commen<b>ç</b>ons, je commen<b>ç</b>ais."},
+"arriver":{p:"er",pp:"arrivé",a:"e"},
+"finir":{p:"ir",pp:"fini",a:"a",n:"2.º grupo (-ir con -iss- en plural): finir, choisir, réussir, grandir, réfléchir."},
+"choisir":{p:"ir",pp:"choisi",a:"a"},
+"réussir":{p:"ir",pp:"réussi",a:"a"},
+"vendre":{p:"re",pp:"vendu",a:"a",n:"Como vendre: attendre, entendre, répondre, perdre, descendre."},
+"attendre":{p:"re",pp:"attendu",a:"a"},
+"être":{p:["suis","es","est","sommes","êtes","sont"],pp:"été",a:"a",f:"ser",i:"ét",g:"étant",n:"Totalmente irregular. Imparfait: j'étais. Futur: je serai."},
+"avoir":{p:["ai","as","a","avons","avez","ont"],pp:"eu",a:"a",f:"aur",g:"ayant",n:"Futur: j'aurai. Gérondif: en ayant."},
+"aller":{p:["vais","vas","va","allons","allez","vont"],pp:"allé",a:"e",f:"ir",n:"Futur muy irregular: j'irai. Passé composé con être."},
+"faire":{p:["fais","fais","fait","faisons","faites","font"],pp:"fait",a:"a",f:"fer",n:"Ojo: vous faites (no «faisez»). Futur: je ferai."},
+"prendre":{p:["prends","prends","prend","prenons","prenez","prennent"],pp:"pris",a:"a",n:"Igual: apprendre, comprendre, surprendre. Plural con una n / dos n: nous prenons, ils prennent."},
+"venir":{p:["viens","viens","vient","venons","venez","viennent"],pp:"venu",a:"e",f:"viendr",n:"Igual: devenir, revenir (con être), tenir, obtenir (con avoir)."},
+"pouvoir":{p:["peux","peux","peut","pouvons","pouvez","peuvent"],pp:"pu",a:"a",f:"pourr",n:"Futur / conditionnel con dos r: je pourrai, je pourrais."},
+"vouloir":{p:["veux","veux","veut","voulons","voulez","veulent"],pp:"voulu",a:"a",f:"voudr",n:"Je voudrais = la forma educada de pedir."},
+"devoir":{p:["dois","dois","doit","devons","devez","doivent"],pp:"dû",a:"a",f:"devr",n:"Tu devrais = deberías (consejo)."},
+"savoir":{p:["sais","sais","sait","savons","savez","savent"],pp:"su",a:"a",f:"saur",g:"sachant",n:"Gérondif irregular: en sachant."},
+"connaître":{p:["connais","connais","connaît","connaissons","connaissez","connaissent"],pp:"connu",a:"a",n:"Acento circunflejo en il connaît (y en el infinitivo)."},
+"voir":{p:["vois","vois","voit","voyons","voyez","voient"],pp:"vu",a:"a",f:"verr",n:"Futur: je verrai (con dos r)."},
+"lire":{p:["lis","lis","lit","lisons","lisez","lisent"],pp:"lu",a:"a"},
+"écrire":{p:["écris","écris","écrit","écrivons","écrivez","écrivent"],pp:"écrit",a:"a",n:"Plural con v: nous écrivons, j'écrivais."},
+"dire":{p:["dis","dis","dit","disons","dites","disent"],pp:"dit",a:"a",n:"Ojo: vous dites (no «disez»)."},
+"mettre":{p:["mets","mets","met","mettons","mettez","mettent"],pp:"mis",a:"a"},
+"partir":{p:["pars","pars","part","partons","partez","partent"],pp:"parti",a:"e",n:"Igual: sortir, dormir (con avoir), sentir."},
+"sortir":{p:["sors","sors","sort","sortons","sortez","sortent"],pp:"sorti",a:"e"},
+"vivre":{p:["vis","vis","vit","vivons","vivez","vivent"],pp:"vécu",a:"a"},
+"boire":{p:["bois","bois","boit","buvons","buvez","boivent"],pp:"bu",a:"a",n:"Imparfait con la base de nous: je buvais."},
+"peindre":{p:["peins","peins","peint","peignons","peignez","peignent"],pp:"peint",a:"a",n:"Como peindre: craindre, rejoindre, éteindre (Dossier 5)."},
+"construire":{p:["construis","construis","construit","construisons","construisez","construisent"],pp:"construit",a:"a",n:"Como construire: conduire, détruire, produire, réduire, traduire (Dossier 8)."},
+"se lever":{p:["lève","lèves","lève","levons","levez","lèvent"],pp:"levé",a:"p",f:"lèver",b:"lever",n:"Pronominal: tiempos compuestos con être. Acento grave cuando la sílaba siguiente es muda: je me lève, nous nous levons, je me lèverai."},
+"s'installer":{p:"er",pp:"installé",a:"p",b:"installer",n:"Pronominal ante vocal: je m'installe, il s'est installé."}
+};
+const GRP={er:["e","es","e","ons","ez","ent"],ir:["is","is","it","issons","issez","issent"],re:["s","s","","ons","ez","ent"]};
+const SUJ=["je","tu","il / elle","nous","vous","ils / elles"];
+const SUJ1=["je","tu","il","nous","vous","ils"];
+const AGR=["(e)","(e)","(e)","(e)s","(e)(s)","(e)s"];
+const VOW=/^[aeéèêiouhy]/i;
+const W=(t,c)=>c?`<span class="${c}">${t}</span>`:t;
+/* sujeto (+ reflexivo) con elisión según la palabra que sigue */
+function subj(n,next,refl){
+ if(refl){const r=RFX[n];const rr=/^(me|te|se)$/.test(r)&&VOW.test(next)?r[0]+"'":r+" ";return `<span class="pr">${SUJ[n]} ${rr}</span>`}
+ return `<span class="pr">${n===0&&VOW.test(next)?"j'":SUJ[n]+" "}</span>`;
+}
+function vforms(inf){
+ const v=VB[inf],base=v.b||inf,refl=v.a==="p";
+ const pres=Array.isArray(v.p)?v.p.map(f=>[f,""]):GRP[v.p].map(e=>[base.slice(0,-2),e]);
+ const nous=(Array.isArray(v.p)?v.p[3]:base.slice(0,-2)+GRP[v.p][3]);
+ const ist=v.i||nous.replace(/ons$/,"");
+ const fst=v.f||base.replace(/e$/,"");
+ const imp=n=>{let s=ist,e=IE[n];if(/^i/.test(e)){if(/ge$/.test(s))s=s.slice(0,-1);s=s.replace(/ç$/,"c")}return [s,e]};
+ const T={};
+ T["Présent"]=pres.map(([s,e],n)=>subj(n,s+e,refl)+W(s)+W(e,"en"));
+ const comp=(aux,n)=>{const ax=(v.a==="a"?aux.a:aux.e)[n],pp=v.pp+(v.a==="a"?"":AGR[n]);return subj(n,ax,refl)+W(ax,"ax")+" "+W(pp,"en")};
+ T["Passé composé"]=[0,1,2,3,4,5].map(n=>comp({a:PRA,e:PRE},n));
+ T["Imparfait"]=[0,1,2,3,4,5].map(n=>{const [s,e]=imp(n);return subj(n,s,refl)+W(s)+W(e,"en")});
+ T["Plus-que-parfait"]=[0,1,2,3,4,5].map(n=>comp({a:IMPA,e:IMPE},n));
+ T["Futur simple"]=[0,1,2,3,4,5].map(n=>subj(n,fst,refl)+W(fst,"st")+W(FE[n],"en"));
+ T["Conditionnel"]=[0,1,2,3,4,5].map(n=>subj(n,fst,refl)+W(fst,"st")+W(IE[n],"en"));
+ const ALL=["vais","vas","va","allons","allez","vont"],VEN=["viens","viens","vient","venons","venez","viennent"];
+ const infR=n=>refl?(/^(me|te|se)$/.test(RFX[n])&&VOW.test(base)?RFX[n][0]+"'":RFX[n]+" ")+base:base;
+ T["Futur proche"]=[0,1,2,3,4,5].map(n=>subj(n,"v",false)+W(ALL[n],"ax")+" "+W(infR(n),"en"));
+ T["Passé récent"]=[0,1,2,3,4,5].map(n=>subj(n,"v",false)+W(VEN[n]+" de","ax")+" "+W(infR(n).replace(/^de /,""),"en"));
+ const g=v.g||(ist==="ét"?"étant":ist+"ant");
+ T["Gérondif"]=[W("en","ax")+" "+(refl?W(/^se$/.test("se")&&VOW.test(base)?"s'":"se ","pr"):"")+W(g.replace(/ant$/,""))+W("ant","en")];
+ return T;
+}
+/* pasado récent: corregir «de» + vocal → d' */
+const fixDe=h=>h.replace(/de<\/span> <span class="en">([aeéèêiouh])/gi,"d'</span><span class=\"en\">$1");
+let vcur="parler";
+function vexplore(){
+ const v=VB[vcur],T=vforms(vcur);
+ const aux=v.a==="a"?"avoir":"être";
+ $("#vout").innerHTML=`<div class="vinfo"><b>${esc(vcur)}</b> · participio <b>${esc(v.pp)}</b> · auxiliar <b>${aux}</b>${v.a==="p"?" (pronominal)":v.a==="e"?" (concuerda con el sujeto)":""}${Array.isArray(v.p)?"":` · ${v.p==="er"?"1.er grupo (-er)":v.p==="ir"?"2.º grupo (-ir)":"verbo en -re"}`}</div>${v.n?`<p class="tip">${v.n}</p>`:""}
+ <div class="vgrid">${Object.entries(T).map(([t,rows])=>`<div class="vcard"><h4>${t}</h4>${rows.map(r=>`<div>${t==="Passé récent"?fixDe(r):r}</div>`).join("")}</div>`).join("")}</div>
+ <p class="vkey"><span class="en">rojo</span> = terminación o participio · <span class="st">azul</span> = base del futuro · <span class="ax">verde</span> = auxiliar</p>`;
+}
+const TR=[
+["mapa","Mapa","Mapa de los tiempos","Todos los dossiers",tb([["<b>Présent</b>","ahora, costumbres, verdades","Je travaille à Lyon."],["<b>Passé composé</b>","hechos terminados del pasado","J'ai fait un stage."],["<b>Imparfait</b>","descripción y costumbres del pasado","Il faisait beau. Avant, je lisais."],["<b>Plus-que-parfait</b>","pasado anterior a otro pasado","Le film avait commencé."],["<b>Futur proche</b>","futuro cercano o seguro","Je vais partir."],["<b>Futur simple</b>","futuro, planes, promesas","Je partirai au Canada."],["<b>Conditionnel</b>","deseo educado, consejo","Je voudrais… Tu devrais…"],["<b>Gérondif</b>","simultaneidad, manera","en voyageant"]],["Tiempo","Para…","Ejemplo"])+lb("Las terminaciones que se repiten","k")+tb([["je","-ais","-ai","-ais"],["tu","-ais","-as","-ais"],["il","-ait","-a","-ait"],["nous","-ions","-ons","-ions"],["vous","-iez","-ez","-iez"],["ils","-aient","-ont","-aient"]],["","Imparfait","Futur","Conditionnel"])+`<p>El <b>conditionnel</b> = base del <b>futur</b> + terminaciones del <b>imparfait</b>: je parler<b>ais</b>.</p>`],
+["pres","Présent","Le présent","Base de todo",lb("Los tres modelos regulares")+tb([["je","parl<b class='en'>e</b>","fin<b class='en'>is</b>","vend<b class='en'>s</b>"],["tu","parl<b class='en'>es</b>","fin<b class='en'>is</b>","vend<b class='en'>s</b>"],["il / elle","parl<b class='en'>e</b>","fin<b class='en'>it</b>","vend"],["nous","parl<b class='en'>ons</b>","fin<b class='en'>issons</b>","vend<b class='en'>ons</b>"],["vous","parl<b class='en'>ez</b>","fin<b class='en'>issez</b>","vend<b class='en'>ez</b>"],["ils / elles","parl<b class='en'>ent</b>","fin<b class='en'>issent</b>","vend<b class='en'>ent</b>"]],["","-er (parler)","-ir (finir)","-re (vendre)"])+lb("Pronunciación")+`<p>En -er, <b>je parle, tu parles, il parle, ils parlent</b> suenan igual: la -e, -es y -ent finales son mudas.</p>`+lb("Irregulares más usados","k")+chipsH(["être","avoir","aller","faire","prendre","venir","pouvoir","vouloir","devoir","savoir","connaître","dire","voir","mettre"])+lb("Errores típicos","r")+`<ul><li>vous <b>faites</b>, vous <b>dites</b>, vous <b>êtes</b> (no -ez).</li><li>ils <b>font</b>, ils <b>vont</b>, ils <b>sont</b>, ils <b>ont</b>.</li></ul>`],
+["pc","Passé composé","Le passé composé","Dossiers 4, 6, 7 y 8",fm([["sujeto","g"],["avoir / être en presente","b"],["participio pasado","r"]])+lb("El participio")+tb([["-er","→ -é","parlé, mangé, arrivé"],["-ir","→ -i","fini, choisi, parti"],["-re","→ -u","vendu, attendu, perdu"]])+lb("Participios irregulares","k")+chipsH(["être → été","avoir → eu","faire → fait","prendre → pris","mettre → mis","dire → dit","écrire → écrit","voir → vu","lire → lu","boire → bu","pouvoir → pu","vouloir → voulu","devoir → dû","savoir → su","connaître → connu","venir → venu","vivre → vécu","naître → né","mourir → mort","ouvrir → ouvert","peindre → peint","construire → construit"])+lb("¿Avoir o être?")+`<p><b>être</b>: los verbos de movimiento y cambio de estado (aller, venir, arriver, partir, entrer, sortir, monter, descendre, tomber, rester, naître, mourir, devenir, rentrer, retourner) y <b>todos los pronominales</b>. Los demás, <b>avoir</b>.</p>`+lb("Concordancia","r")+`<ul><li>Con être concuerda con el sujeto: <i>elle est partie, ils sont arrivés</i>.</li><li>Con avoir concuerda con el COD solo si va antes: <i>la série que j'ai vue</i>.</li></ul>`+lb("Negación y adverbios")+`<p>Rodean al <b>auxiliar</b>: <i>je <b>n'</b>ai <b>pas</b> vu · je n'ai <b>jamais</b> vu · j'ai <b>déjà</b> vu</i>.</p>`],
+["imp","Imparfait","L'imparfait","Dossiers 4, 6 y 8",fm([["base de «nous» en presente sin -ons","b"],["-ais, -ais, -ait, -ions, -iez, -aient","r"]])+tb([["nous parl<b>ons</b>","→ je parl<b class='en'>ais</b>"],["nous finiss<b>ons</b>","→ je finiss<b class='en'>ais</b>"],["nous fais<b>ons</b>","→ je fais<b class='en'>ais</b>"],["nous pren<b>ons</b>","→ je pren<b class='en'>ais</b>"],["nous buv<b>ons</b>","→ je buv<b class='en'>ais</b>"]])+lb("Única excepción","r")+`<p><b>être → j'étais</b>.</p>`+lb("Para qué")+`<ul><li>Describir (lugar, clima, personas, sentimientos): <i>il faisait froid, j'avais peur</i>.</li><li>Costumbres del pasado: <i>avant, on lavait le linge à la main</i>.</li><li>Sugerir con si: <i>si on partait ?</i></li></ul>`+lb("Pronunciación")+`<p>-ais, -ait, -aient suenan igual [ɛ].</p>`],
+["pqp","Plus-que-parfait","Le plus-que-parfait","Dossier 7 · Leçon 1",fm([["sujeto","g"],["avoir / être en imparfait","b"],["participio pasado","r"]])+tb([["j'avais lu","j'étais parti(e)"],["nous avions lu","nous étions parti(e)s"]],["con avoir","con être"])+lb("Para qué")+`<p>Una acción <b>anterior</b> a otra del pasado: <i>Quand je suis arrivé, le film <b>avait</b> déjà <b>commencé</b></i>.</p>`+`<p>Mismas reglas de auxiliar y concordancia que el passé composé.</p>`],
+["fut","Futur simple","Le futur simple","Dossiers 4 y 8",fm([["infinitivo (-re pierde la e)","b"],["-ai, -as, -a, -ons, -ez, -ont","r"]])+tb([["parler →","je <span class='st'>parler</span><b class='en'>ai</b>"],["finir →","tu <span class='st'>finir</span><b class='en'>as</b>"],["prendre →","il <span class='st'>prendr</span><b class='en'>a</b>"]])+lb("Bases irregulares","k")+chipsH(["être → ser-","avoir → aur-","aller → ir-","faire → fer-","venir → viendr-","pouvoir → pourr-","vouloir → voudr-","devoir → devr-","savoir → saur-","voir → verr-","falloir → il faudra"])+lb("Para qué")+`<ul><li>Planes y predicciones: <i>je partirai l'an prochain</i>.</li><li>Describir una misión: <i>vous accompagnerez…</i></li><li>Después de <b>quand</b> y <b>j'espère que</b>; después de <b>si</b> va presente: <i>si je peux, je viendrai</i>.</li></ul>`+lb("Futur proche")+`<p><b>aller</b> en presente + infinitivo: <i>je vais partir</i> (más oral, futuro cercano).</p>`],
+["cond","Conditionnel","Le conditionnel présent","Dossier 4 · Leçon 3",fm([["base del futuro","b"],["-ais, -ais, -ait, -ions, -iez, -aient","r"]])+tb([["vouloir","je <span class='st'>voudr</span><b class='en'>ais</b>"],["aimer","j'<span class='st'>aimer</span><b class='en'>ais</b>"],["devoir","tu <span class='st'>devr</span><b class='en'>ais</b>"],["pouvoir","vous <span class='st'>pourr</span><b class='en'>iez</b>"]])+lb("Para qué")+`<ul><li>Deseo educado: <i>je voudrais, j'aimerais</i>.</li><li>Consejo: <i>tu devrais, vous pourriez</i>.</li><li>Sugerencia: <i>on pourrait aller au cinéma</i>.</li></ul>`+lb("Error típico","r")+`<p>futur <i>je voudr<b>ai</b></i> [e] ≠ conditionnel <i>je voudr<b>ais</b></i> [ɛ].</p>`],
+["rec","Passé récent","Passé récent y futur proche","Repaso",fm([["venir de","b"],["infinitivo","r"]])+`<p class="ex">Je viens de finir = acabo de terminar.</p>`+fm([["aller","b"],["infinitivo","r"]])+`<p class="ex">Je vais partir = voy a salir.</p>`+`<p>Con pronominales el pronombre va con el infinitivo: <i>je viens de <b>me</b> lever, je vais <b>m'</b>installer</i>.</p>`],
+["ger","Gérondif","Le gérondif","Dossier 6 · Leçon 2",fm([["en","y"],["base de «nous»","b"],["-ant","r"]])+tb([["nous march<b>ons</b>","en march<b class='en'>ant</b>"],["nous fais<b>ons</b>","en fais<b class='en'>ant</b>"],["nous voyage<b>ons</b>","en voyage<b class='en'>ant</b>"]])+lb("Irregulares","k")+chipsH(["être → en étant","avoir → en ayant","savoir → en sachant"])+lb("Para qué")+`<p>Dos acciones al mismo tiempo (<i>il chante en marchant</i>) o la manera (<i>on apprend en voyageant</i>). El sujeto es el mismo para los dos verbos.</p>`]
+];
+function tiempos(){
+ $("#vtnav").innerHTML=`<button data-vgo="conjugador">Conjugador</button>`+TR.map(([id,t])=>`<button data-vgo="${id}">${t}</button>`).join("");
+ $("#vsel").innerHTML=Object.keys(VB).map(k=>`<option ${k===vcur?"selected":""}>${esc(k)}</option>`).join("");
+ $("#vrules").innerHTML=TR.map(([id,t,h,tag,body],i)=>card(h,tag,body,i%2).replace("<article ",`<article id="vr-${id}" `)).join("");
+ vexplore();
+}
+$("#vsel").addEventListener("change",e=>{vcur=e.target.value;vexplore()});
+$("#vtnav").addEventListener("click",e=>{const b=e.target.closest("[data-vgo]");if(!b)return;const id=b.dataset.vgo;document.getElementById(id==="conjugador"?"vconj":"vr-"+id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+
 /* ---------- tarjetas ---------- */
 let deck=[],ci=0,flip=false,dir="fr";
 function deckStart(){deck=shuffle(V.filter(v=>inF(v[0])));ci=0;flip=false;cards()}
@@ -1511,7 +1628,7 @@ function go(t){
  tab=t;document.querySelectorAll(".tabs button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.t===t);if(b.dataset.t===t)b.scrollIntoView({inline:"center",block:"nearest"})});
  const nv=document.querySelector("nav");if(nv.getBoundingClientRect().top<=0)window.scrollTo({top:nv.offsetTop});
  document.querySelectorAll("main > section").forEach(s=>s.hidden=s.id!==t);
- $("#chips").hidden=["teoria","juegos","conj"].includes(t);
+ $("#chips").hidden=["teoria","tiempos","juegos","conj"].includes(t);
  try{localStorage.setItem("mae2-d78-tab",t)}catch(e){}
 }
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)});
@@ -1519,7 +1636,7 @@ $("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if
 document.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&!(e.target instanceof HTMLInputElement)){const n=document.querySelector("main section:not([hidden]) [data-next],main section:not([hidden]) [data-cnext],main section:not([hidden]) [data-gnext]");if(n&&document.activeElement!==n){e.preventDefault();n.click()}}
 });
-teoria();gpick();gnew();mast();chips();fichas();practice.start();exam.start();tenses();conj();deckStart();vtable();
+teoria();tiempos();gpick();gnew();mast();chips();fichas();practice.start();exam.start();tenses();conj();deckStart();vtable();
 try{const t=localStorage.getItem("mae2-d78-tab");if(t&&document.getElementById(t))go(t)}catch(e){}
 if("serviceWorker" in navigator&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
