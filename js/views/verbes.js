@@ -1,5 +1,5 @@
 import { conjugate, core, persons, PERS_LABEL, VERBS, VERB, FAMILIES, FAM, TENSE, verbsOf } from "../engine/conjugate.js";
-import { ROUTE, PENDING_TENSES } from "../data/tenses.js";
+import { ROUTE, PENDING_TENSES, EXAMPLES, MOODS } from "../data/tenses.js";
 import { TIERS } from "../data/verbs.js";
 import { ENDINGS, CONFUSIONS, SIMPLE_T } from "../data/endings.js";
 import { state, save, masteryOf, statusOf, toggleFav } from "../store.js";
@@ -41,14 +41,38 @@ const COMPARISONS=[
  ["Indicatif vs subjonctif","Hecho vs voluntad, emoción, necesidad, duda.",[["Je sais qu'il vient.","Hecho → indicativo."],["Je veux qu'il vienne.","Voluntad → subjonctif."],["J'espère qu'il viendra.","Ojo: espérer va con indicativo."]]],
  ["Être vs avoir como auxiliares","Movimiento o cambio de estado y pronominales → être.",[["Elle est arrivée.","Movimiento: être + concordancia."],["Elle a mangé.","La mayoría: avoir."],["Elle a sorti la poubelle.","Con COD, sortir usa avoir."]]]
 ];
-export function tenses(root){
- root.innerHTML=`${pageHead({title:"Verbes",lede:"Los 14 tiempos en el orden en que conviene aprenderlos. Cada uno tiene su ficha con cuándo se usa, cómo se forma y sus terminaciones."})}
+export function tenses(root,q={}){
+ const inf=VERB[q.v]?q.v:"parler";
+ const QUICK=["parler","finir","être","avoir","aller","faire","prendre","venir"];
+ const hl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl-v">$1</b>');
+ const plain=s=>s.replace(/\*\*/g,"");
+ const conjT=t=>{ const f=conjugate(inf,t); const ps=persons(t).filter(p=>f[p]); if(!ps.length) return `<p class="muted small">${esc(inf)} no se usa en este tiempo.</p>`;
+  return `<table class="tconj"><tbody>${ps.map(p=>`<tr><td lang="fr">${segHTML(f[p])}</td></tr>`).join("")}</tbody></table>`; };
+ const mast=t=>{ const fm=FAMILIES.map(f=>"p:"+f.id+":"+t).filter(k=>state().cards[k]); return fm.length?fm.reduce((a,k)=>a+masteryOf(k),0)/FAMILIES.length:null; };
+ const sec=t=>{ const T=TENSE[t], E=ENDINGS[t];
+  return `<section class="tsec" id="t-${t}" aria-labelledby="th-${t}">
+  <header class="tsec-h"><div class="tsec-t"><h3 id="th-${t}">${T.name}</h3>${lvlTag(T.lvl)}</div><p class="tsec-es">${esc(T.es)}</p></header>
+  <div class="tsec-b">
+   <div class="tsec-conj"><p class="tsec-k">Cómo se forma</p><p class="small">${esc(E?E.base:T.form)}</p>${conjT(t)}</div>
+   <div class="tsec-ex"><p class="tsec-k">Ejemplos de uso</p><ol class="uses">${EXAMPLES[t].map(([u,fr,es])=>`<li><span class="use-l">${esc(u)}</span><div class="use-fr">${sayBtn(plain(fr))}<p lang="fr">${hl(fr)}</p></div><p class="use-es">${esc(es)}</p></li>`).join("")}</ol>
+    ${T.notUse&&T.notUse.length?`<p class="small tsec-no">${icon("alert",{size:16})} ${esc(T.notUse[0])}</p>`:""}
+    ${T.markers&&T.markers.length?`<p class="small muted tsec-mk">Lo anuncian: <span lang="fr">${T.markers.map(esc).join(" · ")}</span></p>`:""}
+    <div class="tsec-f"><a class="btn btn-sm" href="#/temps/${t}">Ficha completa ${icon("chev",{size:16})}</a><a class="btn btn-sm btn-ghost" href="#/verbes/exos?tenses=${t}">${icon("practice",{size:16})} Practicar</a><span class="tsec-m">${bar(mast(t),"var(--m-verb)",T.name)}</span></div>
+   </div></div></section>`; };
+ root.innerHTML=`${pageHead({title:"Verbes",lede:"Los 14 tiempos, uno debajo del otro: cómo se forman, conjugados con el verbo que elijas, y ejemplos de uso traducidos."})}
  ${tabs("temps")}
- <div class="panel-flat" style="margin-bottom:32px">${timeline()}</div>
- <ul class="list">${ROUTE.map((t,i)=>{ const T=TENSE[t]; const fm=FAMILIES.map(f=>"p:"+f.id+":"+t).filter(k=>state().cards[k]); const v=fm.length?fm.reduce((a,k)=>a+masteryOf(k),0)/FAMILIES.length:null;
-  return `<li><a class="row" href="#/temps/${t}"><span class="num muted" style="width:22px">${i+1}</span><span class="row-main"><b>${T.name}</b><small>${esc(T.es)} · ${T.mood}</small></span>${lvlTag(T.lvl)}<span style="width:120px">${bar(v,"var(--m-verb)",T.name)}</span>${icon("chev")}</a></li>`; }).join("")}</ul>
+ <div class="tpick"><span class="tpick-l">Conjugar con</span><div class="chips">${QUICK.map(v=>chip(v,`data-v="${v}" lang="fr"`,v===inf)).join("")}</div>
+  <label class="inline-field">Otro <select id="tv">${VERBS.filter(v=>v.tier!=="B"||v.inf===inf).map(v=>`<option ${v.inf===inf?"selected":""}>${esc(v.inf)}</option>`).join("")}</select></label></div>
+ <nav class="tnav" aria-label="Ir a un tiempo">${MOODS.map(([m,,ts])=>`<span class="tnav-m">${m}</span>${ts.map(t=>`<button type="button" data-go="${t}">${TENSE[t].name}</button>`).join("")}`).join("")}</nav>
+ ${legendSegs()}
+ ${MOODS.map(([m,d,ts])=>`<div class="mood"><div class="mood-h"><h2>${m}</h2><p class="muted small">${d}</p></div>${m==="Indicatif"?`<div class="tl-wrap">${timeline()}</div>`:""}${ts.map(sec).join("")}</div>`).join("")}
  <p class="def">Pendiente: ${PENDING_TENSES.join(" · ")}.</p>
  <section class="section"><div class="section-head"><h2>Comparaciones clave</h2></div><div class="confuse">${COMPARISONS.map(([h,d,ex])=>`<div class="cf"><b>${h}</b><p>${d}</p>${ex.map(([fr,why])=>`<div class="ex-sent">${sayBtn(fr)}<p lang="fr">${esc(fr)}<small>${esc(why)}</small></p></div>`).join("")}</div>`).join("")}</div></section>`;
+ const go=v=>{ location.hash="#/verbes/temps?v="+encodeURIComponent(v); };
+ root.querySelectorAll(".tpick [data-v]").forEach(b=>b.onclick=()=>go(b.dataset.v));
+ root.querySelector("#tv").onchange=e=>go(e.target.value);
+ root.querySelectorAll(".tnav [data-go]").forEach(b=>b.onclick=()=>{ const el=root.querySelector("#t-"+b.dataset.go); el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}); });
+ if(q.t&&root.querySelector("#t-"+q.t)) requestAnimationFrame(()=>root.querySelector("#t-"+q.t).scrollIntoView({block:"start"}));
 }
 
 /* ---------- Terminaciones (pedido: por tiempo, con ejercicios para no confundirlos) ---------- */

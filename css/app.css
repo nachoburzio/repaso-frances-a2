@@ -687,3 +687,47 @@ details>summary{list-style-position:inside}
 .inline-field{flex-wrap:wrap;max-width:100%}.inline-field select{max-width:100%;min-width:0}
 .field input,.field textarea,.field select{width:100%;min-width:0}
 .reader-layout,.practice-grid,.two{min-width:0}.reader-layout>*,.two>*{min-width:0}
+/* Tiempos: todos los tiempos con conjugación y ejemplos */
+.tpick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:var(--s4) 0 var(--s3)}
+.tpick-l{font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.tpick .chips{margin:0}
+.tnav{position:sticky;top:0;z-index:6;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:var(--s2) 0;margin-bottom:var(--s3);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2)}
+.tnav::-webkit-scrollbar{display:none}
+@media(max-width:1023px){.tnav{top:56px}}
+.tnav-m{flex:none;font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:0 2px 0 var(--s2)}
+.tnav-m:first-child{padding-left:0}
+.tnav button{flex:none;font:500 13px/1 var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 12px;white-space:nowrap}
+.tnav button:hover{border-color:var(--m-verb);color:var(--m-verb)}
+.mood{margin-top:var(--s6)}
+.mood-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s3);padding-bottom:var(--s2);border-bottom:2px solid var(--ink)}
+.mood-h h2{font:600 var(--t-28,28px)/1.1 var(--serif);margin:0}
+.mood-h p{margin:0}
+.tl-wrap{padding:var(--s4) 0 0}
+.tsec{padding:var(--s5) 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+@media(max-width:1023px){.tsec{scroll-margin-top:128px}}
+.tsec-h{margin-bottom:var(--s3)}
+.tsec-t{display:flex;align-items:center;gap:var(--s3)}
+.tsec-t h3{font:600 22px/1.2 var(--serif);margin:0}
+.tsec-es{margin:2px 0 0;color:var(--ink-2)}
+.tsec-b{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:var(--s5)}
+@media(max-width:767px){.tsec-b{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}
+.tsec-k{font:700 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--m-verb);margin:0 0 var(--s2)}
+.tsec-conj .small{color:var(--ink-2);margin:0 0 var(--s2)}
+.tconj{width:100%;border-collapse:collapse;font:400 17px/1.3 var(--serif)}
+.tconj td{padding:6px 0;border-bottom:1px solid var(--line-2)}
+.tconj tr:last-child td{border-bottom:0}
+.uses{list-style:none;margin:0;padding:0;counter-reset:u}
+.uses li{position:relative;padding:var(--s2) 0 var(--s3) 28px;border-bottom:1px dashed var(--line-2);counter-increment:u}
+.uses li:last-child{border-bottom:0}
+.uses li::before{content:counter(u);position:absolute;left:0;top:10px;font:700 12px/1 var(--sans);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.use-l{display:block;font:600 12px/1.3 var(--sans);color:var(--ink-2);margin-bottom:4px}
+.use-fr{display:flex;align-items:center;gap:var(--s2)}
+.use-fr p{margin:0;font:400 18px/1.4 var(--serif)}
+.use-fr .say{width:32px;height:32px}
+.use-es{margin:2px 0 0 40px;color:var(--ink-2);font-size:15px}
+.hl-v{font-weight:700;color:var(--m-verb);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--m-verb) 45%,transparent)}
+.tsec-no{display:flex;gap:6px;align-items:flex-start;margin:var(--s3) 0 0;color:var(--ink-2)}
+.tsec-no svg{flex:none;margin-top:2px;color:var(--warn)}
+.tsec-mk{margin:var(--s2) 0 0}
+.tsec-f{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:var(--s3)}
+.tsec-m{flex:1 1 140px;max-width:220px;margin-left:auto}
