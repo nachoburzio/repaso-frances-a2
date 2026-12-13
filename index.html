@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Académie · francés de A1 a B2</title>
-<meta name="description" content="Academia personal de francés: verbos por familias, vocabulario, gramática, repetición espaciada y progreso real.">
-<meta name="theme-color" content="#315CBA">
+<meta name="description" content="Academia personal de francés: verbos por familias y terminaciones, vocabulario ilustrado, gramática, repetición espaciada y progreso real.">
+<meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,32 +17,15 @@
 </head>
 <body>
 <a class="skip" href="#view">Saltar al contenido</a>
-<header class="top">
- <a class="brand" href="#/" aria-label="Inicio"><span class="logo" aria-hidden="true">A</span><span>Académie</span></a>
- <nav class="side" aria-label="Módulos">
-  <a data-mod="home" href="#/">Inicio</a>
-  <a data-mod="verb" href="#/verbes">Verbes</a>
-  <a data-mod="vocab" href="#/vocab">Vocabulaire</a>
-  <a data-mod="gram" href="#/grammaire">Grammaire</a>
-  <a data-mod="jeux" href="#/jeux">Jeux</a>
-  <a data-mod="read" href="#/lecture">Lecture</a>
-  <a data-mod="oral" href="#/oral">Oral</a>
-  <a data-mod="conv" href="#/conversation">Conversation</a>
-  <a data-mod="rev" href="#/revision">Révision</a>
-  <a data-mod="prog" href="#/progres">Progrès</a>
-  <a data-mod="dico" href="#/dico">Dico</a>
- </nav>
- <a class="gear" href="#/ajustes" aria-label="Ajustes">⚙</a>
-</header>
-<main id="view" tabindex="-1"></main>
-<nav class="bottom" aria-label="Navegación principal">
- <a data-mod="home" href="#/"><span aria-hidden="true">⌂</span>Inicio</a>
- <a data-mod="verb" href="#/verbes"><span aria-hidden="true">→</span>Verbes</a>
- <a data-mod="vocab" href="#/vocab"><span aria-hidden="true">Aa</span>Vocab</a>
- <a data-mod="rev" href="#/revision"><span aria-hidden="true">↻</span>Repaso</a>
- <details class="more"><summary><span aria-hidden="true">⋯</span>Más</summary><div class="more-m">
-  <a href="#/grammaire">Grammaire</a><a href="#/jeux">Jeux</a><a href="#/lecture">Compréhension écrite</a><a href="#/oral">Compréhension orale</a><a href="#/conversation">Conversation</a><a href="#/progres">Mon progrès</a><a href="#/dico">Dictionnaire</a><a href="#/ajustes">Ajustes</a></div></details>
-</nav>
+<div class="app">
+ <aside class="sidebar" aria-label="Navegación"></aside>
+ <div class="content">
+  <header class="topbar"></header>
+  <main id="view" tabindex="-1"></main>
+ </div>
+</div>
+<nav class="tabbar" aria-label="Navegación principal"></nav>
+<div class="sheet" id="sheet" aria-hidden="true"><div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Más secciones"></div></div>
 <noscript><p style="padding:20px">Esta aplicación necesita JavaScript.</p></noscript>
 <script type="module" src="js/main.js"></script>
 </body>

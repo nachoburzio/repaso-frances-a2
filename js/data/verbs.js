@@ -1,3 +1,4 @@
+import { RANK, EXTRA } from "./verbs-freq.js";
 /* Familias y verbos. Contenido declarativo: el motor (engine/conjugate.js) lo interpreta.
    Plantillas de presente: "raíz|terminación" por persona (je tu il nous vous ils).
    "!" = forma irregular (se marca en rojo). "-" = no existe (verbos impersonales).
@@ -20,6 +21,8 @@ export const FAMILIES = [
   desc:"Duplican la consonante delante de una sílaba muda: j'appelle, je jette, pero nous appelons. Futuro con doble consonante: j'appellerai, je jetterai."},
  {id:"payer",group:1,kind:"er",v:"yer",model:"payer",name:"Payer / envoyer (-yer)",pattern:"-e, -es, -e",lvl:"A2",
   desc:"-oyer / -uyer: y → i delante de e muda (je nettoie, j'envoie). -ayer admite las dos: je paie / je paye. Futuro: je paierai, je nettoierai; envoyer es irregular: j'enverrai."},
+ {id:"protéger",group:1,kind:"er",v:"é_è ger",model:"protéger",name:"Protéger (é → è y -ger)",pattern:"-e, -es, -e",lvl:"B1",
+  desc:"Suma dos cambios: é → è delante de una sílaba muda (je protège, ils protègent) y una e delante de a / o (nous protégeons, je protégeais)."},
  // ---------- 2.º grupo ----------
  {id:"finir",group:2,kind:"ir2",model:"finir",name:"Finir (2.º grupo)",pattern:"-is, -is, -it",lvl:"A1",
   desc:"Plural con -iss-: nous finissons, ils finissent. Esa raíz larga (finiss-) también da el imparfait (je finissais), el subjonctif (que je finisse) y el participio presente (finissant). Participio pasado en -i."},
@@ -130,7 +133,52 @@ export const FAMILIES = [
   desc:"Presente como connaître, pero participio né y auxiliar être: je suis né(e)."},
  {id:"plaire",group:3,kind:"sfx",sfx:"plaire",model:"plaire",name:"Plaire",pattern:"-s, -s, -t",lvl:"B1",
   t:"plai|s plai|s plaî|t plais|ons plais|ez plais|ent",pp:"plu",fut:"plair",
-  desc:"Se usa sobre todo así: ça me plaît (me gusta), s'il vous plaît. Participio plu (igual que pleuvoir)."}
+  desc:"Se usa sobre todo así: ça me plaît (me gusta), s'il vous plaît. Participio plu (igual que pleuvoir)."},
+ {id:"interdire",group:3,kind:"sfx",sfx:"dire",model:"interdire",name:"Interdire / contredire",pattern:"-s, -s, -t",lvl:"B1",
+  t:"di|s di|s di|t dis|ons dis|ez dis|ent",pp:"dit",fut:"dir",
+  desc:"Como dire, pero con vous interdisez, vous contredisez, vous prédisez (no «-dites»)."},
+ {id:"asseoir",group:3,kind:"sfx",sfx:"asseoir",model:"s'asseoir",name:"S'asseoir",pattern:"-ds, -ds, -d",lvl:"A2",
+  t:"assied|s assied|s assied| assey|ons assey|ez assey|ent",pp:"assis",fut:"assiér",
+  desc:"Raíces assied- (singular) y assey- (plural). Futuro assiér-: je m'assiérai. Participio assis. También existe la variante je m'assois, nous nous assoyons."},
+ {id:"valoir",group:3,kind:"sfx",sfx:"valoir",model:"valoir",name:"Valoir",pattern:"-x, -x, -t",lvl:"B1",
+  t:"vau|x vau|x vau|t val|ons val|ez val|ent",pp:"valu",fut:"vaudr",subj:"vaill|e vaill|es vaill|e val|ions val|iez vaill|ent",noImper:true,
+  desc:"-x, -x, -t como pouvoir y vouloir. Futuro vaudr-. Subjonctif vaill-. Muy frecuente en il vaut mieux (es mejor) y ça vaut la peine (vale la pena)."},
+ {id:"suffire",group:3,kind:"sfx",sfx:"suffire",model:"suffire",name:"Suffire",pattern:"-s, -s, -t",lvl:"B1",
+  t:"suffi|s suffi|s suffi|t suffis|ons suffis|ez suffis|ent",pp:"suffi",fut:"suffir",
+  desc:"Plural con s (nous suffisons). Participio suffi, sin t. Ça suffit ! = ¡basta!"},
+ {id:"battre",group:3,kind:"sfx",sfx:"battre",model:"battre",name:"Battre",pattern:"-s, -s, —",lvl:"B1",
+  t:"bat|s bat|s bat| batt|ons batt|ez batt|ent",pp:"battu",fut:"battr",
+  desc:"Como mettre: una t en singular (je bats, il bat) y dos en plural (nous battons). Participio battu. Igual: combattre, abattre, débattre."},
+ {id:"taire",group:3,kind:"sfx",sfx:"taire",model:"se taire",name:"Se taire",pattern:"-s, -s, -t",lvl:"B1",
+  t:"tai|s tai|s tai|t tais|ons tais|ez tais|ent",pp:"tu",fut:"tair",
+  desc:"Como plaire pero sin acento circunflejo: il se tait. Participio tu. Tais-toi ! = ¡callate!"},
+ {id:"fuir",group:3,kind:"sfx",sfx:"fuir",model:"fuir",name:"Fuir",pattern:"-s, -s, -t",lvl:"B1",
+  t:"fui|s fui|s fui|t fuy|ons fuy|ez fui|ent",pp:"fui",fut:"fuir",
+  desc:"i → y en nous / vous: nous fuyons. Participio fui. S'enfuir se conjuga igual, con être."},
+ {id:"vaincre",group:3,kind:"sfx",sfx:"vaincre",model:"vaincre",name:"Vaincre / convaincre",pattern:"-cs, -cs, -c",lvl:"B2",
+  t:"vainc|s vainc|s vainc| vainqu|ons vainqu|ez vainqu|ent",pp:"vaincu",fut:"vaincr",
+  desc:"c → qu delante de vocal: nous convainquons, que je convainque. Il convainc no lleva t. Participio convaincu."},
+ {id:"rompre",group:3,kind:"sfx",sfx:"rompre",model:"rompre",name:"Rompre / interrompre",pattern:"-s, -s, -t",lvl:"B1",
+  t:"romp|s romp|s romp|t romp|ons romp|ez romp|ent",pp:"rompu",fut:"rompr",
+  desc:"Una sola raíz romp-; la 3.ª persona singular lleva t: il interrompt. Participio rompu, interrompu."},
+ {id:"résoudre",group:3,kind:"sfx",sfx:"soudre",model:"résoudre",name:"Résoudre",pattern:"-s, -s, -t",lvl:"B2",
+  t:"sou|s sou|s sou|t solv|ons solv|ez solv|ent",pp:"solu",fut:"soudr",
+  desc:"Singular sin d (je résous, il résout), plural con -solv- (nous résolvons). Participio résolu."},
+ {id:"conclure",group:3,kind:"sfx",sfx:"clure",model:"conclure",name:"Conclure",pattern:"-s, -s, -t",lvl:"B1",
+  t:"clu|s clu|s clu|t clu|ons clu|ez clu|ent",pp:"clu",fut:"clur",
+  desc:"Una sola raíz conclu-. Participio conclu (pero inclure → inclus)."},
+ {id:"traire",group:3,kind:"sfx",sfx:"traire",model:"distraire",name:"Distraire / extraire",pattern:"-s, -s, -t",lvl:"B2",
+  t:"trai|s trai|s trai|t tray|ons tray|ez trai|ent",pp:"trait",fut:"trair",
+  desc:"i → y en nous / vous: nous distrayons, que nous distrayions. Participio distrait."},
+ {id:"haïr",group:3,kind:"sfx",sfx:"haïr",model:"haïr",name:"Haïr",pattern:"-s, -s, -t",lvl:"B1",
+  t:"hai|s hai|s hai|t haïss|ons haïss|ez haïss|ent",pp:"haï",fut:"haïr",
+  desc:"Como finir pero con diéresis, salvo en el singular del presente: je hais (una sílaba), nous haïssons. H aspirada: je hais (no «j'hais»)."},
+ {id:"accueillir",group:3,kind:"sfx",sfx:"ueillir",model:"accueillir",name:"Accueillir / cueillir",pattern:"-e, -es, -e",lvl:"B1",
+  t:"ueill|e ueill|es ueill|e ueill|ons ueill|ez ueill|ent",pp:"ueilli",fut:"ueiller",
+  desc:"Presente como un verbo en -er (j'accueille, tu accueilles); futuro j'accueillerai. Participio accueilli."},
+ {id:"émouvoir",group:3,kind:"sfx",sfx:"mouvoir",model:"émouvoir",name:"Émouvoir",pattern:"-s, -s, -t",lvl:"B2",
+  t:"meu|s meu|s meu|t mouv|ons mouv|ez meuv|ent",pp:"mu",fut:"mouvr",
+  desc:"Tres raíces: émeu-, émouv-, émeuv- (como devoir). Futuro émouvr-. Participio ému."}
 ];
 
 /* inf | traducción | familia | auxiliar (a/e) | nivel | régimen (d=COD, i=COI, di=ambos, n=intransitivo, p=pronominal) | estructuras (;) */
@@ -310,6 +358,7 @@ mourir|morir|mourir|e|A2|n|
 naître|nacer|naître|e|A2|n|
 plaire|gustar, agradar|plaire|a|B1|i|plaire à qqn (ça me plaît)`;
 
+const BOOK_N = RAW.trim().split("\n").length;
 /* Excepciones verificadas una por una */
 const OVR = {
  "envoyer":{fut:"enverr",note:"Futuro irregular: j'enverrai (no «envoierai»)."},
@@ -324,10 +373,19 @@ const OVR = {
  "dormir":{note:"A diferencia de partir y sortir, usa avoir: j'ai dormi."},
  "étudier":{note:"Imparfait y subjonctif con doble i: nous étudiions."},
  "créer":{note:"Participio con doble é: créé, créée."},
- "devoir":{note:"Participio dû, pero due, dus, dues."}
+ "devoir":{note:"Participio dû, pero due, dus, dues."},
+ "renvoyer":{fut:"renverr",note:"Futuro irregular como envoyer: je renverrai."},
+ "prévoir":{fut:"prévoir",note:"Futuro regular: je prévoirai (no «préverrai» como voir)."},
+ "pourvoir":{fut:"pourvoir",note:"Futuro regular: je pourvoirai."},
+ "luire":{pp:"lui",note:"Participio lui (sin t, a diferencia de conduire)."},
+ "apparaître":{note:"Usa être en el uso actual: il est apparu."},
+ "convaincre":{note:"Convaincre de + infinitivo: convaincre qqn de faire qch."}
 };
+export const TIERS={S:"Tier S · los 100 más usados",A:"Tier A · del 101 al 300",B:"Tier B · del 301 en adelante (B2/C1)"};
+export const tierOf=r=>!r?"B":r<=100?"S":r<=300?"A":"B";
 
-export const VERBS = RAW.trim().split("\n").map(l=>{
+export const VERBS = (RAW.trim()+"\n"+EXTRA.trim()).split("\n").map((l,i)=>{
  const [inf,es,fam,aux,lvl,tr,st]=l.split("|");
- return {inf,es,fam,aux:aux==="e"?"être":"avoir",lvl,tr,st:st?st.split(";"):[],...(OVR[inf]||{})};
-});
+ const rank=RANK[inf]||null;
+ return {inf,es,fam,aux:aux==="e"?"être":"avoir",lvl,tr,st:st?st.split(";"):[],rank,tier:tierOf(rank),book:i<BOOK_N,...(OVR[inf]||{})};
+}).sort((a,b)=>(a.rank||9999)-(b.rank||9999));

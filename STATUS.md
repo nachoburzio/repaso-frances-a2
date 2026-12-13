@@ -1,6 +1,28 @@
 # Estado de la implementación
 
-Última actualización: 13/12/2026 · versión 1 (fases 1 y 2 completas; 3, 4 y 5 en buena parte; 6 parcial).
+Última actualización: 13/12/2026 · versión 2 (rediseño completo; detalle por etapa en docs/REDISENO.md).
+
+## Novedades de la versión 2
+- Design system propio (tokens, modo claro y oscuro, catálogo en #/sistema), con nueva navegación: sidebar en escritorio y 5 pestañas en el móvil.
+- Ilustraciones e iconos SVG propios; ya no se muestran emojis.
+- Verbos:
+  - **757 verbos** ordenados por frecuencia (Lexique 3.83, CC BY-SA 4.0), en tres tiers: S = 1–100, A = 101–300, B = 301+ (para B2/C1)
+  - 57 familias de conjugación
+- **Terminaciones:** página propia, bloque en cada tiempo y 3 modos nuevos (elegí la terminación, ¿qué tiempo es?, clasificá por tiempo).
+- Las formas se muestran sin marcas de concordancia; la corrección acepta todas las variantes.
+- ExerciseShell:
+  - modo foco
+  - reescritura tras un error sin doble registro
+  - «ver la regla»
+  - sprint con pausa y modo sin reloj
+  - Boss con barra de vida
+  - XP sin repetición
+- Progreso:
+  - períodos de 7, 30 y 90 días
+  - reconocimiento, producción y retención
+  - «sin evaluar» distinto de 0
+  - logros calculados con datos reales
+- Lo que sigue más abajo describe la versión 1: todo se mantiene salvo los cambios indicados acá.
 
 ## ✅ Implementado y funcionando
 
@@ -17,7 +39,7 @@
 
 **Fase 2 · Verbos**
 - Motor de conjugación:
-  - 175 verbos, 42 familias (7 variantes del 1.er grupo, el 2.º grupo y 34 familias o modelos del 3.er grupo) y 14 tiempos y modos
+  - 175 verbos en la v1 (757 en la v2), 42 familias en la v1 (57 en la v2) (7 variantes del 1.er grupo, el 2.º grupo y 34 familias o modelos del 3.er grupo) y 14 tiempos y modos
   - cubre cambios de raíz, variaciones ortográficas (-ger, -cer, e/è, é/è, ll/tt, -yer) y excepciones verificadas
   - acepta variantes válidas (je paie / je paye, je préférerai / je préfèrerai)
 - Descomposición visual de cada forma: raíz (azul), terminación (naranja), auxiliar (violeta), participio (verde), excepción (rojo).

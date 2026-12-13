@@ -33,7 +33,7 @@ export function buildSession(minutes){
   if(i%3===0&&vdue.length){ const [,inf,t]=vdue.shift(); ex=V[pick(["conj","conj","table"])]({...F,verbs:[inf],tenses:[t]}); ex.why="Repaso programado"; }
   else if(i%3===1&&weak.length){ const w=weak[i%weak.length]; const others=verbsOf(w.fam).filter(v=>v.inf!==w.inf&&lvlOk(v.lvl,L)).map(v=>v.inf);
    ex=V.conj({...F,verbs:others.length?others:[w.inf],tenses:[w.t]}); ex.why=`Comprobar la regla: ${FAM[w.fam].name} · ${TENSE[w.t].name}`; }
-  else { const t=nextTense(); ex=V[pick(["conj","conj","build","table","context","aux","family","pattern"])]({...F,tenses:[t]}); ex.why="Práctica del recorrido"; }
+  else { const t=nextTense(); ex=V[pick(["conj","conj","build","table","context","aux","family","pattern","ending","whichtense"])]({...F,tenses:[t]}); ex.why="Práctica del recorrido"; }
   out.push(ex);
  }
  // VOCABULARIO: vencidas primero, luego un bloque de palabras nuevas (flashcard + recuperación)

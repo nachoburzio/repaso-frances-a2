@@ -5,7 +5,9 @@ Academia personal de francés para hispanohablantes: verbos por familias y patro
 **App:** https://nachoburzio.github.io/repaso-frances-a2/
 **Página de repaso de Mon alter ego 2 (dossiers 4 a 8):** https://nachoburzio.github.io/repaso-frances-a2/repaso/ (se conserva, con su propio progreso)
 
-Estado de cada funcionalidad: ver [STATUS.md](STATUS.md).
+Estado de cada funcionalidad: ver [STATUS.md](STATUS.md). Bitácora del rediseño v2 (design system, ilustraciones, auditoría): [docs/REDISENO.md](docs/REDISENO.md).
+
+**Fuentes de datos:** frecuencia de verbos de [Lexique 3.83](http://www.lexique.org) (New, Pallier et al., licencia CC BY-SA 4.0). Las ilustraciones e iconos son propios del proyecto (SVG en `js/ui/art.js`).
 
 ## Decisiones técnicas
 

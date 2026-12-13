@@ -15,7 +15,9 @@ const END = {
 const AGR = ["(e)","(e)","(e)","(e)s","(e)(s)","(e)s"];
 export const FAM = Object.fromEntries(FAMILIES.map(f=>[f.id,f]));
 export const VERB = Object.fromEntries(VERBS.map(v=>[v.inf,v]));
-export const elides = w => VOW.test(w);
+/* h aspirada: no hay elisión (je hais, je hurle, de hausser) */
+const H_ASP = /^(hai|haï|hurl|hauss|heurt|hoch)/i;
+export const elides = w => VOW.test(w) && !H_ASP.test(w);
 
 const replaceLast = (s,a,b)=>{const i=s.lastIndexOf(a);return i<0?s:s.slice(0,i)+b+s.slice(i+1)};
 const parseT = (t,prefix="")=>t.trim().split(/\s+/).map(x=>{
@@ -39,23 +41,23 @@ export function core(inf){
  const f=FAM[v.fam]; const refl=/^(se |s')/.test(inf); const base=inf.replace(/^(se |s')/,"");
  let pres,pp,fut,alt={};
  if(f.kind==="er"){
-  const st=base.slice(0,-2);
+  const st=base.slice(0,-2), has=x=>(f.v||"").split(" ").includes(x);
   pres=END.er.map((e,p)=>{
    const mute=[0,1,2,5].includes(p); let s=st;
-   if(f.v==="ger"&&p===3)s=st+"e";
-   if(f.v==="cer"&&p===3)s=st.slice(0,-1)+"ç";
+   if(has("ger")&&p===3)s=st+"e";
+   if(has("cer")&&p===3)s=st.slice(0,-1)+"ç";
    if(mute){
-    if(f.v==="e_è")s=replaceLast(st,"e","è");
-    if(f.v==="é_è")s=replaceLast(st,"é","è");
-    if(f.v==="dbl")s=st+st.slice(-1);
-    if(f.v==="yer")s=st.slice(0,-1)+"i";
+    if(has("e_è"))s=replaceLast(st,"e","è");
+    if(has("é_è"))s=replaceLast(st,"é","è");
+    if(has("dbl"))s=st+st.slice(-1);
+    if(has("yer"))s=st.slice(0,-1)+"i";
    }
    return {stem:s,end:e};
   });
   pp=st+"é";
-  fut= f.v==="e_è"?replaceLast(st,"e","è")+"er" : f.v==="dbl"?st+st.slice(-1)+"er" : f.v==="yer"?st.slice(0,-1)+"ier" : base;
-  if(f.v==="yer"&&/ay$/.test(st)){alt.pres=[0,1,2,5];alt.fut=base} // je paye / je payerai
-  if(f.v==="é_è")alt.fut=replaceLast(st,"é","è")+"er";             // je préfèrerai (1990)
+  fut= has("e_è")?replaceLast(st,"e","è")+"er" : has("dbl")?st+st.slice(-1)+"er" : has("yer")?st.slice(0,-1)+"ier" : base;
+  if(has("yer")&&/ay$/.test(st)){alt.pres=[0,1,2,5];alt.fut=base} // je paye / je payerai
+  if(has("é_è"))alt.fut=replaceLast(st,"é","è")+"er";             // je préfèrerai (1990)
  } else if(f.kind==="ir2"){
   const st=base.slice(0,-2); pres=END.ir2.map(e=>({stem:st,end:e})); pp=st+"i"; fut=base;
  } else if(f.kind==="re"){
@@ -70,6 +72,7 @@ export function core(inf){
   pres=parseT(f.t,pre); pp=pre+f.pp; fut=pre+f.fut;
  }
  if(v.fut)fut=v.fut;
+ if(v.pp)pp=v.pp;
  const nous = pres[3]? txt(pres[3]).replace(/ons$/,"") : null;
  const pre = f.kind==="sfx"? base.slice(0,base.length-f.sfx.length) : "";
  const impStem = f.imp ? pre+f.imp : nous;
@@ -145,6 +148,8 @@ function mk(segs){ return segs.segs?segs:{segs,text:segs.map(x=>x.s).join("")}; 
 function txt2(f){ return f.segs.filter(x=>x.k!=="sj"&&!(x.k==="w"&&/^qu/.test(x.s))).map(x=>x.s).join(""); }
 export const verbPart = txt2;
 /* forma masculina sin marcas de concordancia: (e)(s) → '', (e)s → s, (e) → '' */
+/* forma para mostrar, sin marcas entre paréntesis: allé(e)s → allés, allé(e) → allé */
+export const shown = s => String(s??"").replace(/\(e\)\(s\)/g,"s").replace(/\(e\)s/g,"s").replace(/\(e\)/g,"");
 export const masc = s => s.replace(/\(e\)\(s\)/g,"").replace(/\(e\)s/g,"s").replace(/\(e\)/g,"");
 
 /* ---------- comparación de respuestas ---------- */

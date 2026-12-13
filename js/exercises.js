@@ -1,22 +1,25 @@
 /* Motor de ejercicios: genera ejercicios a partir de datos estructurados y del motor de conjugación.
    La interfaz (ui/runner.js) solo los muestra. Ningún ejercicio está escrito "a mano" dentro de la interfaz. */
-import { conjugate, core, persons, PERS_LABEL, VERBS, FAMILIES, FAM, TENSES, TENSE, verbsOf, presentPattern, lookup, norm, flat, verbPart, masc } from "./engine/conjugate.js";
+import { conjugate, core, persons, PERS_LABEL, VERBS, FAMILIES, FAM, TENSES, TENSE, verbsOf, presentPattern, lookup, norm, flat, verbPart, masc, shown } from "./engine/conjugate.js";
 import { diagnose } from "./engine/diagnose.js";
 import { ROUTE } from "./data/tenses.js";
+import { ENDINGS, SIMPLE_T, CONFUSIONS } from "./data/endings.js";
 import { CONTEXT, READINGS, DICTATIONS, MINIMAL, SCENES } from "./data/texts.js";
 import { LESSONS } from "./data/grammar.js";
 import { allWords, display, frAnswers, lvlOk, allCategories } from "./lexicon.js";
 import { state } from "./store.js";
-import { segHTML, esc, shuffle, pick, sample, sayBtn } from "./ui/dom.js";
+import { segHTML, esc, shuffle, pick, sample, sayBtn, slowBtn, icon } from "./ui/dom.js";
+import { wordArt, hasWordArt } from "./ui/art.js";
 
 const LV=["A1","A2","B1","B2"];
 const tLabel=t=>TENSE[t].name;
 const pLabel=p=>PERS_LABEL[p];
 
 /* ---------- filtros ---------- */
-export function defaultFilter(){ const L=state().settings.level; return {tenses:ROUTE.filter(t=>LV.indexOf(TENSE[t].lvl)<=LV.indexOf(L)),fams:null,lvl:L,persons:[0,1,2,3,4,5],irregular:false,fav:false,errors:false,due:false,verbs:null}; }
+export function defaultFilter(){ const L=state().settings.level; return {tenses:ROUTE.filter(t=>LV.indexOf(TENSE[t].lvl)<=LV.indexOf(L)),fams:null,lvl:L,persons:[0,1,2,3,4,5],irregular:false,fav:false,errors:false,due:false,verbs:null,tiers:["S","A"],book:false}; }
 export function verbPool(F){
- let vs=VERBS.filter(v=>LV.indexOf(v.lvl)<=LV.indexOf(F.lvl||"B2"));
+ let vs=F.tiers&&F.tiers.length?VERBS.filter(v=>F.tiers.includes(v.tier)):VERBS.filter(v=>LV.indexOf(v.lvl)<=LV.indexOf(F.lvl||"B2"));
+ if(F.book) vs=vs.filter(v=>v.book);
  if(F.verbs&&F.verbs.length) vs=VERBS.filter(v=>F.verbs.includes(v.inf));
  if(F.fams&&F.fams.length) vs=vs.filter(v=>F.fams.includes(v.fam));
  if(F.irregular) vs=vs.filter(v=>FAM[v.fam].group===3);
@@ -39,8 +42,8 @@ function pickVT(F,{simpleOnly=false,need=null}={}){
 const vkey=(inf,t)=>"v:"+inf+":"+t;
 const pkey=(inf,t)=>"p:"+core(inf).v.fam+":"+t;
 const vmeta=(inf,t,extra={})=>({mod:"verb",key:vkey(inf,t),keys:[pkey(inf,t)],pk:core(inf).v.fam+":"+t,inf,diff:TENSE[t].lvl==="A1"?1:TENSE[t].lvl==="A2"?2:3,...extra});
-const personTxt=(p,t)=>TENSE[t].single?"":`<span class="pill">${pLabel(p)}</span>`;
-const verbHead=(inf,t,p)=>`<div class="ex-verb"><b class="inf">${esc(inf)}</b> ${sayBtn(inf)}<span class="es">${esc(core(inf).v.es)}</span></div><div class="ex-tags"><span class="pill tense">${tLabel(t)}</span>${personTxt(p,t)}</div>`;
+const personTxt=(p,t)=>TENSE[t].single?"":`<span class="tag pers">${pLabel(p)}</span>`;
+const verbHead=(inf,t,p)=>`<div class="ex-verb"><b class="inf">${esc(inf)}</b> ${sayBtn(inf)}<span class="es">${esc(core(inf).v.es)}</span></div><div class="ex-tags"><span class="tag tense">${tLabel(t)}</span>${personTxt(p,t)}</div>`;
 const writeCheck=(inf,t,p)=>v=>{ const d=diagnose(inf,t,p,v); return {res:d.res,msg:d.msg||"",err:d.type||"",exp:d.exp}; };
 
 /* ---------- ejercicios de verbos ---------- */
@@ -56,15 +59,21 @@ export const VERB_MODES=[
  ["context","Context Challenge","Completá la frase con el tiempo correcto."],
  ["time","Time Machine","Pasá la frase a otro tiempo."],
  ["family","Verb Family Challenge","Aplicá el modelo de la familia a otro verbo."],
+ ["ending","Elegí la terminación","Raíz, tiempo y persona: ¿qué terminación va?"],
+ ["whichtense","¿Qué tiempo es?","Mirá la terminación y reconocé el tiempo."],
+ ["sorttense","Clasificá por tiempo","Uní cada forma con su tiempo."],
  ["mixed","Mixed Challenge","Todo mezclado."]
 ];
+/* forma sin «que» y sin marcas de concordancia: para que decida la terminación */
+const bare=f=>shown(String(f.text).replace(/^(que |qu')/,""));
+const contrast=(inf,p,ts)=>ts.map(t=>{ const f=conjugate(inf,t)[p]; return f?`<span class="ctr"><small>${tLabel(t)}</small> ${segHTML(f)}</span>`:""; }).join("");
 export const V={
  conj(F){ const {v,t,p,forms}=pickVT(F);
   return {...vmeta(v.inf,t),kind:"write",label:"Conjugación",prompt:verbHead(v.inf,t,p),keypad:true,placeholder:TENSE[t].single?"en …":pLabel(p).split(" ")[0]+" …",
    check:writeCheck(v.inf,t,p),solution:forms[p],expMs:9000}; },
  table(F){ const {v,t,forms}=pickVT(F,{need:(v,t)=>!TENSE[t].single&&!core(v.inf).impersonal&&t!=="imper"});
   const idx=persons(t).filter(p=>forms[p]); const blanks=new Set(sample(idx,Math.min(idx.length,Math.random()<.4?idx.length:4)));
-  return {...vmeta(v.inf,t),kind:"table",label:"Tabla",prompt:verbHead(v.inf,t,null).replace(/<span class="pill">.*?<\/span>/,""),
+  return {...vmeta(v.inf,t),kind:"table",label:"Tabla",prompt:verbHead(v.inf,t,null).replace(/<span class="tag pers">.*?<\/span>/,""),
    rows:idx.map(p=>({p,label:pLabel(p),given:blanks.has(p)?null:segHTML(forms[p]),check:writeCheck(v.inf,t,p),sol:forms[p]})),expMs:30000}; },
  build(F){ const {v,t,p,forms}=pickVT(F,{simpleOnly:true,need:(v,t)=>!core(v.inf).impersonal});
   const f=forms[p], st=f.segs.find(s=>s.k==="st"), en=f.segs.find(s=>s.k==="en");
@@ -108,7 +117,7 @@ export const V={
   const idx=persons(t).filter(p=>forms[p]); const ps=sample(idx,4); const bad=pick(ps);
   const wrongs=wrongForms(v.inf,t,bad); const wrong=pick(wrongs);
   if(!wrong) return V.conj(F);
-  const opts=ps.map(p=>({value:String(p),label:p===bad?esc(wrong):esc(forms[p].text)}));
+  const opts=ps.map(p=>({value:String(p),label:p===bad?esc(shown(wrong)):esc(shown(forms[p].text))}));
   return {...vmeta(v.inf,t),kind:"choice",label:"Cazador de errores",prompt:`<p class="q">${esc(v.inf)} en <b>${tLabel(t)}</b>: una forma está mal. ¿Cuál?</p>`,
    options:opts,correct:[String(bad)],explain:`Lo correcto es <b>${segHTML(forms[bad])}</b>. ${diagnose(v.inf,t,bad,wrong).msg||""}`}; },
  context(F){ const pool=CONTEXT.filter(c=>verbPool({...F,fams:null}).some(v=>v.inf===c[1])||true).filter(c=>!F.tenses||!F.tenses.length||F.tenses.includes(c[2])||c[2]==="pres");
@@ -122,15 +131,47 @@ export const V={
   const t2=pick(targets.length?targets:["pc","fut"].filter(x=>x!==t)); const f1=conjugate(inf,t)[p], f2=conjugate(inf,t2)[p];
   if(!f1||!f2) return V.conj(F);
   const shown=s.replace("___",masc(verbPart(f1)));
-  return {...vmeta(inf,t2),kind:"write",label:"Máquina del tiempo",prompt:`<p class="sent">${esc(shown)}</p><p>Pasá el verbo <b>${esc(masc(verbPart(f1)))}</b> a <span class="pill tense">${tLabel(t2)}</span></p>`,
+  return {...vmeta(inf,t2),kind:"write",label:"Máquina del tiempo",prompt:`<p class="sent">${esc(shown)}</p><p>Pasá el verbo <b>${esc(masc(verbPart(f1)))}</b> a <span class="tag tense">${tLabel(t2)}</span></p>`,
    keypad:true,placeholder:"nueva forma",check:writeCheck(inf,t2,p),solution:f2,expMs:15000}; },
  family(F){ const fams=FAMILIES.filter(f=>verbsOf(f.id).length>=2&&(!F.fams||!F.fams.length||F.fams.includes(f.id))); const fam=pick(fams.length?fams:FAMILIES.filter(f=>verbsOf(f.id).length>=2));
   const model=fam.model, other=pick(verbsOf(fam.id).filter(v=>v.inf!==model));
   const ts=(F.tenses&&F.tenses.length?F.tenses:["pres"]).filter(t=>!TENSE[t].single&&t!=="imper"); const t=pick(ts.length?ts:["pres"]);
   const ps=persons(t).filter(p=>conjugate(model,t)[p]&&conjugate(other.inf,t)[p]); const p=pick(ps);
-  return {...vmeta(other.inf,t),kind:"write",label:"Familia",prompt:`<p class="q">Modelo <b>${esc(model)}</b> → ${segHTML(conjugate(model,t)[p])}</p><p>Ahora con <b>${esc(other.inf)}</b> ${sayBtn(other.inf)} <span class="es">(${esc(other.es)})</span></p><div class="ex-tags"><span class="pill tense">${tLabel(t)}</span><span class="pill">${pLabel(p)}</span></div>`,
+  return {...vmeta(other.inf,t),kind:"write",label:"Familia",prompt:`<p class="q">Modelo <b>${esc(model)}</b> → ${segHTML(conjugate(model,t)[p])}</p><p>Ahora con <b>${esc(other.inf)}</b> ${sayBtn(other.inf)} <span class="es">(${esc(other.es)})</span></p><div class="ex-tags"><span class="tag tense">${tLabel(t)}</span><span class="tag pers">${pLabel(p)}</span></div>`,
    keypad:true,placeholder:pLabel(p).split(" ")[0]+" …",check:writeCheck(other.inf,t,p),solution:conjugate(other.inf,t)[p],after:fam.desc,expMs:12000}; },
- mixed(F){ const m=pick(["conj","conj","table","build","pattern","aux","reverse","error","context","time","family","exception"]); return V[m](F); }
+ ending(F){ const ts=(F.tenses||[]).filter(t=>SIMPLE_T.includes(t)); const pool=ts.length?ts:SIMPLE_T;
+  for(let k=0;k<40;k++){
+   const {v,t,p,forms}=pickVT({...F,tenses:pool},{need:(v,t)=>!core(v.inf).impersonal}); const f=forms[p];
+   const en=f.segs.find(x=>x.k==="en"); if(!en||f.segs.some(x=>x.k==="ir")) continue;
+   const others=SIMPLE_T.filter(x=>x!==t), ends=new Set([en.s]);
+   for(const t2 of shuffle(others)){ const g=conjugate(v.inf,t2)[p]; const e2=g&&g.segs.find(x=>x.k==="en"); if(e2&&e2.s) ends.add(e2.s); }
+   const fill={0:["e","ais","ai","s"],1:["es","ais","as","s"],2:["e","ait","a","t"],3:["ons","ions","rons","issons"],4:["ez","iez","rez","issez"],5:["ent","aient","ont","issent"]}[p];
+   for(const x of shuffle(fill)){ if(ends.size>=4)break; ends.add(x); }
+   const pre=f.segs.filter(x=>["w","sj","rf"].includes(x.k)).map(x=>esc(x.s)).join(""), st=f.segs.filter(x=>x.k==="st").map(x=>x.s).join("");
+   return {...vmeta(v.inf,t),kind:"choice",label:"Terminaciones",
+    prompt:`${verbHead(v.inf,t,p)}<div class="stem-q"><span class="muted">${pre}</span><span class="sg-st">${esc(st)}</span><span class="gap">?</span></div>`,
+    options:shuffle([...ends].slice(0,4)).map(e=>({value:e,label:`<span class="sg-en">-${esc(e)}</span>`})),correct:[en.s],
+    explain:`${segHTML(f)} ${sayBtn(f.text)}<p class="fb-rule"><b>${tLabel(t)}:</b> ${esc(ENDINGS[t].key||ENDINGS[t].base)}</p><div class="ctrs">${contrast(v.inf,p,others)}</div>`,solution:f,expMs:7000};
+  }
+  return V.conj(F); },
+ whichtense(F){ const ALL=["pres","imp","fut","cond","subj","pc","pqp","futant","condp","subjp"]; const ts=(F.tenses||[]).filter(t=>ALL.includes(t));
+  const {v,t,p,forms}=pickVT({...F,tenses:ts.length?ts:SIMPLE_T},{need:(v,t)=>!TENSE[t].single&&t!=="imper"});
+  const form=bare(forms[p]); const grp=SIMPLE_T.includes(t)?SIMPLE_T:["pc","pqp","futant","condp","subjp"];
+  const opts=[t,...ENDINGS[t].confuse.filter(x=>grp.includes(x))]; for(const x of shuffle(grp)){ if(opts.length>=4)break; if(!opts.includes(x))opts.push(x); }
+  const uniq=[...new Set(opts)].slice(0,4);
+  const ok=uniq.filter(t2=>conjugate(v.inf,t2).some(g=>g&&bare(g)===form));
+  return {...vmeta(v.inf,t),kind:"choice",label:"¿Qué tiempo es?",
+   prompt:`<p class="q">Mirá la terminación. ¿Qué tiempo es?</p><div class="big-form" lang="fr">${esc(form)} ${sayBtn(form)}</div><p class="muted">${esc(v.inf)} · ${esc(v.es)}</p>`,
+   options:shuffle(uniq).map(x=>({value:x,label:tLabel(x)})),correct:ok,
+   explain:`${ok.length>1?`<p><b>Las dos respuestas son válidas:</b> ${ok.map(tLabel).join(" y ")} tienen la misma forma en esta persona.</p>`:""}<p class="fb-rule"><b>${tLabel(t)}:</b> ${esc(ENDINGS[t].key||ENDINGS[t].base)}</p><div class="ctrs">${contrast(v.inf,p,uniq)}</div>`,expMs:6000}; },
+ sorttense(F){ for(let k=0;k<30;k++){ const g=pick(CONFUSIONS.filter(c=>c.tenses.length>=3)); const {v,p}=pickVT({...F,tenses:g.tenses},{need:(v,t)=>!core(v.inf).impersonal});
+   const fs=g.tenses.map(t=>[t,conjugate(v.inf,t)[p]]).filter(x=>x[1]); const seen=new Set(), pairs=[];
+   for(const [t,f] of shuffle(fs)){ const b=bare(f); if(seen.has(b))continue; seen.add(b); pairs.push([t,esc(b),tLabel(t)]); if(pairs.length===4)break; }
+   if(pairs.length<3) continue;
+   return {...vmeta(v.inf,pairs[0][0]),keys:pairs.map(x=>vkey(v.inf,x[0])),kind:"match",label:"Clasificá: "+g.name,
+    prompt:`<p class="q">Uní cada forma de <b>${esc(v.inf)}</b> con su tiempo. ${esc(g.why)}</p>`,pairs,expMs:20000}; }
+  return V.whichtense(F); },
+ mixed(F){ const m=pick(["conj","conj","table","build","pattern","aux","reverse","error","context","time","family","exception","ending","whichtense","sorttense"]); return V[m](F); }
 };
 /* formas incorrectas verosímiles para Error Hunter */
 function wrongForms(inf,t,p){
@@ -153,24 +194,24 @@ export function wordPool(W){
  return ws.length?ws:allWords().filter(w=>w.lvl==="A1");
 }
 const wkey=(w,k)=>"w:"+w.id+":"+k;
-const wHead=w=>`${w.img?`<div class="emoji" aria-hidden="true">${w.img}</div>`:""}`;
+const wHead=w=>hasWordArt(w.id)?`<div class="word-pic">${wordArt(w.id)}</div>`:"";
 const optsFrom=(w,pool,field,n=4)=>shuffle([w,...sample(pool.filter(x=>x.id!==w.id&&x[field]!==w[field]),n-1)]);
 export const VO={
  flash(W,w){ w=w||pick(wordPool(W));
   return {mod:"vocab",key:wkey(w,"r"),diff:1,kind:"flash",label:"Flashcard",word:w,
    front:`${wHead(w)}<div class="big-form">${esc(display(w))} ${sayBtn(display(w))}</div>${w.pos?`<p class="muted">${esc(w.pos)}${w.g?` · ${w.g==="m"?"masculino":"femenino"}`:""}${w.plural&&w.plural!==w.fr?` · plural: ${esc(w.plural)}`:""}${w.fem&&w.fem!==w.fr?` · femenino: ${esc(w.fem)}`:""}</p>`:""}`,
-   back:`<div class="big-es">${esc(w.es)}</div>${w.ex?`<p class="sent">${esc(w.ex)} ${sayBtn(w.ex)}</p>`:""}${w.err?`<p class="warn">⚠ ${esc(w.err)}</p>`:""}`}; },
+   back:`<div class="big-es">${esc(w.es)}</div>${w.ex?`<p class="sent">${esc(w.ex)} ${sayBtn(w.ex)}</p>`:""}${w.err?`<p class="callout warn small">${icon("alert",{size:18})}<span>${esc(w.err)}</span></p>`:""}`}; },
  fr2es(W){ const pool=wordPool(W), w=pick(pool);
   return {mod:"vocab",key:wkey(w,"r"),diff:1,kind:"choice",label:"Francés → español",prompt:`${wHead(w)}<div class="big-form">${esc(display(w))} ${sayBtn(display(w))}</div>`,
    options:optsFrom(w,pool,"es").map(x=>({value:x.id,label:esc(x.es)})),correct:[w.id],explain:w.ex?`<span class="sent">${esc(w.ex)}</span>`:"",speakOnShow:display(w)}; },
  es2fr(W){ const w=pick(wordPool(W));
   return {mod:"vocab",key:wkey(w,"p"),diff:2,kind:"write",label:"Español → francés",prompt:`${wHead(w)}<div class="big-es">${esc(w.es)}</div>${w.g&&w.src==="core"?`<p class="muted">Escribila con su artículo (${w.def==="les"?"plural":w.g==="m"?"masculino":"femenino"}).</p>`:""}`,keypad:true,placeholder:"en francés",
    check:v=>wordCheck(w,v),solution:{text:display(w)},expMs:9000,word:w}; },
- img(W){ const pool=wordPool(W).filter(w=>w.img&&w.src==="core"&&!/^\p{Regional_Indicator}/u.test(w.img)); if(pool.length<4) return VO.fr2es(W); const w=pick(pool);
-  return {mod:"vocab",key:wkey(w,"r"),diff:1,kind:"choice",label:"Imagen → palabra",prompt:`<div class="emoji xl" aria-label="imagen">${w.img}</div>`,
+ img(W){ const pool=wordPool(W).filter(w=>hasWordArt(w.id)); if(pool.length<4) return VO.fr2es(W); const w=pick(pool);
+  return {mod:"vocab",key:wkey(w,"r"),diff:1,kind:"choice",label:"Imagen → palabra",prompt:`<div class="word-pic lg">${wordArt(w.id,"Ilustración")}</div>`,
    options:optsFrom(w,pool,"fr").map(x=>({value:x.id,label:esc(display(x))})),correct:[w.id],explain:`${esc(display(w))} = ${esc(w.es)} ${sayBtn(display(w))}`}; },
  audio(W){ const pool=wordPool(W), w=pick(pool);
-  return {mod:"vocab",key:wkey(w,"r"),diff:2,kind:"choice",label:"Audio → palabra",prompt:`<div class="listen">${sayBtn(display(w),"big")}<p class="muted">Escuchá y elegí lo que oíste.</p></div>`,speakOnShow:display(w),
+  return {mod:"vocab",key:wkey(w,"r"),diff:2,kind:"choice",label:"Audio → palabra",prompt:`<div class="listen">${sayBtn(display(w),"xl")}<p class="muted">Escuchá y elegí lo que oíste.</p></div>`,speakOnShow:display(w),
    options:optsFrom(w,pool,"fr").map(x=>({value:x.id,label:esc(display(x))})),correct:[w.id],explain:`${esc(display(w))} = ${esc(w.es)}`}; },
  article(W){ const pool=wordPool(W).filter(w=>w.def&&w.src==="core"&&!/^[A-ZÉ]/.test(w.fr)); if(!pool.length) return VO.fr2es(W); const w=pick(pool); const indef=Math.random()<.4&&w.indef;
   const opts=indef?["un","une","des"]:["le","la","l'","les"]; const ans=indef?w.indef:w.def;
@@ -220,7 +261,7 @@ export function grammarEx(lesson,{guided=false,i=null}={}){
 }
 /* ---------- comprensión ---------- */
 export function dictationEx(lvl){ const pool=DICTATIONS.filter(d=>lvlOk(d[0],lvl)); const [l,s]=pick(pool);
- return {mod:"comp",key:"d:"+s,diff:2,kind:"write",label:"Dictado",prompt:`<div class="listen">${sayBtn(s,"big")} <button class="say slow" data-say="${esc(s)}" data-rate="0.6">🐢 lento</button><p class="muted">Escuchá y escribí la frase completa.</p></div>`,speakOnShow:s,
+ return {mod:"comp",key:"d:"+s,diff:2,kind:"write",label:"Dictado",prompt:`<div class="listen">${sayBtn(s,"xl")} ${slowBtn(s)}<p class="muted">Escuchá y escribí la frase completa.</p></div>`,speakOnShow:s,
   check:v=>diffCheck(s,v),solution:{text:s},expMs:25000,long:true}; }
 export function diffCheck(target,v){
  const tw=norm(target).split(" "), vw=norm(v).split(" ");
@@ -229,7 +270,7 @@ export function diffCheck(target,v){
  return {res:exact?2:acc?1:0,msg:`${marks.join(" ")}<br><small>verde = bien · amarillo = acento · rojo = falta o error</small>`,exp:target};
 }
 export function minimalEx(){ const set=pick(MINIMAL); const pair=pick(set.pairs); const t=pick(pair);
- return {mod:"comp",key:"o:"+set.id,diff:2,kind:"choice",label:"Discriminar sonidos · "+set.title,prompt:`<div class="listen">${sayBtn(t,"big")}<p class="muted">¿Qué escuchaste?</p></div>`,speakOnShow:t,
+ return {mod:"comp",key:"o:"+set.id,diff:2,kind:"choice",label:"Discriminar sonidos · "+set.title,prompt:`<div class="listen">${sayBtn(t,"xl")}<p class="muted">¿Qué escuchaste?</p></div>`,speakOnShow:t,
   options:pair.map(x=>({value:x,label:esc(x)})),correct:[t],explain:`Era <b>${esc(t)}</b>. Escuchá las dos: ${pair.map(x=>`${esc(x)} ${sayBtn(x)}`).join(" · ")}`}; }
 export function orderEx(sentence,key){ const words=sentence.replace(/([?!.])$/," $1").split(" ").filter(Boolean);
  return {mod:"comp",key:key||"b:"+sentence,diff:2,kind:"order",label:"Construir la frase",prompt:`<p class="q">Ordená las palabras.</p>`,words:shuffle(words.map((w,i)=>({w,i}))),answer:words.join(" ")}; }

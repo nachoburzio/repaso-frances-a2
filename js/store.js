@@ -24,14 +24,22 @@ export function record(key,res,opts={}){
    if(S.errs[opts.pk]) S.errs[opts.pk].n=Math.max(0,S.errs[opts.pk].n-0.5); }
   else { const e=S.errs[opts.pk]||{n:0,types:{}}; e.n++; e.last=now; e.types[opts.err||"otro"]=(e.types[opts.err||"otro"]||0)+1; if(opts.inf)e.inf=opts.inf; S.errs[opts.pk]=e; }
  }
- const xp = res===2? 10*(opts.diff||1) : res===1? 4*(opts.diff||1) : 0;
+ // XP sin farmeo: repetir la misma clave acertada hace menos de 2 minutos no suma XP (el repaso sí cuenta)
+ const recentOk=S.log.slice(-60).some(x=>x.k===key&&x.r>0&&now-x.t<120000);
+ const xp = recentOk?0: res===2? 10*(opts.diff||1) : res===1? 4*(opts.diff||1) : 0;
  S.xp+=xp;
  const d=today(now), day=S.days[d]||(S.days[d]={n:0,ok:0,sec:0,xp:0});
  day.n++; if(res>0)day.ok++; day.sec+=Math.min(opts.ms||8000,60000)/1000; day.xp+=xp;
  S.log.push({t:now,k:key,m:opts.mod||"",r:res,ms:opts.ms||0,e:opts.err||"",pk:opts.pk||""});
  if(S.log.length>5000) S.log=S.log.slice(-5000);
  save();
- return {xp,g};
+ return {xp,g,noXp:recentOk&&res>0};
+}
+/* Segundos de estudio por módulo en un día, calculados del registro real (misma regla que days.sec) */
+export function secondsByModule(day=today()){
+ const out={verb:0,vocab:0,gram:0,comp:0};
+ for(const x of S.log){ if(today(x.t)!==day) continue; const m=out[x.m]!=null?x.m:"comp"; out[m]+=Math.min(x.ms||8000,60000)/1000; }
+ return out;
 }
 export function streak(){
  let n=0, t=Date.now();
