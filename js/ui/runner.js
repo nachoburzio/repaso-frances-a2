@@ -41,7 +41,7 @@ export function runSession(root,opts){
    case "build": body=`<div class="build"><p class="muted">Raíz</p><div class="opts row" data-g="stem">${ex.stems.map(s=>`<button class="opt sg-st" data-v="${esc(s)}">${esc(s)}-</button>`).join("")}</div><p class="muted">Terminación</p><div class="opts row" data-g="end">${ex.ends.map(s=>`<button class="opt sg-en" data-v="${esc(s)}">-${esc(s)}</button>`).join("")}</div><div class="built"></div><button class="btn primary" disabled>Comprobar</button></div>`; break;
    case "match": { const right=shuffle(ex.pairs); body=`<div class="match"><div>${ex.pairs.map(p=>`<button class="opt" data-l="${esc(p[0])}">${esc(p[1])}</button>`).join("")}</div><div>${right.map(p=>`<button class="opt" data-r="${esc(p[0])}">${esc(p[2])}</button>`).join("")}</div></div>`; break; }
    case "order": body=`<div class="order"><div class="slot" aria-label="Tu frase"></div><div class="pool">${ex.words.map(o=>`<button class="tile" data-i="${o.i}">${esc(o.w)}</button>`).join("")}</div><button class="btn primary">Comprobar</button></div>`; break;
-   case "flash": body=`<div class="flash"><div class="front">${ex.front}</div><div class="back" hidden>${ex.back}</div><button class="btn primary flip">Mostrar traducción</button><div class="grade" hidden><button class="btn bad" data-g="0">No lo sabía</button><button class="btn ok" data-g="2">Lo sabía</button></div></div>`; break;
+   case "flash": body=`<div class="flash"><div class="front">${ex.front}</div><div class="fl-back" hidden>${ex.back}</div><button class="btn primary flip">Mostrar traducción</button><div class="grade" hidden><button class="btn bad" data-g="0">No lo sabía</button><button class="btn ok" data-g="2">Lo sabía</button></div></div>`; break;
    case "reverse": body=`<form class="ans rev"><label>Infinitivo<select name="inf">${ex.infs.map(i=>`<option>${esc(i)}</option>`).join("")}</select></label><label>Tiempo<select name="t">${ex.tenses.map(t=>`<option value="${t}">${TENSE[t].name}</option>`).join("")}</select></label><label>Persona<select name="p">${[0,1,2,3,4,5].map(p=>`<option value="${p}">${PERS_LABEL[p]}</option>`).join("")}</select></label><button class="btn primary">Comprobar</button></form>`; break;
   }
   card.innerHTML=`<div class="ex">${head}${body}<div class="fb" hidden></div></div>`;
@@ -74,7 +74,7 @@ export function runSession(root,opts){
    card.querySelector(".order").addEventListener("click",e=>{ const t=e.target.closest(".tile"); if(!t)return; (t.parentElement===pool?slot:pool).append(t); });
    card.querySelector(".order .btn").onclick=()=>{ const s=[...slot.querySelectorAll(".tile")].map(t=>t.textContent).join(" "); const ok=norm(s)===norm(ex.answer);
     settle({res:ok?2:0,msg:`${esc(ex.answer.replace(/ ([?!.])$/,"$1"))} <button class="say" data-say="${esc(ex.answer)}">🔊</button>`},s); }; }
-  if(ex.kind==="flash"){ card.querySelector(".flip").onclick=e=>{ card.querySelector(".back").hidden=false; e.target.hidden=true; card.querySelector(".grade").hidden=false; };
+  if(ex.kind==="flash"){ card.querySelector(".flip").onclick=e=>{ card.querySelector(".fl-back").hidden=false; e.target.hidden=true; card.querySelector(".grade").hidden=false; };
    card.querySelectorAll(".grade .btn").forEach(b=>b.onclick=()=>settle({res:+b.dataset.g,msg:""},"flash")); }
   if(ex.kind==="reverse") f.addEventListener("submit",e=>{e.preventDefault(); const inf=f.inf.value,t=f.t.value,p=+f.p.value;
    const ok=ex.valid.some(x=>x.inf===inf&&x.tense===t&&x.p===p);
